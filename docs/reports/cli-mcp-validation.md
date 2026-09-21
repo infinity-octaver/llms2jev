@@ -1,7 +1,7 @@
 # CLI and MCP execution record
 
-This source development adds version 0.3.0.dev1; it has not been uploaded to PyPI.
-The existing 0.2.2 package does not contain the new entry points.
+This record documents the 0.3.0.dev1 development validation preceding release 0.3.0.
+Version 0.3.0 packages these entry points; 0.2.2 does not contain them.
 
 ## Executed path
 

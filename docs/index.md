@@ -17,4 +17,4 @@
 | Review resolved design problems | [Design review record](decisions/review-resolution.md) |
 | Review current defects, originality, and workload value | [Project review](decisions/project-review.md) |
 | Submit a focused change and verify a PR | [Contribution guide](../CONTRIBUTING.md) |
-| Run CLI commands and connect MCP clients (development version) | [CLI / MCP tutorial](guides/cli-mcp.md) |
+| Run CLI commands and connect MCP clients | [CLI / MCP tutorial](guides/cli-mcp.md) |

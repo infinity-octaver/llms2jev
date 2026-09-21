@@ -73,10 +73,10 @@ state/questions interface and Choice, Score, and Noul vocabulary. The contributi
 guide and PR template document architecture, regression testing, compatibility,
 and reproducible performance evidence requirements.
 
-## CLI and MCP development delivery
+## CLI and MCP delivery
 
-Implemented source-only 0.3.0.dev1 client commands and stdio MCP composition over
+Version 0.3.0 packages the client commands and stdio MCP composition over
 a shared HTTP boundary, with a English quickstart and executable stdio client
 example. MCP SDK 2.x is optional and isolated from core imports; CI checks its
-protocol on Python 3.10 and 3.12. PyPI publication remains a separate release step.
+protocol on Python 3.10 and 3.12. Release packaging includes the HTTP client and optional MCP entry points.
 See [CLI/MCP validation](reports/cli-mcp-validation.md) for actual run evidence.
