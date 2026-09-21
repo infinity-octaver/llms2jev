@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm2jev"
-version = "0.1.0"
+version = "0.1.1"
 description = "Adapt language models to Jev-style structured questions."
 readme = "README.md"
 license = "MIT"
@@ -16,9 +16,9 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Qingbolan/LLM2JEV"
-Documentation = "https://github.com/Qingbolan/LLM2JEV/tree/v0.1.0/docs"
-Benchmarks = "https://github.com/Qingbolan/LLM2JEV/tree/v0.1.0/benchmarks"
+Repository = "https://github.com/Qingbolan/llm2jev-releases"
+Documentation = "https://github.com/Qingbolan/llm2jev-releases/tree/v0.1.1/docs"
+Benchmarks = "https://github.com/Qingbolan/llm2jev-releases/tree/v0.1.1/benchmarks"
 
 [project.scripts]
 llm2jev-serve = "llm2jev.serving.cli:main"

@@ -59,3 +59,5 @@ Ollama requires one generated token per candidate to expose label logprobs; this
 - Release scope is an isolated branch based on `39243f7` plus these validated changes. Concurrent workspace API/module migrations were not included.
 
 Remaining: held-out application evaluation, calibration and abstention, constrained-JSON comparison, many-candidate/long-context scaling, downstream filter economics, and deployment-specific provider validation. The measured speedups do not establish universal end-to-end application savings.
+
+Version 0.1.1 corrects public documentation/media links using a dedicated public release snapshot repository. Its runtime code is identical to the benchmarked 0.1.0 wheel; existing private repository history is not published.
