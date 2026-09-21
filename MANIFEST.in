@@ -1,5 +1,6 @@
 include uv.lock
 recursive-include docs *.md
+recursive-include docs/assets *.png *.txt
 recursive-include examples *.py
 recursive-include tests *.py
 exclude AGENTS.md

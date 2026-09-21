@@ -1,6 +1,8 @@
-# LLM2Jev
+![LLM2Jev — Your LLM. A decision engine. Natural-language records become Choice, Score, and Noul decisions.](docs/assets/readme-hero.png)
 
-**Use language models as typed decision operators over unstructured data.**
+# LLM2Jev — Your LLM. A decision engine.
+
+**Classify. Filter. Score. Route.** Jev-style decisions from local language models.
 
 An email pipeline often needs a category, a document pipeline needs a relevance decision, and an agent router needs a destination. Generating an explanation and a JSON object can add work that these applications never use. LLM2Jev tests a narrower execution path: define the possible answers, read binary model scores, and construct the result in Python.
 
@@ -156,4 +158,4 @@ uv build
 
 Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; real-model accuracy, calibration, speed, and cost remain open evaluation work in the [implementation plan](docs/implementation-plan.md).
 
-Licensed under [Apache 2.0](LICENSE).
+Licensed under [MIT](LICENSE).
