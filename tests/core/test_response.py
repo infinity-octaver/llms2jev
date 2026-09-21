@@ -18,7 +18,7 @@ class ResponseSerializationContracts(unittest.TestCase):
             'priority': ScoreAnswer(score=0.4, confidence=0.2, legend={0: 'defer', 1: 'inspect'}, probabilities={0: 0.6, 1: 0.4}),
             'eligible': NoulAnswer(noul=0.875),
         }
-        response = JevResponse(model='模型/v2', answers=answers, usage=Usage(input_tokens=37, output_tokens=0))
+        response = JevResponse(model='model-\u2713/v2', answers=answers, usage=Usage(input_tokens=37, output_tokens=0))
         self.assertEqual(response.choices, {'route': answers['route']})
         self.assertEqual(response.scores, {'priority': answers['priority']})
         self.assertEqual(response.nouls, {'eligible': answers['eligible']})
@@ -37,10 +37,10 @@ class ResponseSerializationContracts(unittest.TestCase):
 
     # Recursive display layout must also handle rubric arrays and empty nested containers.
     def test_display_formats_nested_rubrics_as_valid_json(self):
-        answer = ScoreAnswer(score=0, confidence=0, legend={0: ['降级', {}, [], {'ratio': 0.125}]}, probabilities={0: 1})
+        answer = ScoreAnswer(score=0, confidence=0, legend={0: ['degraded \u2713', {}, [], {'ratio': 0.125}]}, probabilities={0: 1})
         response = JevResponse(model='fixture', answers={'priority': answer}, usage=Usage())
         displayed = json.loads(response.json)
-        self.assertEqual(displayed['answers']['priority']['legend']['0'], ['降级', {}, [], {'ratio': 0.12}])
+        self.assertEqual(displayed['answers']['priority']['legend']['0'], ['degraded \u2713', {}, [], {'ratio': 0.12}])
         self.assertEqual(answer.legend[0][-1]['ratio'], 0.125)
 
     # Missing telemetry is distinct from observed zero and accepts no coercion from booleans.

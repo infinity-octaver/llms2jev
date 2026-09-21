@@ -37,7 +37,7 @@ MCP wraps the decision payload under `structured_content.result`.
 
 ## Reproduction
 
-Follow the [Chinese tutorial](../guides/cli-mcp.zh.md), start the HTTP service and
+Follow the [English tutorial](../guides/cli-mcp.md), start the HTTP service and
 configure its key, then run:
 
 ```bash

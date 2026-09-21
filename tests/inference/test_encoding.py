@@ -14,11 +14,11 @@ from llm2jev.inference.encoding import _encode_content
 class EvidenceEncodingContracts(unittest.TestCase):
     # Object insertion order is incidental, while array order and Unicode text carry task meaning.
     def test_structured_content_is_canonical_without_reordering_sequences(self):
-        first = {'z': ['二', '一'], 'a': {'y': 2, 'x': 1}}
-        second = {'a': {'x': 1, 'y': 2}, 'z': ['二', '一']}
+        first = {'z': ['second \u2713', 'first \u2713'], 'a': {'y': 2, 'x': 1}}
+        second = {'a': {'x': 1, 'y': 2}, 'z': ['second \u2713', 'first \u2713']}
         self.assertEqual(_encode_content(first), _encode_content(second))
         self.assertEqual(json.loads(_encode_content(first)), first)
-        self.assertIn('二', _encode_content(first))
+        self.assertIn('second \u2713', _encode_content(first))
         self.assertEqual(_encode_content('review this record'), 'review this record')
         with self.assertRaises(ValueError):
             _encode_content({'invalid': float('inf')})

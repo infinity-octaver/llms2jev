@@ -14,7 +14,7 @@ class RequestEnvelopeContracts(unittest.TestCase):
     # A mixed request keeps question order and can be consumed by a standard JSON reader.
     def test_mixed_definitions_cross_the_json_boundary_with_original_identifiers(self):
         questions = {
-            '队列': Choice(criteria={'review': None, 'archive': 'closed'}),
+            'queue-\u2713': Choice(criteria={'review': None, 'archive': 'closed'}),
             'priority': Score(criteria=['defer', 'inspect']),
             'eligible': Noul(criteria={'true': ['approved']}),
         }
@@ -22,7 +22,7 @@ class RequestEnvelopeContracts(unittest.TestCase):
         wire = json.loads(json.dumps(request.to_dict()))
         self.assertEqual(wire['state'], ['record-7', {'closed': False}])
         self.assertEqual(wire['model'], 'model/v2')
-        self.assertEqual(list(wire['questions']), ['队列', 'priority', 'eligible'])
+        self.assertEqual(list(wire['questions']), ['queue-\u2713', 'priority', 'eligible'])
         self.assertEqual([entry['type'] for entry in wire['questions'].values()], ['choice', 'score', 'noul'])
         self.assertEqual(wire['questions']['eligible']['criteria'], {'true': ['approved']})
 

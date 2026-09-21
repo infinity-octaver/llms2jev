@@ -76,7 +76,7 @@ and reproducible performance evidence requirements.
 ## CLI and MCP development delivery
 
 Implemented source-only 0.3.0.dev1 client commands and stdio MCP composition over
-a shared HTTP boundary, with a Chinese quickstart and executable stdio client
+a shared HTTP boundary, with a English quickstart and executable stdio client
 example. MCP SDK 2.x is optional and isolated from core imports; CI checks its
 protocol on Python 3.10 and 3.12. PyPI publication remains a separate release step.
 See [CLI/MCP validation](reports/cli-mcp-validation.md) for actual run evidence.

@@ -36,7 +36,7 @@ In a data pipeline, `Noul` can supply a **semantic filter**, `Choice` a **bounde
 
 ## Try a decision
 
-Python 3.8+ is supported. Python 3.8 uses Transformers 4.46.3 and PyTorch below 2.5 (including Qwen2.5); Qwen3 requires a newer Python and Transformers environment. Native tail-logit projection depends on model capabilities. The core package has no mandatory third-party runtime dependencies. Install the published version for local inference:
+The core package has no mandatory third-party runtime dependencies. Install the Transformers extra for local inference; model weights are supplied separately. See the [runtime compatibility details](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.2/docs/architecture.md#python-38-compatibility) when choosing an interpreter and model family:
 
 ```bash
 pip install 'llm2jev[transformers]==0.2.2'
@@ -201,7 +201,7 @@ The source checkout adds `llm2jev health`, `llm2jev models`, `llm2jev evaluate`,
 `llm2jev-mcp` (stdio). These commands are **not included in PyPI 0.2.2**. They share
 one HTTP client and call the existing Ollama-backed `llm2jev-serve`; MCP needs
 Python 3.10+ and the optional SDK 2.x dependency. See the
-[complete CLI/MCP tutorial](https://github.com/Qingbolan/llm2jev-releases/blob/main/docs/guides/cli-mcp.zh.md)
+[complete CLI/MCP tutorial](https://github.com/Qingbolan/llm2jev-releases/blob/main/docs/guides/cli-mcp.md)
 for source installation, JSON examples, client configuration, and real-run evidence.
 
 ## Contributions — PRs welcome
