@@ -44,4 +44,4 @@ async def evaluate_message(text):
 
 `AsyncLLM2Jev.bind()` returns an `AsyncBoundEvaluator`. Await `evaluate(state=...)`, or consume `iter_evaluate()` with `async for`; inputs may be synchronous or asynchronous iterables. An async runtime serializes calls with an async lock, and `aclose()` waits for active scoring. Cancellation propagates to the pending HTTP request and leaves the client usable. The application owns runtime lifetime; evaluators borrow it.
 
-The default renderer adopts each built-in runtime's `BinaryLabels`. An explicitly supplied default renderer with different labels is rejected. Custom renderers retain their `render(BinaryQuestion)` interface and own their label instructions.
+The default renderer adopts each built-in runtime's `BinaryLabels`. An explicitly supplied default renderer with different labels is rejected. Custom renderers retain their `encode(CandidateProbe)` interface and own their label instructions.

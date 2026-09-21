@@ -5,7 +5,7 @@
 | Stage | Status | Result |
 | --- | --- | --- |
 | Shared scoring contracts | Implemented | Runtime protocols, messages, label configuration, explicit model identity, and errors in contracts.py |
-| Reusable rule compilation | Implemented | QuestionPlan and CandidateSpec separate rules from state; executable rules fail before scoring |
+| Reusable rule compilation | Implemented | DecisionPlan and CriterionSpec separate rules from state; executable rules fail before scoring |
 | Execution snapshots | Implemented | One immutable state snapshot per execution; assembly uses only the captured plan |
 | Bound Python API | Implemented | bind, BoundEvaluator, lazy ordered iter_evaluate |
 | Native asynchronous API | Implemented | AsyncLLM2Jev, AsyncBoundEvaluator, synchronous/asynchronous input streams |
@@ -25,6 +25,14 @@
 | Runtime architecture | Implemented | BinaryRuntime/AsyncBinaryRuntime ports, BinaryScores values, independent Ollama/Transformers provider packages |
 | Application ownership | Implemented | Services, bound evaluators, and per-call preparation moved out of inference into application/ |
 | Serving composition | Implemented | HTTP resource ownership and CLI moved into serving/; transport has no runtime imports |
+| Evidence-oriented API | Implemented | CandidateProbe, ProbeEncoder, and DistributionPolicy are the customization surface; RuleCompiler and DecisionProjector own internal execution algorithms |
+| Python 3.8 component portability | Implemented | Explicit keyword-only value constructors, runtime-evaluable annotations, typed service entry points, versioned provider dependencies, and a 3.8/3.12 tensor CI matrix |
+| Component contracts and documentation | Implemented | Shared checked JSON traversal and domain boundaries; separated probability contracts and tensor phases; behavior-oriented tests; module/function documentation guards and reproducible archive comparison |
+| Shared lifecycle transitions | Implemented | One resource state machine; async synchronization binds lazily to the first event loop, rejects loop migration, and preserves cancellation/close retry semantics |
+| Single build specification | Implemented | Hatchling wheel/source targets replace setuptools discovery and MANIFEST.in; test/type groups are independently installable |
+| Padding and projection correctness | Implemented | Explicit right padding, capability-based native tail projection, real tiny-model batch/projection equivalence regression |
+| Installed local inference evidence | Measured | Real local model runs, generated-label and JSON baselines, projection ablation, raw observations and recorded subprocess video |
+| Workload positioning and project review | Documented | Refund-filter walkthrough, prior-work comparison, failure workloads, and an evidence-based review; performance validation remains pending |
 
 ## Compatibility decisions
 
@@ -36,15 +44,24 @@ The runtime refactor preserves the available execution choices, probability sema
 
 ## Verification
 
+Current component and documentation results are recorded in [component contracts](decisions/component-contracts.md), including the exact scope and limits of archive comparison.
+
+The [Python 3.8 refactor record](decisions/python38-components.md) contains the completed dual-interpreter checks and installed-wheel Qwen2.5 output.
+
+Python 3.8 compatibility is verified with an actual 3.8 interpreter, including runtime type introspection and keyword-only construction. Use `UV_PROJECT_ENVIRONMENT=.venv38 uv sync --python 3.8 --extra transformers --extra server --group dev`, then `.venv38/bin/python -m unittest discover -s tests -v` and `.venv38/bin/mypy src/llm2jev`. Repeat the suite on Python 3.12. Build and install the wheel into a separate 3.8 environment before exercising a cached local model. See [compatibility decisions](architecture.md#python-38-compatibility).
+
 Required checks are the full unittest suite, compileall, mypy, package build, and example/documentation checks. ASGI tests use FastAPI and in-process clients. Deterministic scoring tests require no model downloads. CPU tensor tests require the optional PyTorch dependency and report explicit skips when unavailable. CI separates the minimal dependency matrix from tensor-enabled checks. A passing mocked suite is not GPU deployment evidence.
 
 The [evaluation protocol](evaluation.md) defines the evidence needed for model quality and serving claims. The [privacy contract](privacy.md) records what is intentionally serialized and what is excluded from diagnostics.
 
 ## Remaining workload work
 
-- Evaluate ticket routing and semantic filtering against labeled data and a generated-label baseline.
+- Completed: fixed Transformers padding invariance and verified native tail projection against full logits with actual tiny GPT-2/Qwen2 models. See [local evaluation](evaluation.md#real-local-runs) for installed-wheel evidence.
+- Evaluate refund detection at a predefined recall target, including filter cost and avoided downstream calls; compare keyword/classifier and minimal generated-answer baselines.
+- Evaluate a four-queue, 500-record routing job at a predefined automatic-routing error budget; account for its 2,000 candidate evaluations.
 - Measure model calibration, candidate-count/context-length scaling, and useful application thresholds.
 - Evaluate Ollama model/version compatibility, exact label coverage within the top 20 tokens, and sequential-request latency.
+- Publish beneficial and losing regions, including high filter pass rates, long contexts, many candidates, and a one-token generated-label baseline. Include memory exhaustion and capability failures in results.
 - Define token-budget admission, per-record alignment, partial failures, and usage attribution before adding cross-request batching.
 
 Ollama requires one generated token per candidate to expose label logprobs; this is the explicit exception to the original strict prefill-only design. Transformers remains prefill-only. Generated text is never parsed into answers. There is no implicit model routing, guessed probability for missing labels, or automatic workflow action.

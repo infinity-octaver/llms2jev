@@ -1,0 +1,518 @@
+{
+  "scope": [
+    "src",
+    "tests",
+    "examples",
+    "benchmarks",
+    "tools"
+  ],
+  "local_python_files": 81,
+  "archive_python_files": 38,
+  "identical_files": [],
+  "identical_function_bodies": [
+    {
+      "local": "src/llm2jev/contracts.py",
+      "function": "score",
+      "line": 127,
+      "nodes": 1,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "score",
+          "line": 31,
+          "nodes": 1
+        },
+        {
+          "path": "src/llm2jev/inference/prompt.py",
+          "function": "render",
+          "line": 19,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/contracts.py",
+      "function": "score",
+      "line": 134,
+      "nodes": 1,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "score",
+          "line": 31,
+          "nodes": 1
+        },
+        {
+          "path": "src/llm2jev/inference/prompt.py",
+          "function": "render",
+          "line": 19,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/inference/encoding.py",
+      "function": "encode",
+      "line": 23,
+      "nodes": 1,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "score",
+          "line": 31,
+          "nodes": 1
+        },
+        {
+          "path": "src/llm2jev/inference/prompt.py",
+          "function": "render",
+          "line": 19,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/runtime.py",
+      "function": "__exit__",
+      "line": 64,
+      "nodes": 7,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/sglang_backend.py",
+          "function": "__exit__",
+          "line": 149,
+          "nodes": 7
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/runtime.py",
+      "function": "__exit__",
+      "line": 180,
+      "nodes": 7,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/sglang_backend.py",
+          "function": "__exit__",
+          "line": 149,
+          "nodes": 7
+        }
+      ]
+    }
+  ],
+  "identical_prose": [],
+  "nearest_files": [
+    {
+      "local": "src/llm2jev/core/__init__.py",
+      "archive": "src/llm2jev/core/__init__.py",
+      "line_similarity": 0.8511
+    },
+    {
+      "local": "examples/ollama_inference.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.5263
+    },
+    {
+      "local": "src/llm2jev/__init__.py",
+      "archive": "src/llm2jev/__init__.py",
+      "line_similarity": 0.5103
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/runtime.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.4281
+    },
+    {
+      "local": "src/llm2jev/inference/probes.py",
+      "archive": "src/llm2jev/inference/binary.py",
+      "line_similarity": 0.3762
+    },
+    {
+      "local": "examples/transformers_inference.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.3714
+    },
+    {
+      "local": "src/llm2jev/utils/__init__.py",
+      "archive": "src/llm2jev/utils/__init__.py",
+      "line_similarity": 0.3333
+    },
+    {
+      "local": "examples/bound_evaluation.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.3284
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "archive": "src/llm2jev/core/answers.py",
+      "line_similarity": 0.3144
+    },
+    {
+      "local": "src/llm2jev/core/request.py",
+      "archive": "src/llm2jev/core/request.py",
+      "line_similarity": 0.2989
+    },
+    {
+      "local": "src/llm2jev/core/types.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.2963
+    },
+    {
+      "local": "src/llm2jev/inference/encoding.py",
+      "archive": "src/llm2jev/inference/prompt.py",
+      "line_similarity": 0.2941
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "archive": "src/llm2jev/core/response.py",
+      "line_similarity": 0.2909
+    },
+    {
+      "local": "tests/transport/test_http_parsing.py",
+      "archive": "tests/test_sglang_server.py",
+      "line_similarity": 0.2857
+    },
+    {
+      "local": "src/llm2jev/utils/probability.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.2826
+    },
+    {
+      "local": "src/llm2jev/inference/distribution.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.2667
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/configuration.py",
+      "archive": "src/llm2jev/inference/normalization.py",
+      "line_similarity": 0.2667
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/tokenization.py",
+      "archive": "src/llm2jev/inference/normalization.py",
+      "line_similarity": 0.2667
+    },
+    {
+      "local": "src/llm2jev/serving/cli.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2632
+    },
+    {
+      "local": "src/llm2jev/inference/__init__.py",
+      "archive": "src/llm2jev/backend/__init__.py",
+      "line_similarity": 0.2609
+    },
+    {
+      "local": "src/llm2jev/core/validation.py",
+      "archive": "src/llm2jev/utils/json.py",
+      "line_similarity": 0.2581
+    },
+    {
+      "local": "tests/utils/test_probability.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.2535
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/__init__.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.25
+    },
+    {
+      "local": "src/llm2jev/application/__init__.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.2353
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/__init__.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.2353
+    },
+    {
+      "local": "tests/inference/test_distribution.py",
+      "archive": "src/llm2jev/inference/normalization.py",
+      "line_similarity": 0.2308
+    },
+    {
+      "local": "src/llm2jev/transport/http.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.224
+    },
+    {
+      "local": "src/llm2jev/runtime/__init__.py",
+      "archive": "src/llm2jev/backend/__init__.py",
+      "line_similarity": 0.2222
+    },
+    {
+      "local": "benchmarks/live_demo.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2195
+    },
+    {
+      "local": "src/llm2jev/utils/json.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.2171
+    },
+    {
+      "local": "benchmarks/plot_results.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2143
+    },
+    {
+      "local": "benchmarks/refund_workload.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2
+    },
+    {
+      "local": "src/llm2jev/contracts.py",
+      "archive": "src/llm2jev/backend/base.py",
+      "line_similarity": 0.1977
+    },
+    {
+      "local": "tests/utils/test_json.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1951
+    },
+    {
+      "local": "src/llm2jev/inference/compilation/plan.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.1935
+    },
+    {
+      "local": "src/llm2jev/transport/parsing.py",
+      "archive": "src/llm2jev/core/request.py",
+      "line_similarity": 0.1935
+    },
+    {
+      "local": "tests/core/test_answers.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1935
+    },
+    {
+      "local": "src/llm2jev/application/service.py",
+      "archive": "src/llm2jev/core/questions.py",
+      "line_similarity": 0.1909
+    },
+    {
+      "local": "src/llm2jev/core/questions.py",
+      "archive": "src/llm2jev/core/questions.py",
+      "line_similarity": 0.1869
+    },
+    {
+      "local": "src/llm2jev/inference/projection.py",
+      "archive": "src/llm2jev/inference/assembler.py",
+      "line_similarity": 0.1833
+    },
+    {
+      "local": "tests/application/test_privacy.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1818
+    },
+    {
+      "local": "tools/compare_archive.py",
+      "archive": "src/llm2jev/inference/prompt.py",
+      "line_similarity": 0.181
+    },
+    {
+      "local": "src/llm2jev/serving/app.py",
+      "archive": "src/llm2jev/backend/base.py",
+      "line_similarity": 0.1803
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1798
+    },
+    {
+      "local": "src/llm2jev/application/bound.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.1787
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "archive": "src/llm2jev/backend/tokenization.py",
+      "line_similarity": 0.1739
+    },
+    {
+      "local": "tests/architecture/test_source_comparison.py",
+      "archive": "src/llm2jev/utils/json.py",
+      "line_similarity": 0.172
+    },
+    {
+      "local": "src/llm2jev/runtime/lifecycle.py",
+      "archive": "src/llm2jev/core/questions.py",
+      "line_similarity": 0.17
+    },
+    {
+      "local": "src/llm2jev/application/pipeline.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.1673
+    },
+    {
+      "local": "tests/runtime/test_transformers_positions.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1667
+    },
+    {
+      "local": "tests/inference/test_encoding.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1628
+    },
+    {
+      "local": "tests/transport/test_http.py",
+      "archive": "src/llm2jev/inference/prompt.py",
+      "line_similarity": 0.1619
+    },
+    {
+      "local": "benchmarks/record_terminal.py",
+      "archive": "examples/transformers_inference.py",
+      "line_similarity": 0.1618
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/runtime.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.1605
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "archive": "src/llm2jev/inference/converter.py",
+      "line_similarity": 0.1591
+    },
+    {
+      "local": "tests/architecture/test_python_compatibility.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1579
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1553
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/protocol.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.1538
+    },
+    {
+      "local": "tests/inference/test_rules.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1513
+    },
+    {
+      "local": "src/llm2jev/inference/compilation/compiler.py",
+      "archive": "src/llm2jev/utils/json.py",
+      "line_similarity": 0.1481
+    },
+    {
+      "local": "tests/runtime/test_lifecycle.py",
+      "archive": "src/llm2jev/core/answers.py",
+      "line_similarity": 0.1477
+    },
+    {
+      "local": "tests/inference/test_projection.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1364
+    },
+    {
+      "local": "tests/serving/test_server.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1364
+    },
+    {
+      "local": "tests/runtime/test_ollama_runtime.py",
+      "archive": "tests/test_converter.py",
+      "line_similarity": 0.1346
+    },
+    {
+      "local": "tests/architecture/test_documentation.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1333
+    },
+    {
+      "local": "tests/runtime/test_transformers_scoring.py",
+      "archive": "tests/test_sglang_backend.py",
+      "line_similarity": 0.1264
+    },
+    {
+      "local": "tests/application/test_evaluation.py",
+      "archive": "src/llm2jev/backend/base.py",
+      "line_similarity": 0.1217
+    },
+    {
+      "local": "tests/architecture/test_architecture.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1192
+    },
+    {
+      "local": "benchmarks/local_inference.py",
+      "archive": "examples/transformers_inference.py",
+      "line_similarity": 0.1127
+    },
+    {
+      "local": "tests/application/test_service.py",
+      "archive": "tests/test_response.py",
+      "line_similarity": 0.096
+    },
+    {
+      "local": "src/llm2jev/inference/compilation/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "src/llm2jev/serving/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "src/llm2jev/transport/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/application/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/architecture/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/core/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/inference/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/runtime/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/serving/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/transport/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/utils/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    }
+  ],
+  "limitations": "Exact-body matching retains identifiers and constants; it is not a semantic or provenance analysis. All bodies are reported; substantial marks bodies with at least 20 AST nodes. Prose matching requires at least eight words.",
+  "archive_name": "LLM2Jev-main.zip",
+  "archive_sha256": "724cc2559826c95075fead33f2911bbaff0b40eb68d78389e627684c3dce9675"
+}
