@@ -1,6 +1,6 @@
-![LLM2Jev — Your LLM. A decision engine. Natural-language records become Choice, Score, and Noul decisions.](docs/assets/readme-hero.png)
+![LLM2Jev — Less generation. Faster decisions. A direct token-scoring path bypasses verbose explanations and answer parsing for bounded semantic workloads.](docs/assets/readme-hero.png)
 
-# LLM2Jev — Your LLM. A decision engine.
+# LLM2Jev — Less generation. Faster decisions.
 
 **Classify. Filter. Score. Route.** Jev-style decisions from local language models.
 
