@@ -1,3 +1,7 @@
+"""Framework-free request-decoding contracts at the external JSON boundary. Tests cover all
+discriminators and malformed envelope shapes while relying on domain constructors for
+content validation.
+"""
 import unittest
 
 from llm2jev import Choice, Noul, Score
@@ -5,6 +9,8 @@ from llm2jev.transport.parsing import parse_request
 
 
 class SystemOneRequestParsingTests(unittest.TestCase):
+    # Wire discriminators must select the correct domain constructors without importing a serving
+    # framework.
     def test_parses_all_question_types(self) -> None:
         request = parse_request({
             "state": {"message": "Package delayed"},
@@ -32,6 +38,7 @@ class SystemOneRequestParsingTests(unittest.TestCase):
         self.assertIsInstance(request.questions["delivery"], Noul)
         self.assertEqual(request.model, "local-model")
 
+    # Envelope and discriminator admission must reject malformed payload families consistently.
     def test_rejects_missing_and_malformed_fields(self) -> None:
         invalid = (
             [],

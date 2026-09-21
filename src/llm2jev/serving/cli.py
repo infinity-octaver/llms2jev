@@ -1,4 +1,11 @@
+"""Translate process arguments and environment configuration into a service application.
+This entry point owns startup only; it does not implement routes, model loading, or
+scoring policy. Optional server dependencies are loaded when the command actually starts
+a server.
+"""
 from __future__ import annotations
+
+from typing import List, Optional
 
 import argparse
 import os
@@ -6,7 +13,9 @@ import os
 from .app import create_app
 
 
-def main(argv: list[str] | None = None) -> None:
+# Resolve CLI and environment settings once, then delegate application ownership and serving to
+# their components.
+def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="Serve Jev-style decisions using Ollama.")
     parser.add_argument("--model", required=True, help="Model already installed in Ollama")
     parser.add_argument("--ollama-host", default="http://localhost:11434")

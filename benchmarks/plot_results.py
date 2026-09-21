@@ -1,4 +1,7 @@
-"""Plot measured results, including quality next to latency."""
+"""Render recorded benchmark observations into an annotated comparison figure. The plot
+reads measured latency and correctness rather than synthesizing data. Media generation
+is external tooling and adds no runtime dependency to the installed decision library.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -8,6 +11,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
+# Convert recorded latency and correctness statistics into a labelled figure without generating
+# new observations.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, required=True)

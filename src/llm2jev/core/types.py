@@ -1,12 +1,18 @@
+"""Recursive JSON and discriminator vocabulary for domain and execution contracts. State
+accepts document roots, while JSONValue also describes nested scalars. These aliases
+describe shape only; domain constructors enforce finite content and ownership. Python
+3.8-compatible typing forms support runtime introspection.
+"""
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from typing import Literal, TypeAlias
+from typing import Literal, Mapping, Optional, Sequence, Union
 
 
-JSONValue: TypeAlias = str | int | float | bool | None | Mapping[str, "JSONValue"] | Sequence["JSONValue"]
-JSONContent: TypeAlias = str | Mapping[str, JSONValue] | Sequence[JSONValue]
-State: TypeAlias = JSONContent
+# Modules exposing these recursive aliases also import JSONValue so that
+# get_type_hints can resolve the forward reference in the caller's namespace.
+JSONValue = Optional[Union[str, int, float, bool, Mapping[str, 'JSONValue'], Sequence['JSONValue']]]
+JSONContent = Union[str, Mapping[str, JSONValue], Sequence[JSONValue]]
+State = JSONContent
 
-QuestionType: TypeAlias = Literal["choice", "score", "noul"]
-Candidate: TypeAlias = str | int
+QuestionType = Literal['choice', 'score', 'noul']
+Candidate = Union[str, int]

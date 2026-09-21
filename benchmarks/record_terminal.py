@@ -1,4 +1,8 @@
-"""Capture real subprocess stdout to an MP4 at wall-clock speed (no synthetic events)."""
+"""Capture real subprocess output into wall-clock video frames and an event sidecar. A
+reader thread timestamps emitted lines while the encoder renders the most recent
+terminal state. The recording preserves actual delays and includes an explicit final
+hold; it is not a fabricated command animation.
+"""
 import argparse
 from collections import deque
 import json
@@ -11,6 +15,8 @@ import time
 from PIL import Image, ImageDraw, ImageFont
 
 
+# Launch the real demonstration subprocess and encode frames from timestamped output on the
+# recording clock.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -25,6 +31,8 @@ def main():
     process = subprocess.Popen(args.command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     events = []
 
+    # Collect subprocess lines without blocking frame production; timestamps come from actual
+    # arrival times.
     def read_output():
         for line in process.stdout:
             messages.put((time.perf_counter() - started, line.rstrip()))

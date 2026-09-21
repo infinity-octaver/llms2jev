@@ -37,7 +37,7 @@ The rules above produce seven binary tasks per state. `iter_evaluate()` consumes
 
 Changing the original question dictionaries does not change a bound evaluator. Bind again to update rules. Evaluators borrow the runtime; the caller controls its lifetime. Owned runtimes serialize scoring and shutdown so that closing waits for active scoring to finish.
 
-Transformers selects CUDA when available and otherwise CPU; the example explicitly selects CPU. On Apple Silicon, select `device="mps"` explicitly; the default remains CPU when CUDA is unavailable. You can set `device`, `dtype`, and `batch_size`, or run the CLI example:
+Transformers selects CUDA when available and otherwise CPU; the example explicitly selects CPU. You can set `device`, `dtype`, and `batch_size`, or run the CLI example:
 
 ```bash
 uv run --extra transformers python examples/transformers_inference.py --model-path /path/to/model

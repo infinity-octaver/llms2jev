@@ -1,9 +1,14 @@
+"""Composition root for the standalone Ollama-backed HTTP service. Lifespan startup creates
+the owned async client and evaluator; shutdown releases the client without stopping the
+external daemon. Authentication and served-model identity belong here, while parsing and
+evaluation remain reusable lower-layer components.
+"""
 from __future__ import annotations
 
+from typing import Any, AsyncIterator, Dict, Optional
+
 import hmac
-from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Any
 
 from ..application.service import AsyncLLM2Jev
 from ..contracts import BinaryLabels, ModelIdentity
@@ -12,9 +17,11 @@ from ..runtime.ollama.configuration import client_options
 from ..transport.http import register_systemone_route
 
 
+# Compose routing, identity, authentication, and lifespan ownership without loading optional
+# dependencies on import.
 def create_app(
     *, model: str, ollama_host: str = "http://localhost:11434",
-    served_model_name: str | None = None, api_key: str | None = None,
+    served_model_name: Optional[str] = None, api_key: Optional[str] = None,
     timeout: float = 120.0,
     yes_label: str = "yes", no_label: str = "no",
 ) -> Any:
@@ -31,6 +38,8 @@ def create_app(
     if api_key is not None and (not isinstance(api_key, str) or not api_key):
         raise ValueError("api_key must be a non-empty string when supplied")
 
+    # Create the client once at startup and remove its borrowed evaluator before releasing the
+    # resource at shutdown.
     @asynccontextmanager
     async def lifespan(app: Any) -> AsyncIterator[None]:
         async with AsyncOllamaRuntime(
@@ -46,6 +55,8 @@ def create_app(
     if api_key is not None:
         expected = f"Bearer {api_key}".encode("utf-8")
 
+        # Check bearer credentials before route execution, using constant-time byte comparison for
+        # the supplied secret.
         @app.middleware("http")
         async def authenticate(request: Any, call_next: Any) -> Any:
             supplied = request.headers.get("authorization", "").encode("utf-8")
@@ -56,13 +67,17 @@ def create_app(
                 )
             return await call_next(request)
 
+    # Report process liveness only; do not disguise upstream model readiness as a successful
+    # health response.
     @app.get("/health")
-    async def health() -> dict[str, str]:
+    async def health() -> Dict[str, str]:
         # Liveness only: scoring reports upstream model/server failures.
         return {"status": "ok"}
 
+    # Publish the configured served identity, not a scan of models available on the upstream
+    # daemon.
     @app.get("/v1/models")
-    async def models() -> dict[str, object]:
+    async def models() -> Dict[str, object]:
         return {"object": "list", "data": [{
             "id": identity.name, "object": "model", "owned_by": "ollama",
         }]}

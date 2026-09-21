@@ -1,4 +1,7 @@
-"""CPU tensor tests with deterministic model/tokenizer doubles; no model files."""
+"""Tensor-path regression with deterministic logits and controlled tokenizer output. Tests
+observe mask endpoints, configuration, local-only loading, empty input rejection, and
+resource release without model files.
+"""
 
 import importlib.util
 import math
@@ -12,6 +15,8 @@ from llm2jev import TransformersRuntime
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "install the transformers extra for CPU tensor tests")
 class TransformersScoringTests(unittest.TestCase):
+    # Install deterministic tensor and tokenizer doubles, with cleanup restoring provider imports
+    # after each scenario.
     def setUp(self):
         import torch
         self.torch = torch
@@ -31,6 +36,8 @@ class TransformersScoringTests(unittest.TestCase):
         self.addCleanup(self.modules.stop)
         self.prompts = tuple(({"role": "user", "content": str(index)},) for index in range(3))
 
+    # Deterministic tensors expose accidental scoring of padded positions and verify exact label
+    # conditioning.
     def test_variable_length_batches_use_final_nonpadding_logits(self):
         torch = self.torch
         # One left-padded row and one right-padded row in the same batch.
@@ -61,6 +68,8 @@ class TransformersScoringTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "closed"):
             runtime.score(model="request-label", prompts=self.prompts)
 
+    # Provider construction must honor explicit dtype and device choices while keeping model
+    # loading local-only.
     def test_dtype_and_local_loading_configuration(self):
         with TransformersRuntime("local-model", device="cpu", dtype="float32"):
             pass
@@ -71,6 +80,8 @@ class TransformersScoringTests(unittest.TestCase):
         self.model.to.assert_called_once_with("cpu")
         self.model.eval.assert_called_once()
 
+    # Tokenizer and dtype preconditions fail before allocating weights that cannot execute the
+    # requested path.
     def test_rejects_invalid_dtype_and_missing_padding_before_loading_model(self):
         for dtype in ("not_a_dtype", "softmax"):
             with self.subTest(dtype=dtype), self.assertRaises(ValueError):
@@ -82,6 +93,7 @@ class TransformersScoringTests(unittest.TestCase):
             TransformersRuntime("local-model", device="cpu")
         self.auto_model.from_pretrained.assert_not_called()
 
+    # Empty scoring work must fail without invoking a tensor forward pass.
     def test_rejects_empty_prompts_before_running_model(self):
         with TransformersRuntime("local-model", device="cpu") as runtime:
             with self.assertRaises(ValueError):
