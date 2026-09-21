@@ -1,0 +1,2644 @@
+{
+  "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "mps",
+  "dtype": "float32",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "versions": {
+    "llm2jev": "0.1.0",
+    "torch": "2.14.0",
+    "transformers": "5.17.0"
+  },
+  "runtime_sha256": "b7fe2bbe54adc9d2bade91b4c20c22b52192b0eeea6dd23f5b70a2930dfb8d42",
+  "benchmark_sha256": "17cadcbee626021faa4c3d4f0eebe85589340dd3311ffe076f6bae61288b5049",
+  "dataset_sha256": "1bbcd62cca51a979c0644f83878fd1e620423da0d4e1ce07e5da4cf86f8793eb",
+  "load_seconds": 10.087497166008689,
+  "cold": {
+    "binary": {
+      "milliseconds": 1280.061750090681,
+      "prediction": true,
+      "probability": 0.9449113011360168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449113011360168
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    "binary_full_logits": {
+      "milliseconds": 222.5923330988735,
+      "prediction": true,
+      "probability": 0.9449129104614258,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449129104614258
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    "label": {
+      "milliseconds": 784.7435829462484,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    "json": {
+      "milliseconds": 1467.5954579142854,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 61,
+      "output_tokens": 6
+    }
+  },
+  "summary": {
+    "binary": {
+      "p50_ms": 130.25622902205214,
+      "p95_ms": 181.99954205192626,
+      "mean_ms": 141.57720259067395,
+      "correct": 18,
+      "invalid": 0,
+      "runs": 36,
+      "true_positives": 18,
+      "false_positives": 18,
+      "false_negatives": 0,
+      "output_tokens": 0
+    },
+    "binary_full_logits": {
+      "p50_ms": 162.57466649403796,
+      "p95_ms": 301.0229169158265,
+      "mean_ms": 186.60189708720685,
+      "correct": 18,
+      "invalid": 0,
+      "runs": 36,
+      "true_positives": 18,
+      "false_positives": 18,
+      "false_negatives": 0,
+      "output_tokens": 0
+    },
+    "label": {
+      "p50_ms": 116.79395800456405,
+      "p95_ms": 519.5095420349389,
+      "mean_ms": 157.12422905360452,
+      "correct": 0,
+      "invalid": 36,
+      "runs": 36,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 18,
+      "output_tokens": 36
+    },
+    "json": {
+      "p50_ms": 780.9792920015752,
+      "p95_ms": 1546.7743331100792,
+      "mean_ms": 876.3321249732851,
+      "correct": 24,
+      "invalid": 9,
+      "runs": 36,
+      "true_positives": 15,
+      "false_positives": 3,
+      "false_negatives": 3,
+      "output_tokens": 315
+    }
+  },
+  "events": [
+    {
+      "repeat": 0,
+      "case": "r01",
+      "method": "binary",
+      "milliseconds": 87.3867500340566,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9449113011360168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449113011360168
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r01",
+      "method": "binary_full_logits",
+      "milliseconds": 110.70187506265938,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9449129104614258,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449129104614258
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r01",
+      "method": "label",
+      "milliseconds": 72.53279094584286,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r01",
+      "method": "json",
+      "milliseconds": 424.8339170590043,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 61,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 0,
+      "case": "r02",
+      "method": "binary_full_logits",
+      "milliseconds": 149.09595903009176,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9230612516403198,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9230612516403198
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r02",
+      "method": "label",
+      "milliseconds": 519.5095420349389,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 44,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r02",
+      "method": "json",
+      "milliseconds": 868.5550420777872,
+      "expected": false,
+      "prediction": false,
+      "output": "{\n  \"refund\": false\n}",
+      "input_tokens": 58,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 0,
+      "case": "r02",
+      "method": "binary",
+      "milliseconds": 159.83237500768155,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9230611324310303,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9230611324310303
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r03",
+      "method": "label",
+      "milliseconds": 102.18912502750754,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r03",
+      "method": "json",
+      "milliseconds": 1510.2809590753168,
+      "expected": true,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": true\n}\n```",
+      "input_tokens": 61,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 0,
+      "case": "r03",
+      "method": "binary",
+      "milliseconds": 158.12150004785508,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9791558980941772,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9791558980941772
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r03",
+      "method": "binary_full_logits",
+      "milliseconds": 169.38458406366408,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9791562557220459,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9791562557220459
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r04",
+      "method": "json",
+      "milliseconds": 1405.2115000085905,
+      "expected": false,
+      "prediction": false,
+      "output": "{\"refund\": false}",
+      "input_tokens": 65,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 0,
+      "case": "r04",
+      "method": "binary",
+      "milliseconds": 179.4255420099944,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9507021903991699,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9507021903991699
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r04",
+      "method": "binary_full_logits",
+      "milliseconds": 213.47629209049046,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9507012963294983,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9507012963294983
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r04",
+      "method": "label",
+      "milliseconds": 314.44537499919534,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r05",
+      "method": "binary",
+      "milliseconds": 101.78250004537404,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9830554723739624,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9830554723739624
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 105,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r05",
+      "method": "binary_full_logits",
+      "milliseconds": 145.8671250147745,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9830549955368042,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9830549955368042
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 105,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r05",
+      "method": "label",
+      "milliseconds": 111.89804202876985,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 49,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r05",
+      "method": "json",
+      "milliseconds": 651.4808749780059,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 63,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 0,
+      "case": "r06",
+      "method": "binary_full_logits",
+      "milliseconds": 250.6873330567032,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8986794948577881,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8986794948577881
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r06",
+      "method": "label",
+      "milliseconds": 243.9631250454113,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 46,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r06",
+      "method": "json",
+      "milliseconds": 1232.9512500436977,
+      "expected": false,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": false\n}\n```",
+      "input_tokens": 60,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 0,
+      "case": "r06",
+      "method": "binary",
+      "milliseconds": 118.07129194494337,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8986777663230896,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8986777663230896
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r07",
+      "method": "label",
+      "milliseconds": 108.03583392407745,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 50,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r07",
+      "method": "json",
+      "milliseconds": 1546.7743331100792,
+      "expected": true,
+      "prediction": true,
+      "output": "{\n  \"refund\": true\n}",
+      "input_tokens": 64,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 0,
+      "case": "r07",
+      "method": "binary",
+      "milliseconds": 124.65741601772606,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9614148736000061,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9614148736000061
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 106,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r07",
+      "method": "binary_full_logits",
+      "milliseconds": 123.63704200834036,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.961414098739624,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.961414098739624
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 106,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r08",
+      "method": "json",
+      "milliseconds": 631.4062910387293,
+      "expected": false,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 60,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 0,
+      "case": "r08",
+      "method": "binary",
+      "milliseconds": 169.97179097961634,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9901444911956787,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9901444911956787
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r08",
+      "method": "binary_full_logits",
+      "milliseconds": 228.4331249538809,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9901447296142578,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9901447296142578
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r08",
+      "method": "label",
+      "milliseconds": 136.61004102323204,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 46,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r09",
+      "method": "binary",
+      "milliseconds": 181.99954205192626,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.977229118347168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.977229118347168
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r09",
+      "method": "binary_full_logits",
+      "milliseconds": 160.52270808722824,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9772284030914307,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9772284030914307
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r09",
+      "method": "label",
+      "milliseconds": 118.43829206191003,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r09",
+      "method": "json",
+      "milliseconds": 654.608582961373,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 65,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 0,
+      "case": "r10",
+      "method": "binary_full_logits",
+      "milliseconds": 207.47145800851285,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9788193106651306,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9788193106651306
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 108,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r10",
+      "method": "label",
+      "milliseconds": 338.04087503813207,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 52,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r10",
+      "method": "json",
+      "milliseconds": 819.0811249660328,
+      "expected": false,
+      "prediction": false,
+      "output": "{\n  \"refund\": false\n}",
+      "input_tokens": 66,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 0,
+      "case": "r10",
+      "method": "binary",
+      "milliseconds": 118.48637496586889,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9788193106651306,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9788193106651306
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 108,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r11",
+      "method": "label",
+      "milliseconds": 559.452582965605,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 48,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 0,
+      "case": "r11",
+      "method": "json",
+      "milliseconds": 608.5207499563694,
+      "expected": true,
+      "prediction": true,
+      "output": "{\n  \"refund\": true\n}",
+      "input_tokens": 62,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 0,
+      "case": "r11",
+      "method": "binary",
+      "milliseconds": 106.53937491588295,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9446855187416077,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9446855187416077
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 104,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r11",
+      "method": "binary_full_logits",
+      "milliseconds": 133.59470898285508,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9446855187416077,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9446855187416077
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 104,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r12",
+      "method": "json",
+      "milliseconds": 983.0632499651983,
+      "expected": false,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": false\n}\n```",
+      "input_tokens": 65,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 0,
+      "case": "r12",
+      "method": "binary",
+      "milliseconds": 136.4876659354195,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8661316633224487,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8661316633224487
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r12",
+      "method": "binary_full_logits",
+      "milliseconds": 177.34279192518443,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8661300539970398,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8661300539970398
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 0,
+      "case": "r12",
+      "method": "label",
+      "milliseconds": 129.22404101118445,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r01",
+      "method": "binary_full_logits",
+      "milliseconds": 301.0229169158265,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9449129104614258,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449129104614258
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r01",
+      "method": "label",
+      "milliseconds": 202.47437502257526,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r01",
+      "method": "json",
+      "milliseconds": 718.3749160030857,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 61,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 1,
+      "case": "r01",
+      "method": "binary",
+      "milliseconds": 175.34716590307653,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9449113011360168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449113011360168
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r02",
+      "method": "label",
+      "milliseconds": 135.59758302289993,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 44,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r02",
+      "method": "json",
+      "milliseconds": 783.4467500215396,
+      "expected": false,
+      "prediction": false,
+      "output": "{\n  \"refund\": false\n}",
+      "input_tokens": 58,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 1,
+      "case": "r02",
+      "method": "binary",
+      "milliseconds": 129.15041705127805,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9230611324310303,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9230611324310303
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r02",
+      "method": "binary_full_logits",
+      "milliseconds": 162.3667919775471,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9230612516403198,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9230612516403198
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r03",
+      "method": "json",
+      "milliseconds": 1302.398124942556,
+      "expected": true,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": true\n}\n```",
+      "input_tokens": 61,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 1,
+      "case": "r03",
+      "method": "binary",
+      "milliseconds": 107.11612505838275,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9791558980941772,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9791558980941772
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r03",
+      "method": "binary_full_logits",
+      "milliseconds": 139.45420796517283,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9791562557220459,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9791562557220459
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r03",
+      "method": "label",
+      "milliseconds": 89.03387491591275,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r04",
+      "method": "binary",
+      "milliseconds": 123.29795898403972,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9507021903991699,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9507021903991699
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r04",
+      "method": "binary_full_logits",
+      "milliseconds": 171.37216695118695,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9507012963294983,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9507012963294983
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r04",
+      "method": "label",
+      "milliseconds": 115.83175009582192,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r04",
+      "method": "json",
+      "milliseconds": 673.292791005224,
+      "expected": false,
+      "prediction": false,
+      "output": "{\"refund\": false}",
+      "input_tokens": 65,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 1,
+      "case": "r05",
+      "method": "binary_full_logits",
+      "milliseconds": 237.21175000537187,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9830549955368042,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9830549955368042
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 105,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r05",
+      "method": "label",
+      "milliseconds": 160.34787497483194,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 49,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r05",
+      "method": "json",
+      "milliseconds": 664.9690839694813,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 63,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 1,
+      "case": "r05",
+      "method": "binary",
+      "milliseconds": 138.21400003507733,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9830554723739624,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9830554723739624
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 105,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r06",
+      "method": "label",
+      "milliseconds": 117.75616591330618,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 46,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r06",
+      "method": "json",
+      "milliseconds": 2044.990332913585,
+      "expected": false,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": false\n}\n```",
+      "input_tokens": 60,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 1,
+      "case": "r06",
+      "method": "binary",
+      "milliseconds": 140.59425005689263,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8986777663230896,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8986777663230896
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r06",
+      "method": "binary_full_logits",
+      "milliseconds": 135.99254202563316,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8986794948577881,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8986794948577881
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r07",
+      "method": "json",
+      "milliseconds": 778.5118339816108,
+      "expected": true,
+      "prediction": true,
+      "output": "{\n  \"refund\": true\n}",
+      "input_tokens": 64,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 1,
+      "case": "r07",
+      "method": "binary",
+      "milliseconds": 154.43862497340888,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9614148736000061,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9614148736000061
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 106,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r07",
+      "method": "binary_full_logits",
+      "milliseconds": 131.50250003673136,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.961414098739624,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.961414098739624
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 106,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r07",
+      "method": "label",
+      "milliseconds": 106.04362504091114,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 50,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r08",
+      "method": "binary",
+      "milliseconds": 116.15383403841406,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9901444911956787,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9901444911956787
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r08",
+      "method": "binary_full_logits",
+      "milliseconds": 163.7239169795066,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9901447296142578,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9901447296142578
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r08",
+      "method": "label",
+      "milliseconds": 119.59749995730817,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 46,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r08",
+      "method": "json",
+      "milliseconds": 673.174083000049,
+      "expected": false,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 60,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 1,
+      "case": "r09",
+      "method": "binary_full_logits",
+      "milliseconds": 296.46883404348046,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9772284030914307,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9772284030914307
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r09",
+      "method": "label",
+      "milliseconds": 205.21554199513048,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r09",
+      "method": "json",
+      "milliseconds": 757.946916972287,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 65,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 1,
+      "case": "r09",
+      "method": "binary",
+      "milliseconds": 166.015625,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.977229118347168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.977229118347168
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r10",
+      "method": "label",
+      "milliseconds": 138.24016600847244,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 52,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r10",
+      "method": "json",
+      "milliseconds": 754.3911250540987,
+      "expected": false,
+      "prediction": false,
+      "output": "{\n  \"refund\": false\n}",
+      "input_tokens": 66,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 1,
+      "case": "r10",
+      "method": "binary",
+      "milliseconds": 131.36204099282622,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9788193106651306,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9788193106651306
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 108,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r10",
+      "method": "binary_full_logits",
+      "milliseconds": 168.0683339945972,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9788193106651306,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9788193106651306
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 108,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r11",
+      "method": "json",
+      "milliseconds": 709.9803750170395,
+      "expected": true,
+      "prediction": true,
+      "output": "{\n  \"refund\": true\n}",
+      "input_tokens": 62,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 1,
+      "case": "r11",
+      "method": "binary",
+      "milliseconds": 132.63320794794708,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9446855187416077,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9446855187416077
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 104,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r11",
+      "method": "binary_full_logits",
+      "milliseconds": 171.75545811187476,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9446855187416077,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9446855187416077
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 104,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r11",
+      "method": "label",
+      "milliseconds": 120.08808297105134,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 48,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r12",
+      "method": "binary",
+      "milliseconds": 164.81433401349932,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8661316633224487,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8661316633224487
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r12",
+      "method": "binary_full_logits",
+      "milliseconds": 265.71075001265854,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8661300539970398,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8661300539970398
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 1,
+      "case": "r12",
+      "method": "label",
+      "milliseconds": 174.4162089889869,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 1,
+      "case": "r12",
+      "method": "json",
+      "milliseconds": 1208.6081660818309,
+      "expected": false,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": false\n}\n```",
+      "input_tokens": 65,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 2,
+      "case": "r01",
+      "method": "label",
+      "milliseconds": 97.19704103190452,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r01",
+      "method": "json",
+      "milliseconds": 794.8509169509634,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 61,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 2,
+      "case": "r01",
+      "method": "binary",
+      "milliseconds": 480.7793750660494,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9449113011360168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449113011360168
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r01",
+      "method": "binary_full_logits",
+      "milliseconds": 642.0951669570059,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9449129104614258,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9449129104614258
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r02",
+      "method": "json",
+      "milliseconds": 896.1694999597967,
+      "expected": false,
+      "prediction": false,
+      "output": "{\n  \"refund\": false\n}",
+      "input_tokens": 58,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 2,
+      "case": "r02",
+      "method": "binary",
+      "milliseconds": 96.57916601281613,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9230611324310303,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9230611324310303
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r02",
+      "method": "binary_full_logits",
+      "milliseconds": 126.82037497870624,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9230612516403198,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9230612516403198
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r02",
+      "method": "label",
+      "milliseconds": 82.25183305330575,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 44,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r03",
+      "method": "binary",
+      "milliseconds": 108.05841698311269,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9791558980941772,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9791558980941772
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r03",
+      "method": "binary_full_logits",
+      "milliseconds": 119.70666598062962,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9791562557220459,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9791562557220459
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 103,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r03",
+      "method": "label",
+      "milliseconds": 106.923499959521,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 47,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r03",
+      "method": "json",
+      "milliseconds": 1244.154749903828,
+      "expected": true,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": true\n}\n```",
+      "input_tokens": 61,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 2,
+      "case": "r04",
+      "method": "binary_full_logits",
+      "milliseconds": 155.8029999723658,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9507012963294983,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9507012963294983
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r04",
+      "method": "label",
+      "milliseconds": 103.87112502939999,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r04",
+      "method": "json",
+      "milliseconds": 513.2855830015615,
+      "expected": false,
+      "prediction": false,
+      "output": "{\"refund\": false}",
+      "input_tokens": 65,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 2,
+      "case": "r04",
+      "method": "binary",
+      "milliseconds": 109.96179201174527,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9507021903991699,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9507021903991699
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r05",
+      "method": "label",
+      "milliseconds": 92.12749998550862,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 49,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r05",
+      "method": "json",
+      "milliseconds": 427.9185840860009,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 63,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 2,
+      "case": "r05",
+      "method": "binary",
+      "milliseconds": 115.13229203410447,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9830554723739624,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9830554723739624
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 105,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r05",
+      "method": "binary_full_logits",
+      "milliseconds": 153.63670804072171,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9830549955368042,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9830549955368042
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 105,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r06",
+      "method": "json",
+      "milliseconds": 1019.4235000526533,
+      "expected": false,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": false\n}\n```",
+      "input_tokens": 60,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 2,
+      "case": "r06",
+      "method": "binary",
+      "milliseconds": 118.22395899798721,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8986777663230896,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8986777663230896
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r06",
+      "method": "binary_full_logits",
+      "milliseconds": 133.38016695342958,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8986794948577881,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8986794948577881
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r06",
+      "method": "label",
+      "milliseconds": 90.36441694479436,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 46,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r07",
+      "method": "binary",
+      "milliseconds": 140.53845906164497,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9614148736000061,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9614148736000061
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 106,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r07",
+      "method": "binary_full_logits",
+      "milliseconds": 162.61833300814033,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.961414098739624,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.961414098739624
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 106,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r07",
+      "method": "label",
+      "milliseconds": 111.83720803819597,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 50,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r07",
+      "method": "json",
+      "milliseconds": 733.1466249888763,
+      "expected": true,
+      "prediction": true,
+      "output": "{\n  \"refund\": true\n}",
+      "input_tokens": 64,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 2,
+      "case": "r08",
+      "method": "binary_full_logits",
+      "milliseconds": 154.26529198884964,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9901447296142578,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9901447296142578
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r08",
+      "method": "label",
+      "milliseconds": 91.16508299484849,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 46,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r08",
+      "method": "json",
+      "milliseconds": 474.73541693761945,
+      "expected": false,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 60,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 2,
+      "case": "r08",
+      "method": "binary",
+      "milliseconds": 112.17004200443625,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9901444911956787,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9901444911956787
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 102,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r09",
+      "method": "label",
+      "milliseconds": 89.49795796070248,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r09",
+      "method": "json",
+      "milliseconds": 473.3841249253601,
+      "expected": true,
+      "prediction": true,
+      "output": "{\"refund\": true}",
+      "input_tokens": 65,
+      "output_tokens": 6
+    },
+    {
+      "repeat": 2,
+      "case": "r09",
+      "method": "binary",
+      "milliseconds": 147.6332499878481,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.977229118347168,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.977229118347168
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r09",
+      "method": "binary_full_logits",
+      "milliseconds": 163.4907079860568,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9772284030914307,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9772284030914307
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r10",
+      "method": "json",
+      "milliseconds": 835.6837079627439,
+      "expected": false,
+      "prediction": false,
+      "output": "{\n  \"refund\": false\n}",
+      "input_tokens": 66,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 2,
+      "case": "r10",
+      "method": "binary",
+      "milliseconds": 109.63733296375722,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9788193106651306,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9788193106651306
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 108,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r10",
+      "method": "binary_full_logits",
+      "milliseconds": 143.8270000508055,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.9788193106651306,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9788193106651306
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 108,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r10",
+      "method": "label",
+      "milliseconds": 105.80595792271197,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 52,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r11",
+      "method": "binary",
+      "milliseconds": 132.1555410977453,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9446855187416077,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9446855187416077
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 104,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r11",
+      "method": "binary_full_logits",
+      "milliseconds": 184.62870793882757,
+      "expected": true,
+      "prediction": true,
+      "probability": 0.9446855187416077,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.9446855187416077
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 104,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r11",
+      "method": "label",
+      "milliseconds": 130.88487507775426,
+      "expected": true,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 48,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r11",
+      "method": "json",
+      "milliseconds": 825.278582982719,
+      "expected": true,
+      "prediction": true,
+      "output": "{\n  \"refund\": true\n}",
+      "input_tokens": 62,
+      "output_tokens": 9
+    },
+    {
+      "repeat": 2,
+      "case": "r12",
+      "method": "binary_full_logits",
+      "milliseconds": 162.5309999799356,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8661300539970398,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8661300539970398
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    },
+    {
+      "repeat": 2,
+      "case": "r12",
+      "method": "label",
+      "milliseconds": 115.56333291810006,
+      "expected": false,
+      "prediction": null,
+      "output": "Yes",
+      "input_tokens": 51,
+      "output_tokens": 1
+    },
+    {
+      "repeat": 2,
+      "case": "r12",
+      "method": "json",
+      "milliseconds": 903.07283308357,
+      "expected": false,
+      "prediction": null,
+      "output": "```json\n{\n  \"refund\": false\n}\n```",
+      "input_tokens": 65,
+      "output_tokens": 13
+    },
+    {
+      "repeat": 2,
+      "case": "r12",
+      "method": "binary",
+      "milliseconds": 104.00995903182775,
+      "expected": false,
+      "prediction": true,
+      "probability": 0.8661316633224487,
+      "output": {
+        "model": "/Users/macbook.silan.tech/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.8661316633224487
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      },
+      "input_tokens": 107,
+      "output_tokens": 0
+    }
+  ]
+}

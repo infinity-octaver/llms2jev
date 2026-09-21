@@ -108,3 +108,9 @@ Implementation modules were relocated to `runtime/transformers/runtime.py`, `run
 Empty or single-option Choice objects can still be constructed and serialized, but binding/evaluation rejects them before scoring. Score rejects mappings and other unordered/non-sequence rubrics. JSON input rejects non-finite values. `to_json()` provides lossless machine output; `.json` retains its established rounded display behavior.
 
 The [API reference](api.md) specifies call signatures. The [implementation plan](implementation-plan.md) separates delivered behavior from remaining workload evaluation.
+
+## Tensor execution policy
+
+Transformers uses right padding and reads each row's final real token. Actual tiny GPT-2 and Qwen2 tests verify that scores are independent of batch composition, including learned absolute positions.
+
+Models that explicitly declare `logits_to_keep` project only the suffix beginning at the earliest row endpoint. A single unpadded record therefore projects one position, and variable-length batches retain every required endpoint. Models without that native capability require full logits. Both paths use the same label normalization, disable KV caching, and are checked for numerical equivalence. This reduces vocabulary projection work; it does not remove candidate prefills.

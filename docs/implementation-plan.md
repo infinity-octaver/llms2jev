@@ -48,3 +48,14 @@ The [evaluation protocol](evaluation.md) defines the evidence needed for model q
 - Define token-budget admission, per-record alignment, partial failures, and usage attribution before adding cross-request batching.
 
 Ollama requires one generated token per candidate to expose label logprobs; this is the explicit exception to the original strict prefill-only design. Transformers remains prefill-only. Generated text is never parsed into answers. There is no implicit model routing, guessed probability for missing labels, or automatic workflow action.
+
+## 0.1.0 release validation
+
+- Fixed batch-dependent absolute positions by setting right padding at the Transformers boundary.
+- Added capability-based native tail-logit projection; tiny GPT-2/Qwen2 tests check batch invariance and equivalence with full logits.
+- Built a wheel and ran it in a separate environment with real Qwen weights on Apple M4/MPS. Published per-record observations, model revisions, runtime versions, quality counts, a projection ablation, and label/JSON baselines.
+- Recorded a real subprocess demonstration at wall-clock speed, including an incorrect decision. See [local results](evaluation.md#real-local-runs).
+- Live Ollama execution succeeded but its sample routing decision was incorrect. Default small-model binary configurations also failed the refund smoke task; configured execution improved but is not production-ready.
+- Release scope is an isolated branch based on `39243f7` plus these validated changes. Concurrent workspace API/module migrations were not included.
+
+Remaining: held-out application evaluation, calibration and abstention, constrained-JSON comparison, many-candidate/long-context scaling, downstream filter economics, and deployment-specific provider validation. The measured speedups do not establish universal end-to-end application savings.
