@@ -65,3 +65,10 @@ The [evaluation protocol](evaluation.md) defines the evidence needed for model q
 - Define token-budget admission, per-record alignment, partial failures, and usage attribution before adding cross-request batching.
 
 Ollama requires one generated token per candidate to expose label logprobs; this is the explicit exception to the original strict prefill-only design. Transformers remains prefill-only. Generated text is never parsed into answers. There is no implicit model routing, guessed probability for missing labels, or automatic workflow action.
+
+## Attribution and contributor onboarding
+
+Completed: README and API documentation explicitly credit TypeSafe’s Jev for the
+state/questions interface and Choice, Score, and Noul vocabulary. The contribution
+guide and PR template document architecture, regression testing, compatibility,
+and reproducible performance evidence requirements.

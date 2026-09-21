@@ -16,3 +16,4 @@
 | Review delivery status and pending experiments | [Implementation plan](implementation-plan.md) |
 | Review resolved design problems | [Design review record](decisions/review-resolution.md) |
 | Review current defects, originality, and workload value | [Project review](decisions/project-review.md) |
+| Submit a focused change and verify a PR | [Contribution guide](../CONTRIBUTING.md) |

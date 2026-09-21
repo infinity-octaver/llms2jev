@@ -1,5 +1,11 @@
 # Python API
 
+## Design attribution
+
+LLM2Jev’s public API design is inspired by [TypeSafe’s Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev). The `state` plus typed `questions` interface and the `Choice`, `Score`, and `Noul` vocabulary follow [TypeSafe’s published API primitives](https://docs.typesafe.ai/introduction). Credit for these interface concepts belongs to TypeSafe; they are not new primitives introduced by LLM2Jev.
+
+This package implements those interface ideas through binary next-token scoring over existing models. Its normalization, rubric expectation, and concentration-based confidence are documented local semantics, not evidence of Jev model equivalence, calibrated confidence, or complete external API conformance. See [protocol semantics](concepts.md).
+
 Import public types from `llm2jev`. Model packages are loaded only when a concrete runtime is constructed; importing the core API does not require torch, transformers, FastAPI, or httpx.
 
 Use `LLM2Jev(runtime=...)` to inject model execution. Custom runtimes return `BinaryScores`; question/answer JSON contracts are defined in the API reference.

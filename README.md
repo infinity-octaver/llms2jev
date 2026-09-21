@@ -10,6 +10,8 @@ The goal is to reduce decoding and parsing overhead in repeated semantic decisio
 
 ## The idea from Jev
 
+LLM2Jev’s public API design is inspired by [TypeSafe’s Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev). The `state` plus typed `questions` interface and the `Choice`, `Score`, and `Noul` vocabulary follow [TypeSafe’s published API primitives](https://docs.typesafe.ai/introduction). Credit for these interface concepts belongs to TypeSafe; they are not new primitives introduced by LLM2Jev.
+
 [TypeSafe's Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) makes typed decisions over supplied state. It motivates a useful application question: how much work can software avoid when it needs a bounded judgment rather than generated text?
 
 LLM2Jev explores that question using existing language models. It implements Jev-style `Choice`, `Score`, and `Noul` responses through next-token binary scoring. It does not reproduce Jev's architecture, training, calibrated probabilities, or parallel sampler, and external API conformance has not been established. This is an independent project.
@@ -192,5 +194,13 @@ uv build
 ```
 
 Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; the small local-model experiment establishes bounded execution evidence; held-out accuracy, calibration, scaling, and downstream cost remain open evaluation work in the [implementation plan](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/implementation-plan.md).
+
+## Contributions — PRs welcome
+
+PRs are welcome: bug fixes, clearer documentation, reproducible evaluations, and runtime improvements tied to a concrete use case. For architectural or public API changes, open an issue first to discuss the behavior and tradeoffs.
+
+Describe the problem, the resulting behavior, and the checks you ran. Keep changes focused, preserve documented contracts, and include regression tests for behavior changes. Performance claims need reproducible measurements with hardware, dependency versions, baselines, and correctness results. Retain source attribution when adapting ideas or code.
+
+See the [contribution guide](https://github.com/Qingbolan/llm2jev-releases/blob/main/CONTRIBUTING.md) for setup, architecture rules, and the PR checklist. Submit PRs to [llm2jev-releases](https://github.com/Qingbolan/llm2jev-releases/pulls).
 
 Licensed under [MIT](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/LICENSE).
