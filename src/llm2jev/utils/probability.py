@@ -1,44 +1,48 @@
+"""Numeric contracts shared by scoring evidence and categorical answers.
+
+A support vector contains independent Bernoulli probabilities and need not sum
+to one. A categorical distribution represents mutually exclusive alternatives
+and must have unit mass. Keeping those contracts separate prevents accidental
+normalization at the runtime boundary. Errors identify fields, never labels.
+"""
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping, Sequence
-from typing import TypeVar
+from typing import Dict, Iterable, Mapping, Tuple, TypeVar
 
 
-K = TypeVar("K")
+LabelT = TypeVar("LabelT")
+MASS_TOLERANCE = 1e-6
 
 
-def validate_probability(value: float, field: str = "probability") -> float:
-    """Validate and return one finite probability."""
-
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{field} must be a number from 0 to 1")
-    if not math.isfinite(value) or not 0 <= value <= 1:
-        raise ValueError(f"{field} must be a number from 0 to 1")
-    return float(value)
-
-
-def validate_probabilities(probabilities: Sequence[float]) -> tuple[float, ...]:
-    """Validate a non-empty sequence of probabilities."""
-
-    values = tuple(probabilities)
-    if not values:
-        raise ValueError("probabilities must not be empty")
-    return tuple(validate_probability(value, "probability") for value in values)
+# Booleans are numeric in Python but are not measured probabilities in this contract.
+def probability_mass(value: float, field: str = "probability") -> float:
+    numeric = isinstance(value, (int, float)) and not isinstance(value, bool)
+    if numeric and 0 <= value <= 1:
+        converted = float(value)
+        if math.isfinite(converted) and 0.0 <= converted <= 1.0:
+            return converted
+    raise ValueError(f"{field} requires finite numeric mass in [0, 1]")
 
 
-def copy_probability_distribution(
-    probabilities: Mapping[K, float],
-) -> dict[K, float]:
-    """Copy and validate a non-empty probability distribution."""
+# Materialize once to preserve candidate order and reject a scorer with no evidence.
+def support_values(source: Iterable[float]) -> Tuple[float, ...]:
+    result = tuple(map(probability_mass, source))
+    if result:
+        return result
+    raise ValueError("candidate support cannot be empty")
 
-    copied = {
-        key: validate_probability(probability, f"probability for {key!r}")
-        for key, probability in probabilities.items()
-    }
-    if not copied:
-        raise ValueError("probabilities must not be empty")
-    if not math.isclose(math.fsum(copied.values()), 1.0, abs_tol=1e-6):
-        raise ValueError("probabilities must sum to 1")
-    return copied
 
+# Validate unit mass without altering it; normalization belongs to inference policy.
+def categorical_mass(source: Mapping[LabelT, float]) -> Dict[LabelT, float]:
+    labels = tuple(source)
+    weights = support_values(source[label] for label in labels)
+    total = math.fsum(weights)
+    if not math.isclose(total, 1.0, abs_tol=MASS_TOLERANCE):
+        raise ValueError("categorical probability mass must sum to one")
+    return dict(zip(labels, weights))
+
+
+# Integer rubric indices encode equal spacing; use compensated summation for small masses.
+def ordinal_expectation(distribution: Mapping[int, float]) -> float:
+    return math.fsum(position * weight for position, weight in distribution.items())

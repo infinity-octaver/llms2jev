@@ -1,7 +1,12 @@
+"""Route adapter translating domain and runtime failures into scoped HTTP outcomes.
+Framework body errors and scoring failures must not echo input state or model prompts.
+The host application supplies a checked async evaluator; registering this route does not
+replace unrelated application exception handlers.
+"""
 from __future__ import annotations
 
-from collections.abc import Callable, Coroutine
-from typing import TYPE_CHECKING, Any
+from typing import Any, Callable, Coroutine, Dict, Optional, TYPE_CHECKING
+
 
 from ..contracts import InvalidRequestError, ModelNotFoundError
 from ..application.service import AsyncLLM2Jev
@@ -12,7 +17,8 @@ if TYPE_CHECKING:
     from starlette.responses import Response
 
 
-def register_systemone_route(app: Any, *, evaluator: AsyncLLM2Jev | None = None) -> Any:
+# Attach only this route's policy and require explicit model identity for injected evaluators.
+def register_systemone_route(app: Any, *, evaluator: Optional[AsyncLLM2Jev] = None) -> Any:
     """Attach the route to an app whose lifespan supplies its evaluator."""
     if evaluator is not None and evaluator.model_identity is None:
         raise ValueError("HTTP evaluators require an explicit model_identity")
@@ -32,9 +38,12 @@ def register_systemone_route(app: Any, *, evaluator: AsyncLLM2Jev | None = None)
     class SystemOneRoute(APIRoute):
         """Keep framework validation from echoing raw request bodies."""
 
+        # Wrap framework validation locally so unrelated host routes retain their own handlers.
         def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
             handler = super().get_route_handler()
 
+            # Convert framework body errors to content-free diagnostics before they can echo raw
+            # input.
             async def validated(request: Request) -> Response:
                 try:
                     return await handler(request)
@@ -45,7 +54,8 @@ def register_systemone_route(app: Any, *, evaluator: AsyncLLM2Jev | None = None)
 
             return validated
 
-    async def systemone(payload: dict[str, object]) -> dict[str, object]:
+    # Separate parse, identity, and scoring failures into 422, 404, and sanitized 500 outcomes.
+    async def systemone(payload: Dict[str, object]) -> Dict[str, object]:
         try:
             request = parse_request(payload)
         except (TypeError, ValueError) as error:

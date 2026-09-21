@@ -1,10 +1,18 @@
+"""Validate connection settings before allocating an Ollama HTTP client. Provider
+configuration owns URL, timeout, and retention constraints without depending on scoring,
+web routing, or event-loop state. The resulting options are shared by synchronous and
+asynchronous adapters.
+"""
 from __future__ import annotations
+
+from typing import Dict
 
 import math
 from urllib.parse import urlsplit
 
 
-def client_options(host: str, timeout: float, keep_alive: str) -> dict[str, object]:
+# Validate URL, timeout, and retention policy before allocating either kind of HTTP client.
+def client_options(host: str, timeout: float, keep_alive: str) -> Dict[str, object]:
     if not isinstance(host, str):
         raise ValueError("host must be an HTTP or HTTPS URL")
     url = urlsplit(host)
