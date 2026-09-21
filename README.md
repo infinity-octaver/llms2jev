@@ -8,7 +8,7 @@ A concrete use case is filtering support messages for refund requests before a m
 
 **In the measured configuration, yes—by a modest amount against one-token generation. It is not a general acceleration switch, and the tested small model is not accurate enough for unattended refund decisions.**
 
-Installed wheel `llm2jev==0.1.0`; Apple M4, 24 GB RAM; Qwen2.5-0.5B-Instruct; MPS, float32; 12 hand-authored English records × 3 repetitions. The configured predicate uses `Yes`/`No` and the explicit example renderer. The one-token baseline uses the same prompt. Timings include tokenization, model execution, synchronization, and output handling; model loading is excluded.
+Measured wheel `llm2jev==0.1.0` (identical scoring code in 0.1.1); Apple M4, 24 GB RAM; Qwen2.5-0.5B-Instruct; MPS, float32; 12 hand-authored English records × 3 repetitions. The configured predicate uses `Yes`/`No` and the explicit example renderer. The one-token baseline uses the same prompt. Timings include tokenization, model execution, synchronization, and output handling; model loading is excluded.
 
 | Method | Median / p95 per record | Correct unique records | Generated tokens / record |
 | --- | ---: | ---: | ---: |
@@ -19,22 +19,22 @@ Installed wheel `llm2jev==0.1.0`; Apple M4, 24 GB RAM; Qwen2.5-0.5B-Instruct; MP
 
 Tail projection reduced median scoring time by **18.1%** versus full logits (1.22×), and this scoring path took **13.7% less time** than one-token generation (1.16×). JSON was slower **and less accurate** here; that comparison does not establish equal-quality application savings. It is prompted JSON, not grammar-constrained decoding.
 
-![Measured latency and correctness, including the shortest generated-label baseline](https://raw.githubusercontent.com/Qingbolan/LLM2JEV/v0.1.0/docs/assets/benchmark-local.png)
+![Measured latency and correctness, including the shortest generated-label baseline](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/benchmark-local.png)
 
-These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/LLM2JEV/tree/v0.1.0/benchmarks).
+These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/llm2jev-releases/tree/v0.1.1/benchmarks).
 
 ## Watch the actual run
 
-[![Actual installed-wheel run, including an incorrect refund decision](https://raw.githubusercontent.com/Qingbolan/LLM2JEV/v0.1.0/docs/assets/local-inference-poster.png)](https://github.com/Qingbolan/LLM2JEV/raw/refs/tags/v0.1.0/docs/assets/local-inference.mp4)
+[![Actual installed-wheel run, including an incorrect refund decision](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/local-inference-poster.png)](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.1.1/docs/assets/local-inference.mp4)
 
-[Play/download the 13-second MP4](https://github.com/Qingbolan/LLM2JEV/raw/refs/tags/v0.1.0/docs/assets/local-inference.mp4). This records a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/assets/local-inference.json).
+[Play/download the 13-second MP4](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.1.1/docs/assets/local-inference.mp4). This records a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/assets/local-inference.json).
 
 ## Install and run
 
 Python 3.10+:
 
 ```bash
-pip install 'llm2jev[transformers]==0.1.0'
+pip install 'llm2jev[transformers]==0.1.1'
 ```
 
 Download weights explicitly once; inference loads local files only:
@@ -80,7 +80,7 @@ with TransformersRuntime(model_path, device="mps", dtype="float32",
 
 The recorded demo returned `P(refund) ≈ 0.391788` for that message, with 58 input tokens and zero output tokens. Numerical results can vary by device and dependency version. A fixed threshold of 0.5 is used for the smoke comparison; select application thresholds on labeled validation data before deployment.
 
-For Ollama, install `llm2jev[ollama]` and use a running model server. A real `llama3.2:1b` mixed request completed with 817 input and 7 output tokens, but misrouted the delivery message; successful API execution alone does not establish correctness. [Ollama guide](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/guides/ollama.md) · [Python API](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/guides/python.md) · [HTTP service](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/guides/http.md).
+For Ollama, install `llm2jev[ollama]` and use a running model server. A real `llama3.2:1b` mixed request completed with 817 input and 7 output tokens, but misrouted the delivery message; successful API execution alone does not establish correctness. [Ollama guide](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/guides/ollama.md) · [Python API](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/guides/python.md) · [HTTP service](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/guides/http.md).
 
 ## What is saved, and what still costs work?
 
@@ -93,7 +93,7 @@ Transformers generates zero tokens. For models exposing native `logits_to_keep`,
 
 Each Choice option or Score level adds a candidate. Instructions-only Noul needs one. **500 messages × 4 categories still means 2,000 candidate prefills.** Binding reuses rules; it does not cache model prefixes. Long inputs, many candidates, or a short generated-label baseline can erase the benefit. Filtering saves downstream work only when its cost is repaid by the calls avoided, at acceptable recall.
 
-Typed output guarantees shape, not correctness. Binary probabilities condition on the selected label tokens. Choice/Score confidence measures distribution concentration, not calibrated accuracy; there is no automatic abstention. Score assumes equally spaced rubric levels. [Protocol semantics](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/concepts.md).
+Typed output guarantees shape, not correctness. Binary probabilities condition on the selected label tokens. Choice/Score confidence measures distribution concentration, not calibrated accuracy; there is no automatic abstention. Score assumes equally spaced rubric levels. [Protocol semantics](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/concepts.md).
 
 ## Scope and verification
 
@@ -101,4 +101,4 @@ Inspired by [TypeSafe's Jev](https://typesafe.ai/blog/introducing-system-one-mod
 
 The release passed 148 unit/tensor tests, recursive compilation, type checking, wheel/source builds, isolated installation, real Transformers inference, and an Ollama smoke request. Quality and scaling remain application evaluation work. The release branch contains the validated implementation; concurrent workspace architecture migrations were excluded.
 
-[Evaluation details](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/evaluation.md) · [Architecture](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/architecture.md) · [Implementation plan](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/docs/implementation-plan.md) · [MIT license](https://github.com/Qingbolan/LLM2JEV/blob/v0.1.0/LICENSE)
+[Evaluation details](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/evaluation.md) · [Architecture](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/architecture.md) · [Implementation plan](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/implementation-plan.md) · [MIT license](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/LICENSE)
