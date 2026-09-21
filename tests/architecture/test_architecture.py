@@ -1,0 +1,105 @@
+"""Public-interface and dependency-direction checks."""
+
+import ast
+from importlib.util import resolve_name
+import inspect
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+import llm2jev
+
+
+class ArchitectureTests(unittest.TestCase):
+    def test_public_runtime_and_decision_exports_are_available(self):
+        expected = {
+            "Answer", "AsyncBinaryRuntime", "BinaryRuntime", "BinaryScores", "BinaryQuestion",
+            "ChatMessage", "ChatPrompt", "Choice", "ChoiceAnswer", "DefaultPromptRenderer",
+            "JSONContent", "JSONValue", "JevRequest", "JevResponse", "LLM2Jev",
+            "Noul", "NoulAnswer", "Normalizer", "PromptRenderer", "Score", "ScoreAnswer",
+            "OllamaRuntime", "AsyncOllamaRuntime", "OllamaScoringError", "State", "TransformersRuntime", "Usage", "assemble_response",
+            "compile_binary_questions", "normalize_l1", "serialize_content",
+        }
+        self.assertTrue(expected <= set(llm2jev.__all__))
+        for name in llm2jev.__all__:
+            self.assertTrue(hasattr(llm2jev, name), name)
+        self.assertEqual(len(llm2jev.__all__), len(set(llm2jev.__all__)))
+
+    def test_removed_names_and_modules_are_not_compatibility_aliases(self):
+        root = Path(llm2jev.__file__).resolve().parent
+        for name in ('BinaryBackend', 'AsyncBinaryBackend', 'BinaryBackendOutput',
+                     'OllamaBackend', 'AsyncOllamaBackend', 'TransformersBackend'):
+            self.assertFalse(hasattr(llm2jev, name), name)
+        for path in ('backend', 'inference/execution', 'transport/application.py', 'server.py'):
+            self.assertFalse((root / path).exists(), path)
+        for service in (llm2jev.LLM2Jev, llm2jev.AsyncLLM2Jev):
+            parameters = inspect.signature(service).parameters
+            self.assertIn('runtime', parameters)
+            self.assertNotIn('backend', parameters)
+            self.assertEqual(parameters['runtime'].kind, inspect.Parameter.KEYWORD_ONLY)
+
+    def test_core_import_does_not_load_optional_runtime_packages(self):
+        source_root = str(Path(llm2jev.__file__).resolve().parent.parent)
+        script = (
+            "import sys; sys.path.insert(0, sys.argv[1]); import llm2jev; "
+            "assert not {'torch', 'transformers', 'fastapi', 'httpx'} & set(sys.modules)"
+        )
+        subprocess.run([sys.executable, '-S', '-c', script, source_root], check=True, capture_output=True)
+
+    def test_dependency_direction_in_every_subpackage(self):
+        root = Path(llm2jev.__file__).resolve().parent
+        allowed = {
+            'core': {'core', 'utils'},
+            'utils': {'utils', 'core'},
+            'contracts': {'core', 'utils'},
+            'inference': {'inference', 'contracts', 'core', 'utils'},
+            'runtime': {'runtime', 'contracts', 'core', 'utils'},
+            'application': {'application', 'inference', 'contracts', 'core', 'utils'},
+            'transport': {'transport', 'application', 'contracts', 'core'},
+            'serving': {'serving', 'transport', 'application', 'runtime', 'contracts'},
+        }
+        for path in root.rglob('*.py'):
+            relative = path.relative_to(root).with_suffix('')
+            owner = relative.parts[0]
+            if owner == '__init__':
+                continue  # The deliberate public facade composes all layers.
+            package = '.'.join(('llm2jev', *relative.parts[:-1]))
+            for target in imported_modules(path.read_text(), package):
+                if not target.startswith('llm2jev'):
+                    continue
+                with self.subTest(path=relative, target=target):
+                    self.assertNotEqual(target, 'llm2jev', 'Internals must not import the root facade')
+                    self.assertIn(target.split('.')[1], allowed[owner])
+                    if owner == 'utils' and target.startswith('llm2jev.core'):
+                        self.assertEqual(target, 'llm2jev.core.types')
+                    if relative.parts[:2] == ('inference', 'compilation'):
+                        if target.startswith('llm2jev.inference'):
+                            self.assertTrue(target.startswith('llm2jev.inference.compilation.'))
+                    if relative.parts == ('transport', 'parsing'):
+                        self.assertTrue(target.startswith('llm2jev.core.'))
+                    if relative.parts[:2] in (('runtime', 'ollama'), ('runtime', 'transformers')):
+                        provider = 'llm2jev.' + '.'.join(relative.parts[:2])
+                        if target.startswith('llm2jev.runtime.'):
+                            self.assertTrue(
+                                target.startswith(provider + '.') or target == 'llm2jev.runtime.lifecycle',
+                                'Providers may share lifecycle but must not import each other',
+                            )
+
+    def test_import_inspection_handles_absolute_relative_and_from_package(self):
+        source = 'import llm2jev.runtime\nfrom .. import inference\nfrom ..core import types\n'
+        self.assertEqual(set(imported_modules(source, 'llm2jev.runtime')), {
+            'llm2jev.runtime', 'llm2jev.inference', 'llm2jev.core',
+        })
+
+
+def imported_modules(source, package):
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            yield from (alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            base = resolve_name('.' * node.level + (node.module or ''), package) if node.level else node.module
+            if node.module is None:
+                yield from (base + '.' + alias.name for alias in node.names)
+            else:
+                yield base

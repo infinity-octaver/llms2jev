@@ -1,0 +1,39 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --group dev
+      - run: uv run --no-sync python -m unittest discover -s tests -v
+      - run: uv run --no-sync python -m compileall -q src tests
+      - run: uv run --no-sync mypy src/llm2jev
+      - run: uv run --no-sync python examples/bound_evaluation.py
+      - run: uv build
+
+  tensor-scoring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: true
+      - run: uv sync --locked --extra transformers --group dev
+      - run: uv run --no-sync python -c 'import torch'
+      - run: uv run --no-sync python -m unittest discover -s tests -v
