@@ -195,6 +195,15 @@ uv build
 
 Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; the small local-model experiment establishes bounded execution evidence; held-out accuracy, calibration, scaling, and downstream cost remain open evaluation work in the [implementation plan](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.2/docs/implementation-plan.md).
 
+## CLI and MCP development preview
+
+The source checkout adds `llm2jev health`, `llm2jev models`, `llm2jev evaluate`, and
+`llm2jev-mcp` (stdio). These commands are **not included in PyPI 0.2.2**. They share
+one HTTP client and call the existing Ollama-backed `llm2jev-serve`; MCP needs
+Python 3.10+ and the optional SDK 2.x dependency. See the
+[complete CLI/MCP tutorial](https://github.com/Qingbolan/llm2jev-releases/blob/main/docs/guides/cli-mcp.zh.md)
+for source installation, JSON examples, client configuration, and real-run evidence.
+
 ## Contributions — PRs welcome
 
 PRs are welcome: bug fixes, clearer documentation, reproducible evaluations, and runtime improvements tied to a concrete use case. For architectural or public API changes, open an issue first to discuss the behavior and tradeoffs.

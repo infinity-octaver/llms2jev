@@ -136,3 +136,17 @@ CI runs contracts on Python 3.8, 3.10, and 3.12, plus real CPU tensor regression
 JSON validation, cloning, and freezing use one traversal with active-path cycle detection. Shared subtrees are accepted; cycles fail with content-free errors. Application preparation validates and freezes the document in one pass. Independent candidate support is distinguished from unit categorical mass, and ordinal expectation is shared by projection and answer validation.
 
 Every Python file explains its boundary, and each named function has a preceding contract comment. Tests enforce those documentation requirements alongside dependency direction. The [component-contract record](decisions/component-contracts.md) describes the implementation changes, behavior-oriented test organization, and archive-comparison limits.
+
+## Remote clients and MCP composition
+
+`transport/client.py` owns service URL validation, wire parsing, HTTP calls, and
+content-free error mapping. `ServiceEndpoint.connect()` scopes an HTTP session;
+`DecisionClient` borrows it. HTTPX owns the session state transitions, and its
+context manager closes connections on ordinary exit, failure, or cancellation.
+No second custom resource state machine or model owner is introduced.
+
+`serving/client_cli.py` composes one CLI invocation and its JSON input/output.
+`serving/mcp.py` borrows the same client for a stdio session, fixes model identity
+at startup, and exposes discovery and evaluation tools. Its MCP SDK validation
+boundary sanitizes argument errors before they can echo supplied content. The
+optional SDK 2.x requires Python 3.10+; core APIs and the HTTP client remain 3.8-compatible.

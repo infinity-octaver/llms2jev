@@ -1,0 +1,99 @@
+{
+  "environment": {
+    "python": "3.12.7",
+    "llm2jev": "0.3.0.dev1",
+    "mcp": "2.2.0",
+    "installation": "built wheel; no editable source import",
+    "ollama": {
+      "version": "0.30.11"
+    },
+    "model": "llama3.2:1b",
+    "expected_department": "shipping",
+    "actual_department_correct": false
+  },
+  "cli": {
+    "model": "local-model",
+    "answers": {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "confidence": 0.014716179520375931,
+        "probabilities": {
+          "shipping": 0.3348162891473107,
+          "billing": 0.3431441196802506,
+          "technical": 0.32203959117243874
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.0433859411949178,
+        "confidence": 0.03632439712792048,
+        "legend": {
+          "0": "Routine",
+          "1": "Prompt attention",
+          "2": "Immediate action"
+        },
+        "probabilities": {
+          "0": 0.3141636568903625,
+          "1": 0.32828674502435723,
+          "2": 0.3575495980852803
+        }
+      },
+      "delivery": {
+        "type": "noul",
+        "noul": 0.7418983312850771
+      }
+    },
+    "usage": {
+      "input_tokens": 822,
+      "output_tokens": 7
+    }
+  },
+  "mcp": {
+    "tools": [
+      "service_health",
+      "list_models",
+      "evaluate_decisions"
+    ],
+    "structured_content": {
+      "result": {
+        "model": "local-model",
+        "answers": {
+          "department": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.014716179520375931,
+            "probabilities": {
+              "shipping": 0.3348162891473107,
+              "billing": 0.3431441196802506,
+              "technical": 0.32203959117243874
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.0433859411949178,
+            "confidence": 0.03632439712792048,
+            "legend": {
+              "0": "Routine",
+              "1": "Prompt attention",
+              "2": "Immediate action"
+            },
+            "probabilities": {
+              "0": 0.3141636568903625,
+              "1": 0.32828674502435723,
+              "2": 0.3575495980852803
+            }
+          },
+          "delivery": {
+            "type": "noul",
+            "noul": 0.7418983312850771
+          }
+        },
+        "usage": {
+          "input_tokens": 822,
+          "output_tokens": 7
+        }
+      }
+    }
+  }
+}

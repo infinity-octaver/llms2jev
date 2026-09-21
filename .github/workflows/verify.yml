@@ -46,3 +46,20 @@ jobs:
       - run: uv sync --locked --extra transformers --group dev
       - run: uv run --no-sync python -c 'import torch'
       - run: uv run --no-sync python -m unittest discover -s tests -v
+
+  mcp-protocol:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --extra mcp --group dev
+      - run: uv run --no-sync python -c 'from mcp import Client'
+      - run: uv run --no-sync python -m unittest discover -s tests -v

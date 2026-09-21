@@ -3,7 +3,7 @@
 [project]
 name = "llm2jev"
 authors = [{ name = "Silan.Hu", email = "silan.hu@u.nus.edu" }]
-version = "0.2.2"
+version = "0.3.0.dev1"
 description = "Inspired by Jev. Turn LLMs into decision engines—score choices, skip the chat."
 requires-python = ">=3.8"
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -23,10 +23,14 @@ Documentation = "https://github.com/Qingbolan/llm2jev-releases/tree/v0.2.2/docs"
 Benchmarks = "https://github.com/Qingbolan/llm2jev-releases/tree/v0.2.2/benchmarks"
 
 [project.scripts]
+llm2jev = "llm2jev.serving.client_cli:main"
+llm2jev-mcp = "llm2jev.serving.mcp:main"
 llm2jev-serve = "llm2jev.serving.cli:main"
 
 # Runtime choices are opt-in; importing decision types needs no third-party package.
 [project.optional-dependencies]
+client = ["httpx>=0.27"]
+mcp = ["httpx>=0.27", "mcp>=2.2,<3; python_version >= '3.10'"]
 ollama = ["httpx>=0.27"]
 server = ["llm2jev[ollama]", "fastapi>=0.115", "uvicorn>=0.30"]
 transformers = [

@@ -19,3 +19,12 @@ These boundaries are covered by sentinel-content tests. They reduce accidental d
 The bundled renderer is distributed Python source and is inspectable. Private production rendering policies should be supplied through `ProbeEncoder` from deployment-controlled code or configuration, outside this repository. Do not commit production prompts, request dumps, or credentials. Rewriting Git history or obscuring source cannot provide runtime confidentiality.
 
 Python callers still receive native runtime/network errors for programmatic handling. Those exception objects may retain requests or responses; avoid logging their bodies, local variables, or chained traceback details. Proxies, external model servers, third-party extensions, and application instrumentation have their own retention policies. The library does not configure them.
+
+## CLI and MCP clients
+
+Successful decision responses are deliberately returned on CLI stdout and in MCP
+tool results. Service keys are sent only in the HTTP Authorization header, URLs
+cannot embed credentials, and redirects are not followed. HTTP failure messages
+omit response bodies and request content. MCP argument-validation failures are
+converted to a generic schema error before SDK logging can echo arguments. Avoid
+logging CLI request files or MCP tool arguments in the surrounding host.
