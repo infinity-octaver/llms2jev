@@ -1,0 +1,14 @@
+[
+  {"id":"r01","text":"The replacement failed. Please return my money.","refund":true},
+  {"id":"r02","text":"When will my order arrive?","refund":false},
+  {"id":"r03","text":"I want a refund for the broken headphones.","refund":true},
+  {"id":"r04","text":"Please replace the broken headphones. I do not want a refund.","refund":false},
+  {"id":"r05","text":"You charged me twice. Please reverse the extra charge.","refund":true},
+  {"id":"r06","text":"How do I change my shipping address?","refund":false},
+  {"id":"r07","text":"Cancel my subscription and give me back this month's payment.","refund":true},
+  {"id":"r08","text":"Thank you, the refund arrived yesterday.","refund":false},
+  {"id":"r09","text":"The shoes do not fit. I would like my payment refunded.","refund":true},
+  {"id":"r10","text":"What is your refund policy? I have not decided to return anything.","refund":false},
+  {"id":"r11","text":"Please reimburse the delivery fee for my missing parcel.","refund":true},
+  {"id":"r12","text":"The app crashes whenever I sign in. Can you fix it?","refund":false}
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "seconds": 1.4568149590631947,
+    "text": "Installed llm2jev 0.1.0"
+  },
+  {
+    "seconds": 1.4568511249963194,
+    "text": "Loading Qwen2.5-0.5B-Instruct / MPS / float32 / thinking off"
+  },
+  {
+    "seconds": 5.330595875042491,
+    "text": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!"
+  },
+  {
+    "seconds": 5.589853874989785,
+    "text": ""
+  },
+  {
+    "seconds": 6.964953292044811,
+    "text": "Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]"
+  },
+  {
+    "seconds": 7.066034374991432,
+    "text": "Loading weights:   0%|          | 1/290 [00:01<06:37,  1.37s/it]"
+  },
+  {
+    "seconds": 7.066610042005777,
+    "text": "Loading weights:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 280/290 [00:01<00:00, 262.87it/s]"
+  },
+  {
+    "seconds": 7.066615584073588,
+    "text": "Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 290/290 [00:01<00:00, 196.33it/s]"
+  },
+  {
+    "seconds": 8.492770750075579,
+    "text": "One warm-up evaluation (excluded from displayed timings)"
+  },
+  {
+    "seconds": 8.79794570908416,
+    "text": ""
+  },
+  {
+    "seconds": 8.797967084101401,
+    "text": "Input: The replacement failed. Please return my money."
+  },
+  {
+    "seconds": 8.851093625067733,
+    "text": "P(refund): 0.475885 | elapsed: 53.1 ms"
+  },
+  {
+    "seconds": 8.851105125038885,
+    "text": "Expected refund: True | predicted: False"
+  },
+  {
+    "seconds": 8.851107125054114,
+    "text": "Tokens: input=61, output=0"
+  },
+  {
+    "seconds": 8.851108208997175,
+    "text": ""
+  },
+  {
+    "seconds": 8.851109125069343,
+    "text": "Input: When will my order arrive?"
+  },
+  {
+    "seconds": 8.906726584071293,
+    "text": "P(refund): 0.391788 | elapsed: 55.5 ms"
+  },
+  {
+    "seconds": 8.906738916994072,
+    "text": "Expected refund: False | predicted: False"
+  },
+  {
+    "seconds": 8.9067493340699,
+    "text": "Tokens: input=58, output=0"
+  },
+  {
+    "seconds": 8.906750875059515,
+    "text": ""
+  },
+  {
+    "seconds": 8.906752459006384,
+    "text": "Input: Please replace the headphones. I do not want a refund."
+  },
+  {
+    "seconds": 8.96813704201486,
+    "text": "P(refund): 0.496367 | elapsed: 61.4 ms"
+  },
+  {
+    "seconds": 8.968152959016152,
+    "text": "Expected refund: False | predicted: False"
+  },
+  {
+    "seconds": 8.968154584057629,
+    "text": "Tokens: input=64, output=0"
+  },
+  {
+    "seconds": 8.968155459035188,
+    "text": ""
+  },
+  {
+    "seconds": 8.968156417016871,
+    "text": "Completed actual local inference. Threshold used: 0.5."
+  },
+  {
+    "seconds": 8.968157417024486,
+    "text": "Small demonstration only; probabilities are not calibrated."
+  }
+]

@@ -10,6 +10,15 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Repository = "https://github.com/Qingbolan/LLM2JEV"
+Documentation = "https://github.com/Qingbolan/LLM2JEV/tree/v0.1.0/docs"
+Benchmarks = "https://github.com/Qingbolan/LLM2JEV/tree/v0.1.0/benchmarks"
 
 [project.scripts]
 llm2jev-serve = "llm2jev.serving.cli:main"

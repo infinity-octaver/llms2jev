@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+import inspect
 from pathlib import Path
 from typing import Any, cast
 
@@ -45,6 +46,9 @@ class TransformersRuntime:
             self.model_path,
             local_files_only=True,
         )
+        # Forward-only scoring reads each row's final real token. Right padding
+        # keeps absolute token positions independent of the other batch members.
+        self.tokenizer.padding_side = "right"
         if self.tokenizer.pad_token_id is None:
             if self.tokenizer.eos_token_id is None:
                 raise ValueError("tokenizer must define a pad token or an EOS token")
@@ -76,6 +80,9 @@ class TransformersRuntime:
         )
         self.model.to(selected_device)
         self.model.eval()
+        self._supports_logit_selection = "logits_to_keep" in inspect.signature(
+            self.model.forward,
+        ).parameters
         self.device = selected_device
         self._lifecycle = RuntimeLifecycle()
 
@@ -116,10 +123,19 @@ class TransformersRuntime:
                     if name in {"input_ids", "attention_mask", "token_type_ids"}
                 }
 
-                with self._torch.inference_mode():
-                    logits = self.model(**model_inputs, use_cache=False).logits
-
                 last_positions = self._last_token_positions(model_inputs["attention_mask"])
+                forward_options: dict[str, Any] = {"use_cache": False}
+                if self._supports_logit_selection:
+                    # Native causal-LM selection avoids projecting every input
+                    # position over the vocabulary. Retain all row endpoints.
+                    offset = int(last_positions.min().item())
+                    forward_options["logits_to_keep"] = (
+                        model_inputs["input_ids"].shape[1] - offset
+                    )
+                    last_positions = last_positions - offset
+                with self._torch.inference_mode():
+                    logits = self.model(**model_inputs, **forward_options).logits
+
                 batch_indices = self._torch.arange(logits.shape[0], device=logits.device)
                 next_token_logits = logits[batch_indices, last_positions]
                 binary_logits = next_token_logits[:, [self.no_token_id, self.yes_token_id]]

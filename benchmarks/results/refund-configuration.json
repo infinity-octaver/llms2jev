@@ -1,0 +1,50 @@
+[
+  {
+    "renderer": "NoneType",
+    "text": "I paid for a service that was never delivered. Give my payment back.",
+    "expected": true,
+    "probability": 0.9909939169883728
+  },
+  {
+    "renderer": "NoneType",
+    "text": "Please help me reset my account password.",
+    "expected": false,
+    "probability": 0.9498846530914307
+  },
+  {
+    "renderer": "NoneType",
+    "text": "Can you reimburse the money I spent on this faulty item?",
+    "expected": true,
+    "probability": 0.971352756023407
+  },
+  {
+    "renderer": "NoneType",
+    "text": "I do not want money back. Please send a replacement instead.",
+    "expected": false,
+    "probability": 0.9894601106643677
+  },
+  {
+    "renderer": "Renderer",
+    "text": "I paid for a service that was never delivered. Give my payment back.",
+    "expected": true,
+    "probability": 0.6647732853889465
+  },
+  {
+    "renderer": "Renderer",
+    "text": "Please help me reset my account password.",
+    "expected": false,
+    "probability": 0.27522826194763184
+  },
+  {
+    "renderer": "Renderer",
+    "text": "Can you reimburse the money I spent on this faulty item?",
+    "expected": true,
+    "probability": 0.6652857065200806
+  },
+  {
+    "renderer": "Renderer",
+    "text": "I do not want money back. Please send a replacement instead.",
+    "expected": false,
+    "probability": 0.1490805298089981
+  }
+]
