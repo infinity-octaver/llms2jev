@@ -1,155 +1,78 @@
+"""Application orchestration checked through recording protocol mocks.
+
+A fixed evidence vector isolates binding, encoding, projection, and usage from
+model behavior. Extension and error tests observe the actual public service
+boundary instead of maintaining a second custom execution implementation.
+"""
 import unittest
-from collections.abc import Sequence
+from unittest.mock import Mock
 
-from llm2jev import (
-    BinaryScores,
-    ChatPrompt,
-    Choice,
-    ChoiceAnswer,
-    JevRequest,
-    LLM2Jev,
-    Noul,
-    NoulAnswer,
-    Score,
-    ScoreAnswer,
-    Usage,
-)
+from llm2jev import BinaryScores, Choice, JevRequest, LLM2Jev, Noul, Score, Usage
 
 
-class FakeRuntime:
-    def __init__(
-        self,
-        probabilities: Sequence[float],
-        usage: Usage | None = None,
-    ) -> None:
-        self.probabilities = tuple(probabilities)
-        self.usage = usage or Usage()
-        self.calls: list[tuple[str, tuple[ChatPrompt, ...]]] = []
-
-    def score(
-        self,
-        *,
-        model: str,
-        prompts: Sequence[ChatPrompt],
-    ) -> BinaryScores:
-        prompt_values = tuple(prompts)
-        self.calls.append((model, prompt_values))
-        return BinaryScores(
-            yes_probabilities=self.probabilities,
-            usage=self.usage,
-        )
-
-
-class FailingRuntime:
-    def score(
-        self,
-        *,
-        model: str,
-        prompts: Sequence[ChatPrompt],
-    ) -> BinaryScores:
-        raise RuntimeError("runtime failed")
-
-
-class LLM2JevTests(unittest.TestCase):
-    def test_evaluates_mixed_request_end_to_end(self) -> None:
-        request = JevRequest(
-            state={"message": "Duplicate charge; please refund me."},
-            model="test-model",
-            questions={
-                "department": Choice(criteria={"billing": None, "returns": None}),
-                "severity": Score(criteria=["Low", "High"]),
-                "refund": Noul(),
-                "explicit_refund": Noul(
-                    criteria={"true": "Refund requested", "false": "No refund requested"},
-                ),
-            },
-        )
-        runtime = FakeRuntime(
-            [0.8, 0.2, 0.25, 0.75, 0.9, 0.7, 0.3],
-            Usage(input_tokens=140, output_tokens=0),
-        )
-
+class EvaluationOrchestrationContracts(unittest.TestCase):
+    # Mixed candidate groups must consume one aligned vector and return independently typed answers.
+    def test_single_evaluation_preserves_candidate_alignment_and_measured_usage(self):
+        runtime = Mock()
+        usage = Usage(input_tokens=73, output_tokens=0)
+        runtime.score.return_value = BinaryScores(yes_probabilities=[0.3, 0.7, 0.6, 0.4, 0.875, 0.25, 0.75], usage=usage)
+        # Protocol mocks expose only score; optional metadata must not become arbitrary mock objects.
+        del runtime.labels
+        request = JevRequest(state='Record awaiting review', model='fixture', questions={
+            'queue': Choice(criteria={'automatic': None, 'manual': None}),
+            'priority': Score(criteria=['defer', 'inspect']),
+            'eligible': Noul(),
+            'approved': Noul(criteria={'true': 'approved', 'false': 'denied'}),
+        })
         response = LLM2Jev(runtime=runtime).evaluate(request)
+        self.assertEqual(response.choices['queue'].choice, 'manual')
+        self.assertAlmostEqual(response.scores['priority'].score, 0.4)
+        self.assertEqual(response.nouls['eligible'].noul, 0.875)
+        self.assertEqual(response.nouls['approved'].noul, 0.25)
+        self.assertIs(response.usage, usage)
+        runtime.score.assert_called_once()
+        arguments = runtime.score.call_args.kwargs
+        self.assertEqual(arguments['model'], 'fixture')
+        self.assertEqual(len(arguments['prompts']), 7)
+        self.assertIn('<candidate>\nautomatic\n</candidate>', arguments['prompts'][0][1]['content'])
+        self.assertIn('<candidate>\nfalse\n</candidate>', arguments['prompts'][-1][1]['content'])
 
-        self.assertEqual(response.model, "test-model")
-        self.assertEqual(response.usage, Usage(input_tokens=140, output_tokens=0))
-        self.assertIsInstance(response.answers["department"], ChoiceAnswer)
-        self.assertIsInstance(response.answers["severity"], ScoreAnswer)
-        self.assertEqual(response.answers["refund"], NoulAnswer(noul=0.9))
-        self.assertEqual(response.answers["explicit_refund"], NoulAnswer(noul=0.7))
-
-        self.assertEqual(len(runtime.calls), 1)
-        model, prompts = runtime.calls[0]
-        self.assertEqual(model, "test-model")
-        self.assertEqual(len(prompts), 7)
-        self.assertIn("<candidate>\nbilling\n</candidate>", prompts[0][1]["content"])
-        self.assertIn("<candidate>\nfalse\n</candidate>", prompts[-1][1]["content"])
-
-    def test_uses_custom_renderer_and_normalizer(self) -> None:
-        class FixedRenderer:
-            def render(self, question: object) -> ChatPrompt:
-                return (
-                    {"role": "system", "content": "system"},
-                    {"role": "user", "content": "fixed"},
-                )
-
-        request = JevRequest(
-            state="message",
-            model="test-model",
-            questions={"tone": Choice(criteria={"calm": None, "angry": None})},
+    # Extensions control encoding and conditioning through their contracts, not by replacing execution.
+    def test_extensions_observe_each_probe_and_override_only_their_own_policy(self):
+        runtime = Mock(spec=['score'])
+        runtime.score.return_value = BinaryScores(yes_probabilities=[0.1, 0.9])
+        encoder = Mock(spec=['encode'])
+        prompt = ({'role': 'user', 'content': 'workload-specific'},)
+        encoder.encode.return_value = prompt
+        distribution = Mock(return_value=(0.75, 0.25))
+        evaluator = LLM2Jev(runtime=runtime, encoder=encoder, distribution=distribution).bind(
+            model='fixture', questions={'queue': Choice(criteria={'manual': None, 'automatic': None})},
         )
-        runtime = FakeRuntime([0.9, 0.1])
-        engine = LLM2Jev(
-            runtime=runtime,
-            renderer=FixedRenderer(),
-            normalizer=lambda _: (0.6, 0.4),
-        )
+        result = evaluator.evaluate(state='record')
+        self.assertEqual(result.choices['queue'].probabilities, {'manual': 0.75, 'automatic': 0.25})
+        self.assertEqual([call.args[0].candidate for call in encoder.encode.call_args_list], ['manual', 'automatic'])
+        self.assertEqual(runtime.score.call_args.kwargs['prompts'], (prompt, prompt))
+        distribution.assert_called_once_with((0.1, 0.9))
 
-        response = engine.evaluate(request)
+    # Errors retain their category, and extra evidence cannot be silently discarded during assembly.
+    def test_upstream_failure_and_evidence_misalignment_remain_observable(self):
+        runtime = Mock(spec=['score'])
+        evaluator = LLM2Jev(runtime=runtime).bind(model='fixture', questions={'gate': Noul()})
+        runtime.score.side_effect = RuntimeError('injected provider failure')
+        with self.assertRaisesRegex(RuntimeError, 'injected provider failure'):
+            evaluator.evaluate(state='record')
+        runtime.score.side_effect = None
+        runtime.score.return_value = BinaryScores(yes_probabilities=[0.3, 0.7])
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            evaluator.evaluate(state='record')
 
-        answer = response.answers["tone"]
-        self.assertIsInstance(answer, ChoiceAnswer)
-        self.assertEqual(answer.probabilities, {"calm": 0.6, "angry": 0.4})  # type: ignore[union-attr]
-        self.assertTrue(all(prompt[1]["content"] == "fixed" for prompt in runtime.calls[0][1]))
-
-    def test_rejects_runtime_probability_count_mismatch(self) -> None:
-        request = JevRequest(
-            state="message",
-            model="test-model",
-            questions={"check": Noul()},
-        )
-
-        with self.assertRaises(ValueError):
-            LLM2Jev(runtime=FakeRuntime([0.2, 0.8])).evaluate(request)
-
-    def test_propagates_runtime_errors(self) -> None:
-        request = JevRequest(
-            state="message",
-            model="test-model",
-            questions={"check": Noul()},
-        )
-
-        with self.assertRaisesRegex(RuntimeError, "runtime failed"):
-            LLM2Jev(runtime=FailingRuntime()).evaluate(request)
-
-
-class BinaryScoresTests(unittest.TestCase):
-    def test_copies_and_validates_probabilities(self) -> None:
-        probabilities = [0.2, 0.8]
-
-        output = BinaryScores(yes_probabilities=probabilities)
-        probabilities[0] = 1.0
-
-        self.assertEqual(output.yes_probabilities, (0.2, 0.8))
-        self.assertEqual(output.usage, Usage())
-
-    def test_rejects_invalid_usage(self) -> None:
-        with self.assertRaises(ValueError):
-            BinaryScores(
-                yes_probabilities=[0.5],
-                usage=object(),  # type: ignore[arg-type]
-            )
-
-
-if __name__ == "__main__":
-    unittest.main()
+    # Runtime evidence must own its values and reject invalid usage before application projection.
+    def test_binary_evidence_detaches_support_and_validates_measurement_metadata(self):
+        source = [0.125, 0.875]
+        evidence = BinaryScores(yes_probabilities=source)
+        source.clear()
+        self.assertEqual(evidence.yes_probabilities, (0.125, 0.875))
+        self.assertEqual(evidence.usage, Usage())
+        for values, usage in (([0.4], {}), ([True], Usage()), ([], Usage())):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                BinaryScores(yes_probabilities=values, usage=usage)

@@ -1,4 +1,6 @@
-"""Model execution runtimes; scoring contracts are independent of providers."""
+"""Runtime facade exposes independent provider adapters implementing shared scoring ports.
+Importing the facade does not load optional tensor or networking packages.
+"""
 
 from ..contracts import AsyncBinaryRuntime, BinaryRuntime, BinaryScores
 from .ollama import AsyncOllamaRuntime, OllamaRuntime, OllamaScoringError

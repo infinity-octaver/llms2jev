@@ -1,0 +1,47 @@
+{
+  "ollama_version": "0.30.11",
+  "model": "llama3.2:1b",
+  "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+  "quantization": "Q8_0",
+  "input": "My package has not arrived. Please check delivery.",
+  "expected_department": "shipping",
+  "actual": {
+    "model": "llama3.2:1b",
+    "answers": {
+      "delivery": {
+        "type": "noul",
+        "noul": 0.7418983312850771
+      },
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "confidence": 0.00883094341832924,
+        "probabilities": {
+          "shipping": 0.32910847517606534,
+          "billing": 0.3392206289455528,
+          "technical": 0.33167089587838183
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.0433859411949178,
+        "confidence": 0.03632439712792046,
+        "legend": {
+          "0": "Routine",
+          "1": "Prompt attention",
+          "2": "Immediate action"
+        },
+        "probabilities": {
+          "0": 0.3141636568903625,
+          "1": 0.32828674502435723,
+          "2": 0.3575495980852803
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 817,
+      "output_tokens": 7
+    }
+  },
+  "interpretation": "Live API smoke test passed; department choice was incorrect. This is not a quality or speed claim."
+}

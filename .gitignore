@@ -1,4 +1,5 @@
-.venv/
+# Keep local interpreters, generated distributions, and model weights outside source history.
+.venv*/
 __pycache__/
 *.py[cod]
 *.egg-info/

@@ -1,103 +1,114 @@
+"""Question definitions capture caller intent without executing or compiling it.
+
+Choice preserves named option order, Score preserves ordinal rubric order, and
+Noul distinguishes an absent label pair from explicit true/false descriptions.
+Construction takes defensive snapshots. Executability, such as Choice needing
+two candidates, is checked later when application code binds a rule set.
+"""
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import ClassVar
+from typing import ClassVar, Dict, Mapping, Optional, Sequence
 
-from ..utils.json import copy_json_content, is_json_content
-from .types import JSONContent
-
-
-def _validate_instructions(instructions: JSONContent | None) -> None:
-    if instructions is not None and not is_json_content(instructions):
-        raise ValueError("instructions must be a string, JSON object, JSON array, or None")
+from ..utils.json import clone_content
+from .types import JSONContent, JSONValue
+from .validation import document_snapshot, optional_document
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+# Copy named predicates once; Choice and Noul share payload rules but not label vocabularies.
+def _condition_snapshot(source: Mapping[str, Optional[JSONContent]]) -> Dict[str, Optional[JSONContent]]:
+    if not isinstance(source, Mapping):
+        raise ValueError("criteria require a mapping of labels to descriptions")
+    result: Dict[str, Optional[JSONContent]] = {}
+    for label, description in source.items():
+        if not isinstance(label, str) or not label:
+            raise ValueError("criterion labels must be nonempty strings")
+        result[label] = optional_document(description, "criterion description")
+    return result
+
+
+# Preserve optional-field omission centrally, including empty-but-present instructions.
+def _question_fields(kind: str, instructions: Optional[JSONContent]) -> Dict[str, object]:
+    payload: Dict[str, object] = {"type": kind}
+    if instructions is not None:
+        payload["instructions"] = clone_content(instructions)
+    return payload
+
+
+@dataclass(frozen=True, init=False)
 class Choice:
-    """A question that selects one option from a set of named choices."""
+    """An ordered, named answer space; empty definitions remain serializable."""
 
-    criteria: Mapping[str, JSONContent | None] = field(repr=False)
-    instructions: JSONContent | None = field(default=None, repr=False)
-
+    criteria: Mapping[str, Optional[JSONContent]] = field(repr=False)
+    instructions: Optional[JSONContent] = field(default=None, repr=False)
     type: ClassVar[str] = "choice"
 
-    def __post_init__(self) -> None:
-        _validate_instructions(self.instructions)
-        object.__setattr__(self, "instructions", copy_json_content(self.instructions))
-        criteria = dict(self.criteria)
-        if any(not isinstance(name, str) or not name for name in criteria):
-            raise ValueError("choice option names must be non-empty strings")
-        if any(description is not None and not is_json_content(description) for description in criteria.values()):
-            raise ValueError("choice descriptions must be JSON content or None")
-        object.__setattr__(self, "criteria", copy_json_content(criteria))
+    # Validate into local snapshots first, then publish the complete immutable value.
+    def __init__(
+        self, *, criteria: Mapping[str, Optional[JSONContent]],
+        instructions: Optional[JSONContent] = None,
+    ) -> None:
+        objective = optional_document(instructions, "instructions")
+        conditions = _condition_snapshot(criteria)
+        object.__setattr__(self, "instructions", objective)
+        object.__setattr__(self, "criteria", conditions)
 
-    def to_dict(self) -> dict[str, object]:
-        result: dict[str, object] = {
-            "type": self.type,
-            "criteria": copy_json_content(dict(self.criteria)),
-        }
-        if self.instructions is not None:
-            result["instructions"] = copy_json_content(self.instructions)
-        return result
+    # Return fresh containers so editing a request payload cannot edit this definition.
+    def to_dict(self) -> Dict[str, object]:
+        payload = _question_fields(self.type, self.instructions)
+        payload["criteria"] = clone_content(self.criteria)
+        return payload
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclass(frozen=True, init=False)
 class Score:
-    """A question that rates content against ordered descriptive levels."""
+    """An ordinal rubric whose equally spaced indices start at zero."""
 
     criteria: Sequence[JSONContent] = field(repr=False)
-    instructions: JSONContent | None = field(default=None, repr=False)
-
+    instructions: Optional[JSONContent] = field(default=None, repr=False)
     type: ClassVar[str] = "score"
 
-    def __post_init__(self) -> None:
-        _validate_instructions(self.instructions)
-        object.__setattr__(self, "instructions", copy_json_content(self.instructions))
-        if not isinstance(self.criteria, Sequence) or isinstance(self.criteria, (str, bytes, bytearray)):
-            raise ValueError("score criteria must be a sequence of level descriptions")
-        criteria = tuple(self.criteria)
-        if not 2 <= len(criteria) <= 10:
-            raise ValueError("score criteria must contain between 2 and 10 levels")
-        if any(not is_json_content(description) for description in criteria):
-            raise ValueError("score level descriptions must be JSON content")
-        object.__setattr__(self, "criteria", tuple(copy_json_content(criteria)))
+    # Preserve sequence order because projection interprets positions as numeric levels.
+    def __init__(self, *, criteria: Sequence[JSONContent], instructions: Optional[JSONContent] = None) -> None:
+        objective = optional_document(instructions, "instructions")
+        if not isinstance(criteria, Sequence) or isinstance(criteria, (str, bytes, bytearray)):
+            raise ValueError("a score rubric requires an ordered sequence")
+        if len(criteria) not in range(2, 11):
+            raise ValueError("a score rubric requires 2 through 10 levels")
+        rubric = tuple(document_snapshot(level, "rubric level") for level in criteria)
+        object.__setattr__(self, "instructions", objective)
+        object.__setattr__(self, "criteria", rubric)
 
-    def to_dict(self) -> dict[str, object]:
-        result: dict[str, object] = {
-            "type": self.type,
-            "criteria": copy_json_content(list(self.criteria)),
-        }
-        if self.instructions is not None:
-            result["instructions"] = copy_json_content(self.instructions)
-        return result
+    # Encode tuple-backed rubric storage as a JSON array without exposing nested objects.
+    def to_dict(self) -> Dict[str, object]:
+        payload = _question_fields(self.type, self.instructions)
+        payload["criteria"] = clone_content(self.criteria)
+        return payload
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclass(frozen=True, init=False)
 class Noul:
-    """A yes/no question that produces the probability that the answer is yes."""
+    """A predicate with optional explicit evidence for the two boolean labels."""
 
-    instructions: JSONContent | None = field(default=None, repr=False)
-    criteria: Mapping[str, JSONContent | None] | None = field(default=None, repr=False)
-
+    instructions: Optional[JSONContent] = field(default=None, repr=False)
+    criteria: Optional[Mapping[str, Optional[JSONContent]]] = field(default=None, repr=False)
     type: ClassVar[str] = "noul"
 
-    def __post_init__(self) -> None:
-        _validate_instructions(self.instructions)
-        object.__setattr__(self, "instructions", copy_json_content(self.instructions))
-        if self.criteria is None:
-            return
-        criteria = dict(self.criteria)
-        if not set(criteria) <= {"true", "false"}:
-            raise ValueError('noul criteria may only contain "true" and "false"')
-        if any(description is not None and not is_json_content(description) for description in criteria.values()):
-            raise ValueError("noul descriptions must be JSON content or None")
-        object.__setattr__(self, "criteria", copy_json_content(criteria))
+    # Keep None distinct from an empty mapping; the wire representation preserves both.
+    def __init__(
+        self, *, instructions: Optional[JSONContent] = None,
+        criteria: Optional[Mapping[str, Optional[JSONContent]]] = None,
+    ) -> None:
+        objective = optional_document(instructions, "instructions")
+        conditions = None if criteria is None else _condition_snapshot(criteria)
+        if conditions is not None and set(conditions).difference(("true", "false")):
+            raise ValueError("noul criteria accept only the true and false labels")
+        object.__setattr__(self, "instructions", objective)
+        object.__setattr__(self, "criteria", conditions)
 
-    def to_dict(self) -> dict[str, object]:
-        result: dict[str, object] = {"type": self.type}
-        if self.instructions is not None:
-            result["instructions"] = copy_json_content(self.instructions)
+    # An omitted pair means an instruction-only predicate, not an invented negative rule.
+    def to_dict(self) -> Dict[str, object]:
+        payload = _question_fields(self.type, self.instructions)
         if self.criteria is not None:
-            result["criteria"] = copy_json_content(dict(self.criteria))
-        return result
+            payload["criteria"] = clone_content(self.criteria)
+        return payload

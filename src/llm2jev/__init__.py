@@ -1,3 +1,8 @@
+"""Public composition facade for decision definitions, services, and runtime ports. Exports
+form the supported import contract; concrete provider dependencies remain lazily loaded
+by their constructors. Internal compilation, JSON, and projection helpers are
+intentionally not re-exported.
+"""
 from .application import AsyncBoundEvaluator, AsyncLLM2Jev, BoundEvaluator, LLM2Jev
 from .contracts import (
     AsyncBinaryRuntime,
@@ -27,14 +32,11 @@ from .core import (
     Usage,
 )
 from .inference import (
-    BinaryQuestion,
-    DefaultPromptRenderer,
-    Normalizer,
-    PromptRenderer,
-    assemble_response,
-    compile_binary_questions,
-    normalize_l1,
-    serialize_content,
+    CandidateProbe,
+    StructuredProbeEncoder,
+    DistributionPolicy,
+    ProbeEncoder,
+    RelativeSupport,
 )
 from .runtime import AsyncOllamaRuntime, OllamaRuntime, OllamaScoringError, TransformersRuntime
 
@@ -45,15 +47,15 @@ __all__ = [
     "AsyncLLM2Jev",
     "AsyncOllamaRuntime",
     "BinaryLabels",
-    "BinaryQuestion",
     "BinaryRuntime",
     "BinaryScores",
     "BoundEvaluator",
+    "CandidateProbe",
     "ChatMessage",
     "ChatPrompt",
     "Choice",
     "ChoiceAnswer",
-    "DefaultPromptRenderer",
+    "DistributionPolicy",
     "InvalidRequestError",
     "JSONContent",
     "JSONValue",
@@ -64,18 +66,15 @@ __all__ = [
     "ModelNotFoundError",
     "Noul",
     "NoulAnswer",
-    "Normalizer",
     "OllamaRuntime",
     "OllamaScoringError",
-    "PromptRenderer",
+    "ProbeEncoder",
     "Question",
+    "RelativeSupport",
     "Score",
     "ScoreAnswer",
     "State",
+    "StructuredProbeEncoder",
     "TransformersRuntime",
     "Usage",
-    "assemble_response",
-    "compile_binary_questions",
-    "normalize_l1",
-    "serialize_content",
 ]

@@ -1,109 +1,120 @@
+"""Checked decision values connect mathematical evidence to the Jev wire schema.
+
+Answers validate their own invariants even when constructed without the inference
+pipeline. Choice must select a maximum; Score must equal its rubric expectation;
+Noul is a label-conditioned scalar. Confidence remains a concentration measure,
+not a calibrated likelihood of correctness. Exported mappings are detached.
+"""
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import ClassVar, TypeAlias
+from typing import ClassVar, Dict, Mapping, Union
 
-from ..utils.json import copy_json_content, is_json_content
-from ..utils.probability import copy_probability_distribution, validate_probability
-from .types import JSONContent
+from ..utils.json import clone_content
+from ..utils.probability import categorical_mass, ordinal_expectation, probability_mass
+from .types import JSONContent, JSONValue
+from .validation import document_snapshot
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+# A rubric must define every ordinal position; boolean keys cannot masquerade as 0/1.
+def _rubric_snapshot(source: Mapping[int, JSONContent]) -> Dict[int, JSONContent]:
+    if not isinstance(source, Mapping) or not source:
+        raise ValueError("an answer rubric requires at least one level")
+    positions = tuple(source)
+    if any(isinstance(position, bool) or not isinstance(position, int) for position in positions):
+        raise ValueError("rubric positions require integer keys")
+    if sorted(positions) != list(range(len(positions))):
+        raise ValueError("rubric positions must cover consecutive indices beginning at zero")
+    return {position: document_snapshot(source[position], "rubric description") for position in positions}
+
+
+@dataclass(frozen=True, init=False)
 class ChoiceAnswer:
-    """A selected choice and the probability of every available choice."""
+    """One maximal candidate and a categorical distribution over named alternatives."""
 
     choice: str
     confidence: float
     probabilities: Mapping[str, float]
-
     type: ClassVar[str] = "choice"
 
-    def __post_init__(self) -> None:
-        if not isinstance(self.choice, str) or not self.choice:
-            raise ValueError("choice must be a non-empty string")
-        validate_probability(self.confidence, "confidence")
-        probabilities = copy_probability_distribution(self.probabilities)
-        if any(not isinstance(name, str) or not name for name in probabilities):
-            raise ValueError("probability keys must be non-empty strings")
-        if self.choice not in probabilities:
-            raise ValueError("choice must be present in probabilities")
-        if not math.isclose(probabilities[self.choice], max(probabilities.values()), abs_tol=1e-12):
-            raise ValueError("choice must have the highest probability")
-        object.__setattr__(self, "probabilities", probabilities)
+    # Reject inconsistent selections before storing a detached unit-mass distribution.
+    def __init__(self, *, choice: str, confidence: float, probabilities: Mapping[str, float]) -> None:
+        probability_mass(confidence, "confidence")
+        mass = categorical_mass(probabilities)
+        if any(not isinstance(label, str) or not label for label in mass):
+            raise ValueError("choice probabilities require named alternatives")
+        if not isinstance(choice, str) or choice not in mass:
+            raise ValueError("the selected alternative must belong to the distribution")
+        if not math.isclose(mass[choice], max(mass.values()), abs_tol=1e-12):
+            raise ValueError("the selected alternative must maximize probability")
+        object.__setattr__(self, "choice", choice)
+        object.__setattr__(self, "confidence", confidence)
+        object.__setattr__(self, "probabilities", mass)
 
-    def to_dict(self) -> dict[str, object]:
-        return {
-            "type": self.type,
-            "choice": self.choice,
-            "confidence": self.confidence,
-            "probabilities": dict(self.probabilities),
-        }
+    # Wire spelling is protocol-owned; returning a new mapping isolates later edits.
+    def to_dict(self) -> Dict[str, object]:
+        return dict(
+            type=self.type, choice=self.choice, confidence=self.confidence,
+            probabilities=dict(self.probabilities),
+        )
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclass(frozen=True, init=False)
 class ScoreAnswer:
-    """A probability-weighted score and its ordered rubric."""
+    """An expected ordinal position accompanied by the rubric needed to interpret it."""
 
     score: float
     confidence: float
     legend: Mapping[int, JSONContent]
     probabilities: Mapping[int, float]
-
     type: ClassVar[str] = "score"
 
-    def __post_init__(self) -> None:
-        if isinstance(self.score, bool) or not isinstance(self.score, (int, float)) or not math.isfinite(self.score):
-            raise ValueError("score must be a finite number")
-        validate_probability(self.confidence, "confidence")
+    # Validate the rubric/distribution join and expectation as one atomic domain invariant.
+    def __init__(
+        self, *, score: float, confidence: float,
+        legend: Mapping[int, JSONContent], probabilities: Mapping[int, float],
+    ) -> None:
+        rubric = _rubric_snapshot(legend)
+        mass = categorical_mass(probabilities)
+        probability_mass(confidence, "confidence")
+        invalid_positions = any(isinstance(position, bool) or not isinstance(position, int) for position in mass)
+        if invalid_positions or mass.keys() != rubric.keys():
+            raise ValueError("score mass and rubric must describe identical integer positions")
+        if isinstance(score, bool) or not isinstance(score, (float, int)) or not math.isfinite(score):
+            raise ValueError("expected score requires a finite numeric value")
+        if not math.isclose(score, ordinal_expectation(mass), abs_tol=1e-6):
+            raise ValueError("score disagrees with the expectation of its ordinal distribution")
+        object.__setattr__(self, "score", score)
+        object.__setattr__(self, "confidence", confidence)
+        object.__setattr__(self, "legend", rubric)
+        object.__setattr__(self, "probabilities", mass)
 
-        legend = dict(self.legend)
-        if not legend:
-            raise ValueError("legend must not be empty")
-        if any(isinstance(level, bool) or not isinstance(level, int) or level < 0 for level in legend):
-            raise ValueError("legend keys must be non-negative integers")
-        if set(legend) != set(range(len(legend))):
-            raise ValueError("legend levels must be contiguous and start at 0")
-        if any(not is_json_content(description) for description in legend.values()):
-            raise ValueError("legend descriptions must be JSON content")
-
-        probabilities = copy_probability_distribution(self.probabilities)
-        if any(isinstance(level, bool) or not isinstance(level, int) for level in probabilities):
-            raise ValueError("score probability keys must be integers")
-        if set(probabilities) != set(legend):
-            raise ValueError("legend and probabilities must contain the same levels")
-
-        expected_score = math.fsum(level * probability for level, probability in probabilities.items())
-        if not math.isclose(self.score, expected_score, abs_tol=1e-6):
-            raise ValueError("score must equal the probability-weighted average of its levels")
-
-        object.__setattr__(self, "legend", copy_json_content(legend))
-        object.__setattr__(self, "probabilities", probabilities)
-
-    def to_dict(self) -> dict[str, object]:
-        return {
-            "type": self.type,
-            "score": self.score,
-            "confidence": self.confidence,
-            "legend": {str(level): copy_json_content(description) for level, description in self.legend.items()},
-            "probabilities": {str(level): probability for level, probability in self.probabilities.items()},
-        }
+    # JSON object keys are strings even though arithmetic uses integer rubric positions.
+    def to_dict(self) -> Dict[str, object]:
+        descriptions = {str(position): clone_content(value) for position, value in self.legend.items()}
+        mass = {str(position): weight for position, weight in self.probabilities.items()}
+        return dict(
+            type=self.type, score=self.score, confidence=self.confidence,
+            legend=descriptions, probabilities=mass,
+        )
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclass(frozen=True, init=False)
 class NoulAnswer:
-    """The probability that the answer is yes or the statement is true."""
+    """Scalar support for the true label, conditional on the configured label pair."""
 
     noul: float
-
     type: ClassVar[str] = "noul"
 
-    def __post_init__(self) -> None:
-        validate_probability(self.noul, "noul")
+    # Scalar validation belongs here so direct Python construction matches projected output.
+    def __init__(self, *, noul: float) -> None:
+        probability_mass(noul, "noul")
+        object.__setattr__(self, "noul", noul)
 
-    def to_dict(self) -> dict[str, object]:
-        return {"type": self.type, "noul": self.noul}
+    # Keep the discriminator explicit; a bare number would lose question-family identity.
+    def to_dict(self) -> Dict[str, object]:
+        return dict(type=self.type, noul=self.noul)
 
 
-Answer: TypeAlias = ChoiceAnswer | ScoreAnswer | NoulAnswer
+Answer = Union[ChoiceAnswer, ScoreAnswer, NoulAnswer]

@@ -1,10 +1,16 @@
-"""Evaluate a mixed request through a running Ollama server."""
+"""Local Ollama workflow showing borrowed evaluators inside an owned client lifetime. The
+application names the served model and supplies reusable questions; the adapter verifies
+real label logprobs. Running this example requires a compatible external Ollama server
+and model.
+"""
 
 import argparse
 
 from llm2jev import Choice, JevRequest, LLM2Jev, Noul, OllamaRuntime, Score
 
 
+# Resolve the local server model, own its client lifetime, and evaluate a bound set of triage
+# questions.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Model already installed in Ollama")

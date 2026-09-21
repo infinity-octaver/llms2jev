@@ -1,10 +1,16 @@
-"""Evaluate reusable ticket-triage rules with a local Transformers model."""
+"""Local-weights walkthrough of mixed decision questions through the public API. A context-
+managed runtime owns model resources while a bound evaluator reuses the triage rubric.
+The model path is explicit and loading is local-only, keeping download decisions outside
+inference.
+"""
 
 import argparse
 
 from llm2jev import Choice, LLM2Jev, Noul, Score, TransformersRuntime
 
 
+# Load caller-supplied local weights and evaluate all question families through the supported
+# runtime and binding API.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-path", required=True)

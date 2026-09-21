@@ -1,47 +1,41 @@
+"""The request envelope binds named questions to one model label and one input.
+
+Requests own their input tree and mapping envelope. They do not own a runtime,
+compile candidates, or retain execution state. Binding later revalidates mutable
+question containers before creating the immutable plan used during inference.
+"""
 from __future__ import annotations
 
-from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import TypeAlias
+from typing import Dict, Mapping, Union
 
+from ..utils.json import clone_content
 from .questions import Choice, Noul, Score
-from ..utils.json import copy_json_content, is_json_content
-from .types import State
+from .types import State, JSONValue
+from .validation import document_snapshot, model_name, named_members
 
 
-Question: TypeAlias = Choice | Score | Noul
+Question = Union[Choice, Score, Noul]
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclass(frozen=True, init=False)
 class JevRequest:
-    """A collection of questions about shared state for a specific model."""
+    """A validated input envelope; sensitive rule and state data stay out of repr."""
 
     state: State = field(repr=False)
     model: str
     questions: Mapping[str, Question] = field(repr=False)
 
-    def __post_init__(self) -> None:
-        if not is_json_content(self.state):
-            raise ValueError("state must be a string, JSON object, or JSON array")
-        if not isinstance(self.model, str) or not self.model.strip():
-            raise ValueError("model must be a non-empty string")
+    # Validate all boundaries before publishing fields, preserving caller model spelling.
+    def __init__(self, *, state: State, model: str, questions: Mapping[str, Question]) -> None:
+        selected_model = model_name(model)
+        input_snapshot = document_snapshot(state, "state")
+        definitions = named_members(questions, field="questions", member_types=(Choice, Score, Noul))
+        object.__setattr__(self, "model", selected_model)
+        object.__setattr__(self, "state", input_snapshot)
+        object.__setattr__(self, "questions", definitions)
 
-        object.__setattr__(self, "state", copy_json_content(self.state))
-        questions = dict(self.questions)
-        if not questions:
-            raise ValueError("questions must contain at least one question")
-        if any(not isinstance(question_id, str) or not question_id for question_id in questions):
-            raise ValueError("question IDs must be non-empty strings")
-        if any(not isinstance(question, (Choice, Score, Noul)) for question in questions.values()):
-            raise ValueError("questions must contain Choice, Score, or Noul instances")
-        object.__setattr__(self, "questions", questions)
-
-    def to_dict(self) -> dict[str, object]:
-        return {
-            "state": copy_json_content(self.state),
-            "model": self.model,
-            "questions": {
-                question_id: question.to_dict()
-                for question_id, question in self.questions.items()
-            },
-        }
+    # Serialization is an explicit public boundary, not an export of the object's storage.
+    def to_dict(self) -> Dict[str, object]:
+        definitions = {identifier: definition.to_dict() for identifier, definition in self.questions.items()}
+        return dict(model=self.model, state=clone_content(self.state), questions=definitions)

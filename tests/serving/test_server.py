@@ -1,3 +1,7 @@
+"""Standalone service composition contracts with mocked owned runtimes. Lifespan,
+authentication, served aliases, error categories, and CLI forwarding are checked
+independently of an external Ollama daemon.
+"""
 import sys
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
@@ -10,6 +14,8 @@ from llm2jev.serving.cli import main
 
 
 class ServerTests(unittest.TestCase):
+    # Prepare a mocked owned async runtime so lifespan, routing, and cleanup can be inspected
+    # without a daemon.
     def setUp(self):
         self.runtime = Mock()
         self.runtime.labels = BinaryLabels()
@@ -26,6 +32,8 @@ class ServerTests(unittest.TestCase):
             "questions": {"delivery": {"type": "noul"}},
         }
 
+    # The app owns one client lifetime and validates its advertised model identity separately from
+    # upstream naming.
     def test_lifespan_owns_client_and_served_alias_is_checked(self):
         app = create_app(model="installed-model", served_model_name="public-model")
         self.factory.assert_not_called()
@@ -42,6 +50,8 @@ class ServerTests(unittest.TestCase):
         self.runtime.__aexit__.assert_awaited_once()
         self.assertFalse(hasattr(app.state, 'systemone_evaluator'))
 
+    # Unauthorized requests must be rejected before reaching model execution or protected
+    # discovery routes.
     def test_bearer_key_protects_routes_before_scoring(self):
         app = create_app(model="installed-model", served_model_name="public-model", api_key="secret")
         with TestClient(app) as client:
@@ -54,6 +64,8 @@ class ServerTests(unittest.TestCase):
             response = client.post('/v1/systemone', json=self.payload, headers={"Authorization": "Bearer secret"})
             self.assertEqual(response.status_code, 200)
 
+    # A scoring failure keeps its server-error category while normal lifespan cleanup still
+    # releases the client.
     def test_runtime_failure_does_not_become_input_error_or_leak_client(self):
         self.runtime.score.side_effect = RuntimeError("missing label logprobs")
         with TestClient(create_app(model="installed-model", served_model_name="public-model"),
@@ -61,6 +73,8 @@ class ServerTests(unittest.TestCase):
             self.assertEqual(client.post('/v1/systemone', json=self.payload).status_code, 500)
         self.runtime.__aexit__.assert_awaited_once()
 
+    # Service construction rejects invalid settings and reports optional dependency requirements
+    # explicitly.
     def test_configuration_validation_and_missing_server_dependency(self):
         for kwargs in ({"model": ""}, {"model": "model", "served_model_name": ""},
                        {"model": "model", "api_key": ""},
@@ -73,6 +87,8 @@ class ServerTests(unittest.TestCase):
             with self.assertRaisesRegex(ImportError, r'llm2jev\[server\]'):
                 create_app(model="model")
 
+    # Process arguments and environment credentials must reach app composition without changing
+    # their intended precedence.
     def test_cli_passes_explicit_settings_and_environment_key(self):
         app = object()
         runner = Mock()
