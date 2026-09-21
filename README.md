@@ -1,4 +1,4 @@
-![LLM2Jev — Less generation. Faster decisions. A direct token-scoring path bypasses verbose explanations and answer parsing for bounded semantic workloads.](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/readme-hero.png)
+![LLM2Jev — Less generation. Faster decisions. A direct token-scoring path bypasses verbose explanations and answer parsing for bounded semantic workloads.](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.2.0/docs/assets/readme-hero.png)
 
 # LLM2Jev — Less generation. Faster decisions.
 
@@ -104,15 +104,15 @@ Historical measurement of wheel `llm2jev==0.1.0`; these timings are not a fresh 
 
 Tail projection reduced median scoring time by **18.1%** versus full logits (1.22×), and this scoring path took **13.7% less time** than one-token generation (1.16×). JSON was slower **and less accurate** here; that comparison does not establish equal-quality application savings. It is prompted JSON, not grammar-constrained decoding.
 
-![Measured latency and correctness, including the shortest generated-label baseline](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/benchmark-local.png)
+![Measured latency and correctness, including the shortest generated-label baseline](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.2.0/docs/assets/benchmark-local.png)
 
-These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/llm2jev-releases/tree/v0.1.1/benchmarks).
+These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/llm2jev-releases/tree/v0.2.0/benchmarks).
 
 ## Watch the actual run
 
-[![Actual installed-wheel run, including an incorrect refund decision](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/local-inference-poster.png)](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.1.1/docs/assets/local-inference.mp4)
+[![Actual installed-wheel run, including an incorrect refund decision](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.2.0/docs/assets/local-inference-poster.png)](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.2.0/docs/assets/local-inference.mp4)
 
-[Play/download the 13-second MP4](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.1.1/docs/assets/local-inference.mp4). This historical 0.1.x recording shows a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/assets/local-inference.json).
+[Play/download the 13-second MP4](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.2.0/docs/assets/local-inference.mp4). This historical 0.1.x recording shows a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/assets/local-inference.json).
 
 ## Where the latency and cost can go
 
