@@ -1,0 +1,34 @@
+from __future__ import annotations
+
+import argparse
+import os
+
+from .app import create_app
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Serve Jev-style decisions using Ollama.")
+    parser.add_argument("--model", required=True, help="Model already installed in Ollama")
+    parser.add_argument("--ollama-host", default="http://localhost:11434")
+    parser.add_argument("--served-model-name")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=30000)
+    parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument("--yes-label", default="yes")
+    parser.add_argument("--no-label", default="no")
+    parser.add_argument("--api-key", default=os.environ.get("LLM2JEV_API_KEY"))
+    args = parser.parse_args(argv)
+    try:
+        import uvicorn
+    except ImportError as error:
+        raise ImportError("The System One server requires llm2jev[server]") from error
+    app = create_app(
+        model=args.model, ollama_host=args.ollama_host,
+        served_model_name=args.served_model_name, api_key=args.api_key, timeout=args.timeout,
+        yes_label=args.yes_label, no_label=args.no_label,
+    )
+    uvicorn.run(app, host=args.host, port=args.port)
+
+
+if __name__ == "__main__":
+    main()
