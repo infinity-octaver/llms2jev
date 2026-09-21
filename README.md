@@ -1,4 +1,4 @@
-![LLM2Jev — Less generation. Faster decisions. A direct token-scoring path bypasses verbose explanations and answer parsing for bounded semantic workloads.](docs/assets/readme-hero.png)
+![LLM2Jev — Less generation. Faster decisions. A direct token-scoring path bypasses verbose explanations and answer parsing for bounded semantic workloads.](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/readme-hero.png)
 
 # LLM2Jev — Less generation. Faster decisions.
 
@@ -6,7 +6,7 @@
 
 An email pipeline often needs a category, a document pipeline needs a relevance decision, and an agent router needs a destination. Generating an explanation and a JSON object can add work that these applications never use. LLM2Jev tests a narrower execution path: define the possible answers, read binary model scores, and construct the result in Python.
 
-The goal is to reduce decoding and parsing overhead in repeated semantic decisions. **End-to-end latency, cost, and quality gains have not yet been measured.** Candidate scoring repeats input processing, so the approach can also be slower than generating a short label.
+The goal is to reduce decoding and parsing overhead in repeated semantic decisions. **Local measurements show a modest speedup in one configured workload; quality and application-level savings remain workload-dependent.** Candidate scoring repeats input processing, so the approach can also be slower than generating a short label. See the measured results below, including incorrect decisions.
 
 ## The idea from Jev
 
@@ -28,20 +28,28 @@ The strongest starting hypothesis is short text, a small fixed answer space, rep
 | Rubric scoring | Ticket → `Score` over explicit urgency levels | Prioritize a review queue | One candidate per level; output is an expected level, not a verified fact |
 | Browser action selection | Textual page state plus a short list of known actions → `Choice` | Browser controller validates and executes an action | Each action is a candidate; DOM extraction, planning, execution, and success checks remain outside this library |
 
-These are integration patterns, not measured demos. There is no bundled reproduction of a 500-email speed benchmark or a 7.1-second flight-search agent. For routing, describe operational task requirements in the criteria; model names alone do not teach the scorer which downstream model will succeed.
+These are integration patterns; the refund predicate has a small measured smoke experiment below, while the other workloads remain unmeasured. There is no bundled reproduction of a 500-email speed benchmark or a 7.1-second flight-search agent. For routing, describe operational task requirements in the criteria; model names alone do not teach the scorer which downstream model will succeed.
 
 In a data pipeline, `Noul` can supply a **semantic filter**, `Choice` a **bounded semantic map**, and `Score` a **rubric-based ranking signal**. Applications retain record IDs, apply thresholds, sort, group, and count. LLM2Jev currently provides the per-record decision primitive; it has no dataframe/SQL integration, relational optimizer, or dataset-level operator API. Comparing document pairs is possible by supplying both in `state`, but a naive semantic join still needs one evaluation per pair.
 
 ## Try a decision
 
-Python 3.10+ is required. The core package has no mandatory third-party runtime dependencies. Start with the deterministic, model-free example:
+Python 3.8+ is supported. Python 3.8 uses Transformers 4.46.3 and PyTorch below 2.5 (including Qwen2.5); Qwen3 requires a newer Python and Transformers environment. Native tail-logit projection depends on model capabilities. The core package has no mandatory third-party runtime dependencies. Install the published version for local inference:
+
+```bash
+pip install 'llm2jev[transformers]==0.2.0'
+```
+
+Supply downloaded model weights; the runtime loads local files only. On Apple Silicon, select `device="mps"` explicitly; the example below uses CPU for portability. The [measured refund example](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/benchmarks/README.md) includes the pinned model download, explicit encoder, and `Yes`/`No` label configuration used in the benchmark.
+
+From a source checkout, start with the deterministic, model-free example:
 
 ```bash
 uv sync --group dev
 uv run python examples/bound_evaluation.py
 ```
 
-That example checks the application path with synthetic scores. For real inference, install `uv sync --extra transformers --group dev` and supply a compatible model already available locally:
+That example checks the application path with synthetic scores. For source development, install `uv sync --extra transformers --group dev`. The following is a general API walkthrough with a compatible local model, not a validated model/encoder configuration:
 
 ```python
 from llm2jev import Choice, LLM2Jev, Noul, TransformersRuntime
@@ -79,7 +87,32 @@ This executes four binary candidates. Actual values depend on the model and prom
 | `Score` | Expected rubric level, using equally spaced indices from 0, plus a distribution |
 | `Noul` | Binary probability conditioned on the selected label pair; explicit true/false criteria use two candidates |
 
-`Choice` and `Score` report `confidence` as distribution concentration, **not calibrated correctness**. For example, raw candidate support `[0.009, 0.001]` and `[0.9, 0.1]` both become `[0.9, 0.1]` with confidence `0.8`. The API does not automatically abstain. Select an application policy on held-out data; an `other` option can help represent scope but does not guarantee rejection. [Probability semantics](docs/concepts.md) · [Python workflow](docs/guides/python.md).
+`Choice` and `Score` report `confidence` as distribution concentration, **not calibrated correctness**. For example, raw candidate support `[0.009, 0.001]` and `[0.9, 0.1]` both become `[0.9, 0.1]` with confidence `0.8`. The API does not automatically abstain. Select an application policy on held-out data; an `other` option can help represent scope but does not guarantee rejection. [Probability semantics](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/concepts.md) · [Python workflow](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/guides/python.md).
+
+## Does it actually make local inference faster?
+
+**In the measured configuration, yes—by a modest amount against one-token generation. It is not a general acceleration switch, and the tested small model is not accurate enough for unattended refund decisions.**
+
+Historical measurement of wheel `llm2jev==0.1.0`; these timings are not a fresh benchmark of 0.2.0. Version 0.2.0 has separately passed installed-wheel inference with Qwen2.5 on Python 3.8. See the [component validation record](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/decisions/component-contracts.md). Benchmark hardware: Apple M4, 24 GB RAM; Qwen2.5-0.5B-Instruct; MPS, float32; 12 hand-authored English records × 3 repetitions. The configured predicate uses `Yes`/`No` and the explicit example renderer. The one-token baseline uses the same prompt. Timings include tokenization, model execution, synchronization, and output handling; model loading is excluded.
+
+| Method | Median / p95 per record | Correct unique records | Generated tokens / record |
+| --- | ---: | ---: | ---: |
+| LLM2Jev, native tail logits | **89.3 / 126.6 ms** | 8/12 | **0** |
+| LLM2Jev, original full logits | 109.1 / 220.4 ms | 8/12 | 0 |
+| Greedy one-token label | 103.4 / 134.9 ms | 8/12 | 1 |
+| Generated JSON, fence-aware parser | 890.1 / 1,438.4 ms | 6/12 | 13 |
+
+Tail projection reduced median scoring time by **18.1%** versus full logits (1.22×), and this scoring path took **13.7% less time** than one-token generation (1.16×). JSON was slower **and less accurate** here; that comparison does not establish equal-quality application savings. It is prompted JSON, not grammar-constrained decoding.
+
+![Measured latency and correctness, including the shortest generated-label baseline](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/benchmark-local.png)
+
+These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/llm2jev-releases/tree/v0.1.1/benchmarks).
+
+## Watch the actual run
+
+[![Actual installed-wheel run, including an incorrect refund decision](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.1.1/docs/assets/local-inference-poster.png)](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.1.1/docs/assets/local-inference.mp4)
+
+[Play/download the 13-second MP4](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.1.1/docs/assets/local-inference.mp4). This historical 0.1.x recording shows a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/llm2jev-releases/blob/v0.1.1/docs/assets/local-inference.json).
 
 ## Where the latency and cost can go
 
@@ -98,13 +131,13 @@ rules ── bind once ──> candidate plan
 
 For one record, `C` is the sum of Choice options, Score levels, and Noul candidates. Each prompt contains the state. Transformers batches candidate prompts, but recomputes their input representations; binding is not a KV or prefix cache. Ollama sends candidates sequentially, including through its async adapter.
 
-A useful break-even comparison is **C candidate prefills and their serving overhead** versus **one prefill plus the baseline's output decoding**. Batching can reduce wall-clock time without eliminating input work. Compare against a minimal generated label or constrained structured output, not only a verbose reasoning response. Input length, candidate count, label availability, hardware, and downstream mistakes all matter. [Evaluation protocol](docs/evaluation.md).
+A useful break-even comparison is **C candidate prefills and their serving overhead** versus **one prefill plus the baseline's output decoding**. Batching can reduce wall-clock time without eliminating input work. Compare against a minimal generated label or constrained structured output, not only a verbose reasoning response. Input length, candidate count, label availability, hardware, and downstream mistakes all matter. [Evaluation protocol](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/evaluation.md).
 
 ## Failure workloads and limits
 
 | Workload | Why it can fail or lose its advantage | Application or evaluation response |
 | --- | --- | --- |
-| Long documents × many categories | Repeated prefills dominate; Transformers also materializes sequence-wide vocabulary logits | Measure input-length/candidate sweeps and peak memory; check runtime context limits |
+| Long documents × many categories | Repeated prefills dominate; models without native logit selection still materialize sequence-wide vocabulary logits | Measure input-length/candidate sweeps and peak memory; check runtime context limits |
 | Short inputs with a one-token baseline | There is little decoding to remove, while multiple binary prompts add work | Include this baseline; a speedup is not assumed |
 | Large semantic joins or hundreds of browser actions | Candidate/pair counts grow quickly; no retrieval or query planner reduces them | Retrieve a shortlist and measure shortlist recall as well as final quality |
 | Ambiguous, overlapping, or out-of-scope categories | Independent scores are renormalized into a forced choice, even if all candidates have weak support | Define useful criteria, test out-of-scope records, and evaluate rejection policies |
@@ -113,24 +146,24 @@ A useful break-even comparison is **C candidate prefills and their serving overh
 | Ollama missing either exact label, or overlong context | Missing labels cause an explicit error; upstream context truncation is not currently detected by this adapter | Measure capability failures and enforce a deployment-specific input budget |
 | Adversarial text or domain shift | Typed output ensures shape, not correct interpretation or immunity to prompt injection | Include these records in the held-out workload; validate actions separately |
 
-The adapters accept text/JSON state; they do not provide OCR, audio understanding, browser control, or evidence retrieval. Deployment and correctness findings are recorded in the [architecture review](docs/decisions/review-resolution.md).
+The adapters accept text/JSON state; they do not provide OCR, audio understanding, browser control, or evidence retrieval. Deployment and correctness findings are recorded in the [architecture review](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/decisions/review-resolution.md).
 
 ## Existing techniques and this project's contribution
 
 Binary next-token scoring is established: [Qwen3-Reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) uses yes/no logits for relevance scoring. Semantic data operators are also established in [LOTUS](https://github.com/lotus-data/lotus). TypeSafe publishes a [System One Adapter](https://github.com/typesafe-ai/system-one-adapter-python) for obtaining its decision interface from language models. LLM2Jev does not claim to invent these ideas.
 
-The current contribution is their integration into a small decision runtime: immutable rule compilation, per-execution state snapshots, typed probability assembly, shared Python/HTTP execution, and explicit runtime ownership and capability failures. Unlike the generated-answer adapter, this runtime reads binary token scores and assembles answers without parsing generated probabilities. Its practical value must be established by showing useful decisions at lower total cost or latency at a fixed error budget. No new model, training method, or measured performance advantage is claimed. See the [workload evaluation protocol](docs/evaluation.md).
+The current contribution is their integration into a small decision runtime: immutable rule compilation, per-execution state snapshots, typed probability assembly, shared Python/HTTP execution, and explicit runtime ownership and capability failures. Unlike the generated-answer adapter, this runtime reads binary token scores and assembles answers without parsing generated probabilities. Its practical value must be established by showing useful decisions at lower total cost or latency at a fixed error budget. No new model or training method is claimed. The measured execution advantage below is limited to its stated configuration and does not establish general application savings. See the [workload evaluation protocol](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/evaluation.md).
 
 ## Execution and development
 
 | Adapter | Execution contract | Guide |
 | --- | --- | --- |
-| `TransformersRuntime` | Local next-token logits; prefill-only; candidate batches | [Python](docs/guides/python.md) |
-| `OllamaRuntime` | One-token requests; both exact label logprobs required | [Ollama](docs/guides/ollama.md) |
-| `AsyncOllamaRuntime` | Same sequential scoring policy with async I/O | [Ollama](docs/guides/ollama.md) |
-| `llm2jev-serve` | Ollama-backed `POST /v1/systemone`, model listing, liveness, optional bearer authentication | [HTTP](docs/guides/http.md) |
+| `TransformersRuntime` | Local next-token logits; prefill-only; candidate batches | [Python](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/guides/python.md) |
+| `OllamaRuntime` | One-token requests; both exact label logprobs required | [Ollama](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/guides/ollama.md) |
+| `AsyncOllamaRuntime` | Same sequential scoring policy with async I/O | [Ollama](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/guides/ollama.md) |
+| `llm2jev-serve` | Ollama-backed `POST /v1/systemone`, model listing, liveness, optional bearer authentication | [HTTP](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/guides/http.md) |
 
-The root `llm2jev` exports are the public Python API. `application/` orchestrates evaluation through scoring contracts; `runtime/` owns model execution and resources; `inference/` owns the scoring-independent algorithms. `transport/` parses and routes HTTP, while `serving/` composes these parts and owns process lifespan. Runtimes do not import application or inference implementations. [Architecture](docs/architecture.md) · [API](docs/api.md) · [Privacy](docs/privacy.md) · [Documentation index](docs/index.md).
+The root `llm2jev` exports are the public Python API. `application/` orchestrates evaluation through scoring contracts; `runtime/` owns model execution and resources; `inference/` owns the scoring-independent algorithms. `transport/` parses and routes HTTP, while `serving/` composes these parts and owns process lifespan. Runtimes do not import application or inference implementations. [Architecture](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/architecture.md) · [API](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/api.md) · [Privacy](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/privacy.md) · [Documentation index](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/index.md).
 
 ```text
 src/llm2jev/
@@ -147,6 +180,8 @@ src/llm2jev/
 └── utils/                   Internal JSON and probability primitives
 ```
 
+Customize prompts with `ProbeEncoder.encode(CandidateProbe)` and `encoder=`, and probability policies with `distribution=`. See the [API and packaging decision](docs/decisions/evidence-api.md).
+
 Use `LLM2Jev(runtime=...)` to inject model execution. Custom runtimes return `BinaryScores`; question/answer JSON contracts are defined in the API reference.
 
 ```bash
@@ -156,6 +191,6 @@ uv run mypy src/llm2jev
 uv build
 ```
 
-Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; real-model accuracy, calibration, speed, and cost remain open evaluation work in the [implementation plan](docs/implementation-plan.md).
+Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; the small local-model experiment establishes bounded execution evidence; held-out accuracy, calibration, scaling, and downstream cost remain open evaluation work in the [implementation plan](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/docs/implementation-plan.md).
 
-Licensed under [MIT](LICENSE).
+Licensed under [MIT](https://github.com/Qingbolan/llm2jev-releases/blob/v0.2.0/LICENSE).

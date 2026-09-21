@@ -1,0 +1,1595 @@
+{
+  "scope": [
+    "src",
+    "tests",
+    "examples",
+    "benchmarks",
+    "tools"
+  ],
+  "local_python_files": 76,
+  "archive_python_files": 38,
+  "identical_files": [
+    {
+      "local": "src/llm2jev/utils/__init__.py",
+      "archive": "src/llm2jev/utils/__init__.py"
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "archive": "tests/test_questions.py"
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "archive": "tests/test_request.py"
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "archive": "tests/test_utils.py"
+    }
+  ],
+  "identical_function_bodies": [
+    {
+      "local": "src/llm2jev/contracts.py",
+      "function": "__post_init__",
+      "line": 100,
+      "nodes": 39,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "__post_init__",
+          "line": 21,
+          "nodes": 39
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/contracts.py",
+      "function": "score",
+      "line": 108,
+      "nodes": 1,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "score",
+          "line": 31,
+          "nodes": 1
+        },
+        {
+          "path": "src/llm2jev/inference/prompt.py",
+          "function": "render",
+          "line": 19,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/contracts.py",
+      "function": "score",
+      "line": 113,
+      "nodes": 1,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "score",
+          "line": 31,
+          "nodes": 1
+        },
+        {
+          "path": "src/llm2jev/inference/prompt.py",
+          "function": "render",
+          "line": 19,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "function": "__post_init__",
+      "line": 35,
+      "nodes": 132,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/answers.py",
+          "function": "__post_init__",
+          "line": 23,
+          "nodes": 132
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "function": "to_dict",
+      "line": 48,
+      "nodes": 26,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/answers.py",
+          "function": "to_dict",
+          "line": 36,
+          "nodes": 26
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "function": "__post_init__",
+      "line": 136,
+      "nodes": 10,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/answers.py",
+          "function": "__post_init__",
+          "line": 102,
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "function": "to_dict",
+      "line": 139,
+      "nodes": 13,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/answers.py",
+          "function": "to_dict",
+          "line": 105,
+          "nodes": 13
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/questions.py",
+      "function": "_validate_instructions",
+      "line": 11,
+      "nodes": 21,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/questions.py",
+          "function": "_validate_instructions",
+          "line": 11,
+          "nodes": 21
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "_format_json",
+      "line": 12,
+      "nodes": 222,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "_format_json",
+          "line": 11,
+          "nodes": 222
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "__post_init__",
+      "line": 50,
+      "nodes": 64,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "__post_init__",
+          "line": 39,
+          "nodes": 64
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "to_dict",
+      "line": 55,
+      "nodes": 13,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "to_dict",
+          "line": 44,
+          "nodes": 13
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "__post_init__",
+      "line": 82,
+      "nodes": 140,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "__post_init__",
+          "line": 59,
+          "nodes": 140
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "choices",
+      "line": 98,
+      "nodes": 28,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "choices",
+          "line": 75,
+          "nodes": 28
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "scores",
+      "line": 102,
+      "nodes": 28,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "scores",
+          "line": 79,
+          "nodes": 28
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "nouls",
+      "line": 106,
+      "nodes": 28,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "nouls",
+          "line": 83,
+          "nodes": 28
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "json",
+      "line": 114,
+      "nodes": 10,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "json",
+          "line": 87,
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "function": "to_dict",
+      "line": 117,
+      "nodes": 39,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/core/response.py",
+          "function": "to_dict",
+          "line": 90,
+          "nodes": 39
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/inference/encoding.py",
+      "function": "encode",
+      "line": 16,
+      "nodes": 1,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/base.py",
+          "function": "score",
+          "line": 31,
+          "nodes": 1
+        },
+        {
+          "path": "src/llm2jev/inference/prompt.py",
+          "function": "render",
+          "line": 19,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/inference/probes.py",
+      "function": "__post_init__",
+      "line": 43,
+      "nodes": 270,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/inference/binary.py",
+          "function": "__post_init__",
+          "line": 27,
+          "nodes": 270
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/inference/projection.py",
+      "function": "_confidence",
+      "line": 30,
+      "nodes": 53,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/inference/assembler.py",
+          "function": "_confidence",
+          "line": 31,
+          "nodes": 53
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/runtime.py",
+      "function": "__exit__",
+      "line": 51,
+      "nodes": 7,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/sglang_backend.py",
+          "function": "__exit__",
+          "line": 149,
+          "nodes": 7
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/runtime.py",
+      "function": "_last_token_positions",
+      "line": 150,
+      "nodes": 50,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/transformers_backend.py",
+          "function": "_last_token_positions",
+          "line": 127,
+          "nodes": 50
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/runtime.py",
+      "function": "__exit__",
+      "line": 167,
+      "nodes": 7,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/sglang_backend.py",
+          "function": "__exit__",
+          "line": 149,
+          "nodes": 7
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/tokenization.py",
+      "function": "_single_token_id",
+      "line": 9,
+      "nodes": 41,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/tokenization.py",
+          "function": "_single_token_id",
+          "line": 9,
+          "nodes": 41
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/tokenization.py",
+      "function": "_apply_chat_template",
+      "line": 16,
+      "nodes": 19,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "src/llm2jev/backend/tokenization.py",
+          "function": "_apply_chat_template",
+          "line": 16,
+          "nodes": 19
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/transport/parsing.py",
+      "function": "_parse_question",
+      "line": 9,
+      "nodes": 157,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/sglang_server.py",
+          "function": "_parse_question",
+          "line": 23,
+          "nodes": 157
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/transport/parsing.py",
+      "function": "parse_request",
+      "line": 41,
+      "nodes": 103,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/sglang_server.py",
+          "function": "_parse_request",
+          "line": 55,
+          "nodes": 103
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/utils/json.py",
+      "function": "is_json_content",
+      "line": 23,
+      "nodes": 54,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/utils/json.py",
+          "function": "is_json_content",
+          "line": 20,
+          "nodes": 54
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/utils/probability.py",
+      "function": "validate_probability",
+      "line": 11,
+      "nodes": 69,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/utils/probability.py",
+          "function": "validate_probability",
+          "line": 11,
+          "nodes": 69
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/utils/probability.py",
+      "function": "validate_probabilities",
+      "line": 21,
+      "nodes": 35,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/utils/probability.py",
+          "function": "validate_probabilities",
+          "line": 21,
+          "nodes": 35
+        }
+      ]
+    },
+    {
+      "local": "src/llm2jev/utils/probability.py",
+      "function": "copy_probability_distribution",
+      "line": 30,
+      "nodes": 68,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "src/llm2jev/utils/probability.py",
+          "function": "copy_probability_distribution",
+          "line": 30,
+          "nodes": 68
+        }
+      ]
+    },
+    {
+      "local": "tests/application/test_evaluation.py",
+      "function": "encode",
+      "line": 91,
+      "nodes": 14,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_converter.py",
+          "function": "render",
+          "line": 90,
+          "nodes": 14
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_serializes_choice",
+      "line": 7,
+      "nodes": 37,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_serializes_choice",
+          "line": 7,
+          "nodes": 37
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_accepts_structured_content_and_optional_instructions",
+      "line": 22,
+      "nodes": 43,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_accepts_structured_content_and_optional_instructions",
+          "line": 22,
+          "nodes": 43
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_serializes_score_and_preserves_order",
+      "line": 35,
+      "nodes": 37,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_serializes_score_and_preserves_order",
+          "line": 35,
+          "nodes": 37
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_requires_between_two_and_ten_levels",
+      "line": 50,
+      "nodes": 49,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_requires_between_two_and_ten_levels",
+          "line": 50,
+          "nodes": 49
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_accepts_structured_levels_and_instructions",
+      "line": 56,
+      "nodes": 49,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_accepts_structured_levels_and_instructions",
+          "line": 56,
+          "nodes": 49
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_omits_optional_criteria",
+      "line": 69,
+      "nodes": 25,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_omits_optional_criteria",
+          "line": 69,
+          "nodes": 25
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_serializes_true_and_false_criteria",
+      "line": 77,
+      "nodes": 35,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_serializes_true_and_false_criteria",
+          "line": 77,
+          "nodes": 35
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_accepts_partial_and_null_criteria",
+      "line": 88,
+      "nodes": 37,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_accepts_partial_and_null_criteria",
+          "line": 88,
+          "nodes": 37
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_rejects_unknown_criteria",
+      "line": 96,
+      "nodes": 18,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_rejects_unknown_criteria",
+          "line": 96,
+          "nodes": 18
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_rejects_non_json_instructions",
+      "line": 102,
+      "nodes": 22,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_rejects_non_json_instructions",
+          "line": 102,
+          "nodes": 22
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "function": "test_rejects_non_json_nested_values",
+      "line": 106,
+      "nodes": 22,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_questions.py",
+          "function": "test_rejects_non_json_nested_values",
+          "line": 106,
+          "nodes": 22
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_serializes_complete_request",
+      "line": 7,
+      "nodes": 97,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_serializes_complete_request",
+          "line": 7,
+          "nodes": 97
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_accepts_string_and_array_state",
+      "line": 50,
+      "nodes": 81,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_accepts_string_and_array_state",
+          "line": 50,
+          "nodes": 81
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_rejects_invalid_state",
+      "line": 70,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_rejects_invalid_state",
+          "line": 70,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_rejects_empty_model",
+      "line": 78,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_rejects_empty_model",
+          "line": 78,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_rejects_empty_questions",
+      "line": 82,
+      "nodes": 20,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_rejects_empty_questions",
+          "line": 82,
+          "nodes": 20
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_rejects_invalid_question_id",
+      "line": 86,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_rejects_invalid_question_id",
+          "line": 86,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "function": "test_rejects_non_question_values",
+      "line": 90,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_request.py",
+          "function": "test_rejects_non_question_values",
+          "line": 90,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_serializes_choice_answer",
+      "line": 8,
+      "nodes": 45,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_serializes_choice_answer",
+          "line": 8,
+          "nodes": 45
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_choice_must_have_highest_probability",
+      "line": 25,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_choice_must_have_highest_probability",
+          "line": 25,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_serializes_integer_levels_as_json_keys",
+      "line": 31,
+      "nodes": 61,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_serializes_integer_levels_as_json_keys",
+          "line": 31,
+          "nodes": 61
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_requires_matching_legend_and_probability_levels",
+      "line": 50,
+      "nodes": 28,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_requires_matching_legend_and_probability_levels",
+          "line": 50,
+          "nodes": 28
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_requires_weighted_average_score",
+      "line": 59,
+      "nodes": 30,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_requires_weighted_average_score",
+          "line": 59,
+          "nodes": 30
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_serializes_noul_answer",
+      "line": 70,
+      "nodes": 20,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_serializes_noul_answer",
+          "line": 70,
+          "nodes": 20
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_rejects_out_of_range_probability",
+      "line": 76,
+      "nodes": 16,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_rejects_out_of_range_probability",
+          "line": 76,
+          "nodes": 16
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_allows_unreported_counts",
+      "line": 82,
+      "nodes": 18,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_allows_unreported_counts",
+          "line": 82,
+          "nodes": 18
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_rejects_negative_counts",
+      "line": 88,
+      "nodes": 18,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_rejects_negative_counts",
+          "line": 88,
+          "nodes": 18
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_json_rounds_floats_to_two_decimal_places_without_mutating_values",
+      "line": 123,
+      "nodes": 56,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_json_rounds_floats_to_two_decimal_places_without_mutating_values",
+          "line": 123,
+          "nodes": 56
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_rejects_empty_answers",
+      "line": 133,
+      "nodes": 22,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_rejects_empty_answers",
+          "line": 133,
+          "nodes": 22
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_probabilities_must_sum_to_one",
+      "line": 139,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_probabilities_must_sum_to_one",
+          "line": 139,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "function": "test_confidence_must_be_in_range",
+      "line": 143,
+      "nodes": 24,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_response.py",
+          "function": "test_confidence_must_be_in_range",
+          "line": 143,
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "function": "__init__",
+      "line": 10,
+      "nodes": 14,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_transformers_backend.py",
+          "function": "__init__",
+          "line": 8,
+          "nodes": 14
+        }
+      ]
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "function": "encode",
+      "line": 14,
+      "nodes": 17,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_transformers_backend.py",
+          "function": "encode",
+          "line": 12,
+          "nodes": 17
+        }
+      ]
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "function": "apply_chat_template",
+      "line": 18,
+      "nodes": 14,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_transformers_backend.py",
+          "function": "apply_chat_template",
+          "line": 16,
+          "nodes": 14
+        }
+      ]
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "function": "test_requires_a_single_token_label",
+      "line": 28,
+      "nodes": 29,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_transformers_backend.py",
+          "function": "test_requires_a_single_token_label",
+          "line": 26,
+          "nodes": 29
+        }
+      ]
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "function": "test_applies_generation_template_without_thinking",
+      "line": 34,
+      "nodes": 70,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_transformers_backend.py",
+          "function": "test_applies_generation_template_without_thinking",
+          "line": 32,
+          "nodes": 70
+        }
+      ]
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "function": "test_copies_nested_json_containers",
+      "line": 13,
+      "nodes": 50,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_utils.py",
+          "function": "test_copies_nested_json_containers",
+          "line": 13,
+          "nodes": 50
+        }
+      ]
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "function": "test_rejects_non_json_nested_values",
+      "line": 21,
+      "nodes": 15,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_utils.py",
+          "function": "test_rejects_non_json_nested_values",
+          "line": 21,
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "function": "test_validates_scalar_and_sequence_probabilities",
+      "line": 26,
+      "nodes": 31,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_utils.py",
+          "function": "test_validates_scalar_and_sequence_probabilities",
+          "line": 26,
+          "nodes": 31
+        }
+      ]
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "function": "test_rejects_non_finite_and_boolean_probabilities",
+      "line": 30,
+      "nodes": 40,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_utils.py",
+          "function": "test_rejects_non_finite_and_boolean_probabilities",
+          "line": 30,
+          "nodes": 40
+        }
+      ]
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "function": "test_copies_and_validates_distribution",
+      "line": 36,
+      "nodes": 38,
+      "substantial": true,
+      "archive": [
+        {
+          "path": "tests/test_utils.py",
+          "function": "test_copies_and_validates_distribution",
+          "line": 36,
+          "nodes": 38
+        }
+      ]
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "function": "test_rejects_distribution_that_does_not_sum_to_one",
+      "line": 44,
+      "nodes": 19,
+      "substantial": false,
+      "archive": [
+        {
+          "path": "tests/test_utils.py",
+          "function": "test_rejects_distribution_that_does_not_sum_to_one",
+          "line": 44,
+          "nodes": 19
+        }
+      ]
+    }
+  ],
+  "identical_prose": [
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "text": "A selected choice and the probability of every available choice."
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "text": "The probability that the answer is yes or the statement is true."
+    },
+    {
+      "local": "src/llm2jev/core/questions.py",
+      "text": "A question that selects one option from a set of named choices."
+    },
+    {
+      "local": "src/llm2jev/core/questions.py",
+      "text": "A question that rates content against ordered descriptive levels."
+    },
+    {
+      "local": "src/llm2jev/core/questions.py",
+      "text": "A yes/no question that produces the probability that the answer is yes."
+    },
+    {
+      "local": "src/llm2jev/core/request.py",
+      "text": "A collection of questions about shared state for a specific model."
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "text": "Answers produced by a model for a Jev request."
+    },
+    {
+      "local": "src/llm2jev/inference/encoding.py",
+      "text": "Serialize prompt content deterministically while keeping strings readable."
+    },
+    {
+      "local": "src/llm2jev/inference/encoding.py",
+      "text": "Render a binary question as model-independent chat messages."
+    },
+    {
+      "local": "src/llm2jev/inference/probes.py",
+      "text": "A model-independent yes/no task compiled from a Jev question."
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/runtime.py",
+      "text": "Prefill-only binary scorer backed by a Transformers causal language model."
+    },
+    {
+      "local": "src/llm2jev/utils/json.py",
+      "text": "Recursively copy JSON containers while preserving scalar values."
+    }
+  ],
+  "nearest_files": [
+    {
+      "local": "src/llm2jev/utils/__init__.py",
+      "archive": "src/llm2jev/utils/__init__.py",
+      "line_similarity": 1.0
+    },
+    {
+      "local": "tests/core/test_questions.py",
+      "archive": "tests/test_questions.py",
+      "line_similarity": 1.0
+    },
+    {
+      "local": "tests/core/test_request.py",
+      "archive": "tests/test_request.py",
+      "line_similarity": 1.0
+    },
+    {
+      "local": "tests/utils/test_utils.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 1.0
+    },
+    {
+      "local": "tests/core/test_response.py",
+      "archive": "tests/test_response.py",
+      "line_similarity": 0.9933
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/tokenization.py",
+      "archive": "src/llm2jev/backend/tokenization.py",
+      "line_similarity": 0.963
+    },
+    {
+      "local": "src/llm2jev/core/__init__.py",
+      "archive": "src/llm2jev/core/__init__.py",
+      "line_similarity": 0.9302
+    },
+    {
+      "local": "src/llm2jev/utils/probability.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.9091
+    },
+    {
+      "local": "tests/runtime/test_transformers_runtime.py",
+      "archive": "tests/test_transformers_backend.py",
+      "line_similarity": 0.8852
+    },
+    {
+      "local": "tests/inference/test_rules.py",
+      "archive": "tests/test_binary.py",
+      "line_similarity": 0.8789
+    },
+    {
+      "local": "tests/application/test_evaluation.py",
+      "archive": "tests/test_converter.py",
+      "line_similarity": 0.8039
+    },
+    {
+      "local": "src/llm2jev/core/response.py",
+      "archive": "src/llm2jev/core/response.py",
+      "line_similarity": 0.7803
+    },
+    {
+      "local": "tests/inference/test_distribution.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.7692
+    },
+    {
+      "local": "src/llm2jev/utils/json.py",
+      "archive": "src/llm2jev/utils/json.py",
+      "line_similarity": 0.7556
+    },
+    {
+      "local": "src/llm2jev/core/answers.py",
+      "archive": "src/llm2jev/core/answers.py",
+      "line_similarity": 0.746
+    },
+    {
+      "local": "tests/inference/test_encoding.py",
+      "archive": "tests/test_prompt.py",
+      "line_similarity": 0.6747
+    },
+    {
+      "local": "src/llm2jev/core/request.py",
+      "archive": "src/llm2jev/core/request.py",
+      "line_similarity": 0.6415
+    },
+    {
+      "local": "src/llm2jev/core/questions.py",
+      "archive": "src/llm2jev/core/questions.py",
+      "line_similarity": 0.5923
+    },
+    {
+      "local": "examples/ollama_inference.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.5714
+    },
+    {
+      "local": "src/llm2jev/__init__.py",
+      "archive": "src/llm2jev/__init__.py",
+      "line_similarity": 0.5286
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/runtime.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.52
+    },
+    {
+      "local": "src/llm2jev/inference/probes.py",
+      "archive": "src/llm2jev/inference/binary.py",
+      "line_similarity": 0.4712
+    },
+    {
+      "local": "examples/bound_evaluation.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.4068
+    },
+    {
+      "local": "examples/transformers_inference.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.4062
+    },
+    {
+      "local": "src/llm2jev/transport/parsing.py",
+      "archive": "src/llm2jev/sglang_server.py",
+      "line_similarity": 0.4015
+    },
+    {
+      "local": "src/llm2jev/inference/distribution.py",
+      "archive": "src/llm2jev/inference/normalization.py",
+      "line_similarity": 0.3902
+    },
+    {
+      "local": "src/llm2jev/core/types.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.3636
+    },
+    {
+      "local": "src/llm2jev/inference/encoding.py",
+      "archive": "src/llm2jev/inference/prompt.py",
+      "line_similarity": 0.3529
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/configuration.py",
+      "archive": "src/llm2jev/inference/normalization.py",
+      "line_similarity": 0.3077
+    },
+    {
+      "local": "src/llm2jev/inference/__init__.py",
+      "archive": "src/llm2jev/backend/__init__.py",
+      "line_similarity": 0.3
+    },
+    {
+      "local": "tests/transport/test_http_parsing.py",
+      "archive": "tests/test_sglang_server.py",
+      "line_similarity": 0.2915
+    },
+    {
+      "local": "src/llm2jev/serving/cli.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2899
+    },
+    {
+      "local": "src/llm2jev/runtime/transformers/__init__.py",
+      "archive": "src/llm2jev/utils/__init__.py",
+      "line_similarity": 0.2857
+    },
+    {
+      "local": "src/llm2jev/application/__init__.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.2667
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/__init__.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.2667
+    },
+    {
+      "local": "src/llm2jev/inference/projection.py",
+      "archive": "src/llm2jev/inference/assembler.py",
+      "line_similarity": 0.2581
+    },
+    {
+      "local": "src/llm2jev/transport/http.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.2435
+    },
+    {
+      "local": "src/llm2jev/runtime/__init__.py",
+      "archive": "src/llm2jev/backend/__init__.py",
+      "line_similarity": 0.24
+    },
+    {
+      "local": "src/llm2jev/contracts.py",
+      "archive": "src/llm2jev/backend/base.py",
+      "line_similarity": 0.2384
+    },
+    {
+      "local": "benchmarks/live_demo.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2368
+    },
+    {
+      "local": "benchmarks/plot_results.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2278
+    },
+    {
+      "local": "benchmarks/refund_workload.py",
+      "archive": "examples/sglang_inference.py",
+      "line_similarity": 0.2264
+    },
+    {
+      "local": "tests/architecture/test_documentation.py",
+      "archive": "src/llm2jev/core/types.py",
+      "line_similarity": 0.2143
+    },
+    {
+      "local": "src/llm2jev/inference/compilation/plan.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.2124
+    },
+    {
+      "local": "src/llm2jev/application/service.py",
+      "archive": "src/llm2jev/core/questions.py",
+      "line_similarity": 0.2121
+    },
+    {
+      "local": "src/llm2jev/serving/app.py",
+      "archive": "src/llm2jev/backend/base.py",
+      "line_similarity": 0.2056
+    },
+    {
+      "local": "tests/application/test_privacy.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.2029
+    },
+    {
+      "local": "src/llm2jev/application/bound.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.1918
+    },
+    {
+      "local": "src/llm2jev/runtime/lifecycle.py",
+      "archive": "src/llm2jev/core/questions.py",
+      "line_similarity": 0.1892
+    },
+    {
+      "local": "tests/runtime/test_transformers_positions.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1856
+    },
+    {
+      "local": "tests/transport/test_http.py",
+      "archive": "src/llm2jev/inference/prompt.py",
+      "line_similarity": 0.1848
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/runtime.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.1831
+    },
+    {
+      "local": "src/llm2jev/application/pipeline.py",
+      "archive": "src/llm2jev/backend/transformers_backend.py",
+      "line_similarity": 0.181
+    },
+    {
+      "local": "tests/architecture/test_python_compatibility.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1765
+    },
+    {
+      "local": "benchmarks/record_terminal.py",
+      "archive": "examples/transformers_inference.py",
+      "line_similarity": 0.1719
+    },
+    {
+      "local": "src/llm2jev/runtime/ollama/protocol.py",
+      "archive": "src/llm2jev/utils/probability.py",
+      "line_similarity": 0.1667
+    },
+    {
+      "local": "tests/runtime/test_lifecycle.py",
+      "archive": "src/llm2jev/core/answers.py",
+      "line_similarity": 0.1644
+    },
+    {
+      "local": "src/llm2jev/inference/compilation/compiler.py",
+      "archive": "src/llm2jev/utils/json.py",
+      "line_similarity": 0.1584
+    },
+    {
+      "local": "tests/inference/test_projection.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1552
+    },
+    {
+      "local": "tests/serving/test_server.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1552
+    },
+    {
+      "local": "tests/runtime/test_ollama_runtime.py",
+      "archive": "tests/test_converter.py",
+      "line_similarity": 0.1495
+    },
+    {
+      "local": "tests/architecture/test_architecture.py",
+      "archive": "tests/test_normalization.py",
+      "line_similarity": 0.1324
+    },
+    {
+      "local": "tests/runtime/test_transformers_scoring.py",
+      "archive": "tests/test_sglang_backend.py",
+      "line_similarity": 0.1323
+    },
+    {
+      "local": "benchmarks/local_inference.py",
+      "archive": "examples/transformers_inference.py",
+      "line_similarity": 0.1182
+    },
+    {
+      "local": "tests/application/test_service.py",
+      "archive": "tests/test_response.py",
+      "line_similarity": 0.1092
+    },
+    {
+      "local": "src/llm2jev/inference/compilation/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "src/llm2jev/serving/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "src/llm2jev/transport/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/application/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/architecture/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/core/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/inference/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/runtime/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/serving/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/transport/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    },
+    {
+      "local": "tests/utils/__init__.py",
+      "archive": "tests/test_utils.py",
+      "line_similarity": 0.0
+    }
+  ],
+  "limitations": "Exact-body matching retains identifiers and constants; it is not a semantic or provenance analysis. All bodies are reported; substantial marks bodies with at least 20 AST nodes. Prose matching requires at least eight words.",
+  "archive_name": "LLM2Jev-main.zip",
+  "archive_sha256": "724cc2559826c95075fead33f2911bbaff0b40eb68d78389e627684c3dce9675",
+  "snapshot": "Working tree before this component/comment refactor; not the Git HEAD."
+}

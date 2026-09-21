@@ -4,7 +4,9 @@ The inference path reads next-token binary label scores. Transformers is prefill
 
 ## Compiling and binding
 
-`compile_questions` builds an immutable QuestionPlan from the rules. A bound evaluator reuses it across states. During preparation, state is validated and frozen once; candidate views refer to that same snapshot. The public `compile_binary_questions` function materializes independent BinaryQuestion objects for low-level callers and uses the same rule compiler.
+The application owns a `RuleCompiler` that produces an immutable `DecisionPlan` when rules are bound. Each plan contains ordered decision groups and criterion specifications, with no input state. During evaluation, `CandidateProbe` views attach one shared state snapshot for the encoder. Consumers use `bind()` to compile reusable rules; the package no longer exposes separate compile/materialize/assemble helper entry points.
+
+`DecisionProjector` owns the configured `DistributionPolicy` and maps one `BinaryScores` value back through the captured plan. It does not recompile the caller's request or attempt to align a second independently supplied task sequence. `RelativeSupport` retains the defined L1 probability policy, including the uniform all-zero case.
 
 Compilation does not tokenize, run the model, or guarantee prefix-cache reuse. Rendering is an internal policy; its field layout and instruction text are not protocol commitments and are not published as an operational specification.
 

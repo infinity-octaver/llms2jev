@@ -9,8 +9,8 @@ Use `LLM2Jev(runtime=...)` to inject model execution. Custom runtimes return `Bi
 ```text
 LLM2Jev(
     *, runtime: BinaryRuntime,
-    renderer: PromptRenderer | None = None,
-    normalizer: Normalizer = normalize_l1,
+    encoder: ProbeEncoder | None = None,
+    distribution: DistributionPolicy = RelativeSupport(),
     model_identity: ModelIdentity | None = None,
 )
 
@@ -68,13 +68,15 @@ Calls are serialized per runtime instance. Closing waits for active scoring; fai
 
 Custom runtimes implement only the matching `score` protocol. They need not inherit a concrete runtime or implement the built-in lifecycle classes. `BinaryScores` is a provider-independent value in `contracts.py`; services do not import concrete providers. The caller owns the injected runtime, including shutdown.
 
-## Renderers and labels
+## Probe encoding and evidence policies
 
-`PromptRenderer.render(question: BinaryQuestion) -> ChatPrompt` remains the extension interface. During evaluation, context and nested criterion data are read-only snapshots. A renderer must return messages without mutating the supplied question. Standalone public `BinaryQuestion` construction retains its defensive-copy behavior.
+`ProbeEncoder.encode(probe: CandidateProbe) -> ChatPrompt` is the rendering extension interface. Pass an encoder with `LLM2Jev(runtime=runtime, encoder=...)`. During evaluation, context and nested criterion data are read-only snapshots. Encoders return messages without mutating the probe. Standalone `CandidateProbe` construction makes defensive copies of its content.
 
-`DefaultPromptRenderer(*, labels=BinaryLabels())` is immutable. `BinaryLabels(*, yes="yes", no="no")` requires distinct non-empty strings. The service's default renderer adopts built-in runtime labels. Explicit default-renderer/runtime disagreement raises ValueError during binding. Custom renderers are responsible for matching their instructions to the scoring labels.
+`StructuredProbeEncoder(*, labels=BinaryLabels())` is immutable. `BinaryLabels(*, yes="yes", no="no")` requires distinct non-empty strings. The default encoder adopts built-in runtime labels. Explicit encoder/runtime disagreement raises ValueError during binding. Custom encoders are responsible for matching their instructions to the scoring labels.
 
-`Normalizer` remains a callable over a sequence of probabilities. Its output must preserve count, contain finite [0, 1] values, and sum to one. It is used for Choice, Score, and Noul with non-empty criteria.
+`DistributionPolicy` is a callable over a sequence of probabilities. Supply it through `distribution=...`; its output must preserve count, contain finite [0, 1] values, and sum to one. The default `RelativeSupport()` divides support by its sum and maps an all-zero vector to uniform mass. It is used for Choice, Score, and Noul with non-empty criteria.
+
+Rule compilation and score projection are internal application collaborators. Use `bind()` or `evaluate()` rather than constructing a second low-level request/task pipeline. See the [API and packaging decision](decisions/evidence-api.md) for interface ownership.
 
 ## Errors
 
