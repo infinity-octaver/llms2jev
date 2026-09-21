@@ -1,21 +1,13 @@
-"""Model-independent algorithms for compiling and interpreting binary evidence."""
+"""Inference customization facade exposes probe encoding and distribution policy.
+Compilation plans and response projection remain internal collaborators behind the
+application service.
+"""
 
-from .assembler import Normalizer, assemble_response
-from .compilation.binary import BinaryQuestion, compile_binary_questions
-from .normalization import normalize_l1
-from .prompt import (
-    DefaultPromptRenderer,
-    PromptRenderer,
-    serialize_content,
-)
+from .distribution import DistributionPolicy, RelativeSupport
+from .encoding import ProbeEncoder, StructuredProbeEncoder
+from .probes import CandidateProbe
 
 __all__ = [
-    "BinaryQuestion",
-    "DefaultPromptRenderer",
-    "Normalizer",
-    "PromptRenderer",
-    "assemble_response",
-    "compile_binary_questions",
-    "normalize_l1",
-    "serialize_content",
+    "CandidateProbe", "DistributionPolicy", "ProbeEncoder", "RelativeSupport",
+    "StructuredProbeEncoder",
 ]

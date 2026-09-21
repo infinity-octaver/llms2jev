@@ -1,5 +1,9 @@
-"""Real tiny-model regression; random weights, no downloads."""
+"""Real tiny-model regression for batch-position and suffix-projection equivalence. Random
+GPT-2 and Qwen2 weights require no downloads; equal inputs must retain their scores
+beside longer padded records.
+"""
 import importlib.util
+import inspect
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +15,8 @@ from llm2jev import TransformersRuntime
     "install transformers extra for model position regression",
 )
 class PositionTests(unittest.TestCase):
+    # Real tiny models must preserve a record's score across padding changes and native/full-logit
+    # execution.
     def test_absolute_positions_are_independent_of_batch_composition(self):
         import torch
         from transformers import GPT2Config, GPT2LMHeadModel, Qwen2Config, Qwen2ForCausalLM
@@ -19,12 +25,18 @@ class PositionTests(unittest.TestCase):
             padding_side = "left"
             pad_token_id = 0
 
+            # Record or synthesize only the prompt behavior needed by this test, leaving model
+            # execution outside the fixture.
             def encode(self, label, **kwargs):
                 return [2 if label == "yes" else 1]
 
+            # Return predictable rendered content while recording template flags, without
+            # depending on external tokenizer files.
             def apply_chat_template(self, messages, **kwargs):
                 return messages[-1]["content"]
 
+            # Materialize controlled tensor rows and masks so padding and endpoint selection can
+            # be tested independently of tokenization.
             def __call__(self, texts, **kwargs):
                 rows = [[3, 4] if text == "short" else [3, 4, 5, 6] for text in texts]
                 width = max(map(len, rows))
@@ -56,14 +68,13 @@ class PositionTests(unittest.TestCase):
                     lambda module, inputs: projected_lengths.append(inputs[0].shape[1]),
                 )
                 self.addCleanup(hook.remove)
-                if isinstance(model, Qwen2ForCausalLM):
-                    self.assertTrue(runtime._supports_logit_selection)
+                supports_selection = "logits_to_keep" in inspect.signature(model.forward).parameters
+                self.assertEqual(runtime._supports_logit_selection, supports_selection)
                 short = ({"role": "user", "content": "short"},)
                 long = ({"role": "user", "content": "long"},)
                 alone = runtime.score(model="x", prompts=[short]).yes_probabilities[0]
                 batched = runtime.score(model="x", prompts=[short, long]).yes_probabilities
-                if isinstance(model, Qwen2ForCausalLM):
-                    self.assertEqual(projected_lengths, [1, 3])
+                self.assertEqual(projected_lengths, [1, 3] if supports_selection else [2, 4])
                 self.assertAlmostEqual(alone, batched[0], places=6)
                 runtime._supports_logit_selection = False
                 full = runtime.score(model="x", prompts=[short, long]).yes_probabilities

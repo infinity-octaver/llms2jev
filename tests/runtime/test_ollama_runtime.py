@@ -1,3 +1,7 @@
+"""Ollama adapter contracts using in-process HTTP transport. Crafted logprob responses test
+exact-label conditioning, usage accounting, privacy, missing capabilities, cancellation,
+and owned-client shutdown.
+"""
 import asyncio
 import json
 import math
@@ -15,6 +19,8 @@ from llm2jev import (
 PROMPT = ({"role": "user", "content": "Delivery issue?"},)
 
 
+# Build a protocol-shaped provider response with explicit token evidence and usage counters for
+# adapter tests.
 def completion(yes=0.8, no=0.2, *, labels=("yes", "no")):
     return {
         "done": True, "message": {"role": "assistant", "content": "ignored"},
@@ -30,6 +36,8 @@ def completion(yes=0.8, no=0.2, *, labels=("yes", "no")):
 
 
 class OllamaRuntimeTests(unittest.TestCase):
+    # Construct an owned adapter against an in-process transport and register cleanup with the
+    # test lifetime.
     def runtime(self, handler, **kwargs):
         client = httpx.Client(base_url="http://ollama/", transport=httpx.MockTransport(handler))
         with patch('httpx.Client', return_value=client):
@@ -37,9 +45,13 @@ class OllamaRuntimeTests(unittest.TestCase):
         self.addCleanup(runtime.close)
         return runtime, client
 
+    # Wire requests must use the configured model, exact labels, candidate order, and actual token
+    # counters.
     def test_binary_logprobs_request_order_fixed_model_and_usage(self):
         requests = []
 
+        # Serve controlled provider evidence through the mock HTTP transport so request policy and
+        # timing remain observable.
         def handler(request):
             requests.append(json.loads(request.content))
             self.assertEqual(request.url.path, '/api/chat')
@@ -63,13 +75,17 @@ class OllamaRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "closed"):
             runtime.__enter__()
 
-    def test_custom_labels_follow_renderer_and_normalize_without_underflow(self):
+    # Custom label pairs must remain aligned and extreme logprobs must normalize without
+    # underflow.
+    def test_custom_labels_follow_encoder_and_condition_logprobs_without_underflow(self):
         payload = completion(labels=("Y", "N"))
         payload["logprobs"][0]["logprob"] = -1000.0
         payload["logprobs"][0]["top_logprobs"] = [
             {"token": "Y", "logprob": -1000.0}, {"token": "N", "logprob": -1001.0},
         ]
 
+        # Serve controlled provider evidence through the mock HTTP transport so request policy and
+        # timing remain observable.
         def handler(request):
             self.assertIn("Y, N", json.loads(request.content)["messages"][0]["content"])
             return httpx.Response(200, json=payload)
@@ -78,6 +94,8 @@ class OllamaRuntimeTests(unittest.TestCase):
         result = LLM2Jev(runtime=runtime).bind(model="fixture", questions={"q": Noul()}).evaluate(state="text")
         self.assertAlmostEqual(result.nouls["q"].noul, 1 / (1 + math.exp(-1)))
 
+    # Selected-token evidence may complete a label pair, but missing telemetry must not become
+    # fabricated zeroes.
     def test_selected_token_can_supply_one_label_and_unknown_usage_stays_unknown(self):
         payload = completion()
         del payload['prompt_eval_count']
@@ -88,6 +106,8 @@ class OllamaRuntimeTests(unittest.TestCase):
         self.assertAlmostEqual(result.yes_probabilities[0], 0.8)
         self.assertEqual(result.usage, Usage())
 
+    # Incomplete or contradictory provider evidence must fail instead of producing a guessed
+    # answer.
     def test_malformed_or_unavailable_scores_never_become_probabilities(self):
         invalid = [None, [], {}, {**completion(), "done": False},
                    {**completion(), "error": "unsupported"},
@@ -118,6 +138,7 @@ class OllamaRuntimeTests(unittest.TestCase):
                 with self.assertRaises(OllamaScoringError):
                     runtime.score(model="fixture", prompts=[PROMPT])
 
+    # A malformed empty scoring request must not allocate an upstream completion call.
     def test_empty_prompts_fail_before_http(self):
         calls = []
         runtime, _ = self.runtime(lambda request: calls.append(request))
@@ -125,6 +146,8 @@ class OllamaRuntimeTests(unittest.TestCase):
             runtime.score(model="fixture", prompts=[])
         self.assertEqual(calls, [])
 
+    # Provider error text may contain prompt data and must remain outside surfaced scoring
+    # diagnostics.
     def test_upstream_error_body_is_not_copied_into_exception(self):
         secret = 'private-upstream-prompt-sentinel'
         runtime, _ = self.runtime(lambda request: httpx.Response(200, json={
@@ -134,10 +157,14 @@ class OllamaRuntimeTests(unittest.TestCase):
             runtime.score(model='fixture', prompts=[PROMPT])
         self.assertNotIn(secret, str(caught.exception))
 
+    # Transport failures must stay observable and cannot trigger hidden duplicated inference
+    # calls.
     def test_network_and_http_failures_propagate_without_retry(self):
         for status in (400, 404, 500):
             calls = []
 
+            # Serve controlled provider evidence through the mock HTTP transport so request policy
+            # and timing remain observable.
             def handler(request):
                 calls.append(request)
                 return httpx.Response(status, json={"error": "upstream unavailable"})
@@ -147,6 +174,8 @@ class OllamaRuntimeTests(unittest.TestCase):
                 runtime.score(model="fixture", prompts=[PROMPT, PROMPT])
             self.assertEqual(len(calls), 1)
 
+        # Raise a deterministic transport timeout so retry and error-propagation behavior can be
+        # asserted.
         def timeout(request):
             raise httpx.ReadTimeout("upstream timed out", request=request)
 
@@ -154,6 +183,7 @@ class OllamaRuntimeTests(unittest.TestCase):
         with self.assertRaises(httpx.ReadTimeout):
             runtime.score(model="fixture", prompts=[PROMPT])
 
+    # Bad endpoint or retention configuration should fail before any client resource is allocated.
     def test_configuration_is_validated_before_client_creation(self):
         for kwargs in ({"host": "file:///tmp/x"}, {"host": None}, {"host": "http://"},
                        {"host": "http://localhost?x=1"}, {"timeout": 0}, {"timeout": True},
@@ -164,6 +194,8 @@ class OllamaRuntimeTests(unittest.TestCase):
                     OllamaRuntime("fixture", **kwargs)
                 client.assert_not_called()
 
+    # Minimal installations need an actionable dependency error only when the provider is
+    # constructed.
     def test_missing_optional_dependency_has_install_hint(self):
         with patch.dict('sys.modules', {"httpx": None}):
             with self.assertRaisesRegex(ImportError, r'llm2jev\[ollama\]'):
@@ -173,6 +205,8 @@ class OllamaRuntimeTests(unittest.TestCase):
 
 
 class AsyncOllamaRuntimeTests(unittest.IsolatedAsyncioTestCase):
+    # Construct an owned adapter against an in-process transport and register cleanup with the
+    # test lifetime.
     def runtime(self, handler):
         client = httpx.AsyncClient(base_url="http://ollama/", transport=httpx.MockTransport(handler))
         with patch('httpx.AsyncClient', return_value=client):
@@ -180,9 +214,13 @@ class AsyncOllamaRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.addAsyncCleanup(runtime.aclose)
         return runtime, client
 
+    # The async HTTP adapter must assemble the same categorical answer as its synchronous
+    # counterpart.
     async def test_end_to_end_choice_matches_sync_and_preserves_order(self):
         requests = []
 
+        # Serve controlled provider evidence through the mock HTTP transport so request policy and
+        # timing remain observable.
         async def handler(request):
             requests.append(json.loads(request.content))
             return httpx.Response(200, json=completion(0.8 if len(requests) == 1 else 0.3, 0.2))
@@ -202,10 +240,13 @@ class AsyncOllamaRuntimeTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(RuntimeError, "closed"):
             await runtime.score(model="fixture", prompts=[PROMPT])
 
+    # Cancellation ends one lease without closing the owned client or poisoning later scoring.
     async def test_cancelled_scoring_releases_operation_and_keeps_client_usable(self):
         entered = asyncio.Event()
         calls = []
 
+        # Serve controlled provider evidence through the mock HTTP transport so request policy and
+        # timing remain observable.
         async def handler(request):
             calls.append(request)
             if len(calls) == 1:
@@ -223,6 +264,8 @@ class AsyncOllamaRuntimeTests(unittest.IsolatedAsyncioTestCase):
         result = await runtime.score(model="fixture", prompts=[PROMPT])
         self.assertAlmostEqual(result.yes_probabilities[0], 0.8)
 
+    # Native async execution enforces the same evidence completeness and admission rules as
+    # synchronous execution.
     async def test_async_rejects_missing_label_and_empty_prompts(self):
         payload = completion()
         payload['logprobs'][0]['top_logprobs'].pop()

@@ -1,4 +1,7 @@
-"""Public-interface and dependency-direction checks."""
+"""Executable dependency and public-facade constraints. Recursive import analysis catches
+cross-provider coupling and inverted layer dependencies; subprocess checks guard minimal
+imports without optional packages.
+"""
 
 import ast
 from importlib.util import resolve_name
@@ -12,26 +15,35 @@ import llm2jev
 
 
 class ArchitectureTests(unittest.TestCase):
+    # The root facade is a deliberate public contract with neither missing exports nor duplicate
+    # declarations.
     def test_public_runtime_and_decision_exports_are_available(self):
         expected = {
-            "Answer", "AsyncBinaryRuntime", "BinaryRuntime", "BinaryScores", "BinaryQuestion",
-            "ChatMessage", "ChatPrompt", "Choice", "ChoiceAnswer", "DefaultPromptRenderer",
+            "Answer", "AsyncBinaryRuntime", "BinaryRuntime", "BinaryScores", "CandidateProbe",
+            "ChatMessage", "ChatPrompt", "Choice", "ChoiceAnswer", "StructuredProbeEncoder",
             "JSONContent", "JSONValue", "JevRequest", "JevResponse", "LLM2Jev",
-            "Noul", "NoulAnswer", "Normalizer", "PromptRenderer", "Score", "ScoreAnswer",
-            "OllamaRuntime", "AsyncOllamaRuntime", "OllamaScoringError", "State", "TransformersRuntime", "Usage", "assemble_response",
-            "compile_binary_questions", "normalize_l1", "serialize_content",
+            "Noul", "NoulAnswer", "DistributionPolicy", "ProbeEncoder", "Score", "ScoreAnswer",
+            "OllamaRuntime", "AsyncOllamaRuntime", "OllamaScoringError", "State", "TransformersRuntime", "Usage",
+            "RelativeSupport",
         }
         self.assertTrue(expected <= set(llm2jev.__all__))
         for name in llm2jev.__all__:
             self.assertTrue(hasattr(llm2jev, name), name)
         self.assertEqual(len(llm2jev.__all__), len(set(llm2jev.__all__)))
 
+    # Completed migrations must not leave obsolete modules or injection keywords as a parallel
+    # architecture.
     def test_removed_names_and_modules_are_not_compatibility_aliases(self):
         root = Path(llm2jev.__file__).resolve().parent
         for name in ('BinaryBackend', 'AsyncBinaryBackend', 'BinaryBackendOutput',
-                     'OllamaBackend', 'AsyncOllamaBackend', 'TransformersBackend'):
+                     'OllamaBackend', 'AsyncOllamaBackend', 'TransformersBackend',
+                     'BinaryQuestion', 'DefaultPromptRenderer', 'normalize_l1',
+                     'compile_binary_questions', 'assemble_response', 'serialize_content',
+                     'Normalizer', 'PromptRenderer'):
             self.assertFalse(hasattr(llm2jev, name), name)
-        for path in ('backend', 'inference/execution', 'transport/application.py', 'server.py'):
+        for path in ('backend', 'inference/execution', 'transport/application.py', 'server.py',
+                     'inference/prompt.py', 'inference/normalization.py', 'inference/assembler.py',
+                     'inference/compilation/binary.py'):
             self.assertFalse((root / path).exists(), path)
         for service in (llm2jev.LLM2Jev, llm2jev.AsyncLLM2Jev):
             parameters = inspect.signature(service).parameters
@@ -39,6 +51,8 @@ class ArchitectureTests(unittest.TestCase):
             self.assertNotIn('backend', parameters)
             self.assertEqual(parameters['runtime'].kind, inspect.Parameter.KEYWORD_ONLY)
 
+    # A minimal interpreter should import domain APIs without tensor, HTTP, or server
+    # dependencies.
     def test_core_import_does_not_load_optional_runtime_packages(self):
         source_root = str(Path(llm2jev.__file__).resolve().parent.parent)
         script = (
@@ -47,6 +61,8 @@ class ArchitectureTests(unittest.TestCase):
         )
         subprocess.run([sys.executable, '-S', '-c', script, source_root], check=True, capture_output=True)
 
+    # Recursive import guards prevent runtime-to-inference coupling and cross-provider
+    # implementation dependencies.
     def test_dependency_direction_in_every_subpackage(self):
         root = Path(llm2jev.__file__).resolve().parent
         allowed = {
@@ -86,6 +102,8 @@ class ArchitectureTests(unittest.TestCase):
                                 'Providers may share lifecycle but must not import each other',
                             )
 
+    # The dependency scanner must resolve all supported import forms before its architecture
+    # verdict is trusted.
     def test_import_inspection_handles_absolute_relative_and_from_package(self):
         source = 'import llm2jev.runtime\nfrom .. import inference\nfrom ..core import types\n'
         self.assertEqual(set(imported_modules(source, 'llm2jev.runtime')), {
@@ -93,6 +111,8 @@ class ArchitectureTests(unittest.TestCase):
         })
 
 
+# Resolve absolute and relative imports recursively so architecture assertions include nested
+# provider modules.
 def imported_modules(source, package):
     for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Import):

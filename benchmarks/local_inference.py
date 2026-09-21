@@ -1,4 +1,8 @@
-"""Reproducible installed-package benchmark; downloads are a separate step."""
+"""Measure installed-package binary scoring against minimal label and JSON generation.
+Methods share loaded weights and input records but do not share prefix caches;
+synchronization includes actual device completion in timings. Raw observations,
+failures, usage, and dependency versions make the comparison auditable.
+"""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -13,9 +17,11 @@ import time
 import torch
 from llm2jev import LLM2Jev, Noul, TransformersRuntime
 
-from refund_workload import PREDICATE, RefundPromptRenderer, refund_prompt
+from refund_workload import PREDICATE, RefundProbeEncoder, refund_prompt
 
 
+# Run comparable methods with rotated order, device synchronization, recorded outputs, and
+# explicit quality checks.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
@@ -31,6 +37,8 @@ def main():
     events = []
     start = time.perf_counter()
 
+    # Wait for asynchronous device kernels before closing a timing interval; CPU execution needs
+    # no device barrier.
     def sync():
         if args.device == "mps":
             torch.mps.synchronize()
@@ -42,10 +50,12 @@ def main():
         sync()
         load_seconds = time.perf_counter() - start
         evaluator = LLM2Jev(runtime=runtime, model_identity=runtime.identity,
-                            renderer=RefundPromptRenderer() if args.configured_refund else None).bind(
+                            encoder=RefundProbeEncoder() if args.configured_refund else None).bind(
             model=runtime.identity.name, questions={"refund": Noul(instructions=PREDICATE)},
         )
 
+        # Execute one selected method and return its parsed observation without sharing caches
+        # between calls.
         def execute(method, case):
             if method in ("binary", "binary_full_logits"):
                 native_selection = runtime._supports_logit_selection
@@ -82,17 +92,13 @@ def main():
                 prediction = text.casefold() == "yes"
             elif method == "json":
                 try:
-                    json_text = text
-                    if text.startswith("```json\n") and text.endswith("\n```"):
-                        json_text = text[len("```json\n"):-len("\n```")]
-                    value = json.loads(json_text)["refund"]
+                    value = json.loads(text)["refund"]
                     if isinstance(value, bool):
                         prediction = value
                 except (ValueError, KeyError, TypeError):
                     pass
             return {"prediction": prediction, "output": text,
-                    "input_tokens": inputs.input_ids.shape[1], "output_tokens": len(generated),
-                    "fenced_json": method == "json" and text.startswith("```json\n")}
+                    "input_tokens": inputs.input_ids.shape[1], "output_tokens": len(generated)}
 
         methods = ["binary", "binary_full_logits", "label", "json"]
         cold = {}

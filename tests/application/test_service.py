@@ -1,21 +1,28 @@
+"""Binding and evaluation-lifetime contracts shared by sync and async services. Tests
+observe compilation count, snapshot ownership, configuration capture, lazy streams, and
+cancellation using controlled runtime doubles.
+"""
 import asyncio
 import json
 import unittest
 from unittest.mock import patch
 
 from llm2jev import (
-    AsyncLLM2Jev, BinaryScores, BinaryLabels, Choice, DefaultPromptRenderer,
+    AsyncLLM2Jev, BinaryScores, BinaryLabels, Choice, StructuredProbeEncoder,
     InvalidRequestError, JevRequest, LLM2Jev, ModelIdentity, ModelNotFoundError,
     Noul, Score, Usage,
 )
-from llm2jev.inference.compilation.compiler import compile_questions
 
 
 class RecordingRuntime:
+    # Initialize per-test fixture state so call records and configured outputs cannot leak between
+    # scenarios.
     def __init__(self, probabilities=None):
         self.probabilities = probabilities
         self.calls = []
 
+    # Provide controlled evidence or an explicit suspension/failure point so the enclosing
+    # contract test observes execution ordering.
     def score(self, *, model, prompts):
         self.calls.append((model, prompts))
         return BinaryScores(
@@ -25,11 +32,15 @@ class RecordingRuntime:
 
 
 class AsyncRecordingRuntime(RecordingRuntime):
+    # Provide controlled evidence or an explicit suspension/failure point so the enclosing
+    # contract test observes execution ordering.
     async def score(self, *, model, prompts):
         await asyncio.sleep(0)
         return super().score(model=model, prompts=prompts)
 
 
+# Define a mixed rule layout whose candidate partitions expose ordering and per-family assembly
+# mistakes.
 def mixed_questions():
     return {
         "department": Choice(criteria={"shipping": None, "billing": None}),
@@ -40,6 +51,8 @@ def mixed_questions():
 
 
 class BoundEvaluatorTests(unittest.TestCase):
+    # Binding is an optimization of rule lifetime, not an alternate inference or probability
+    # algorithm.
     def test_bound_and_dynamic_requests_have_identical_results_and_prompts(self):
         runtime = RecordingRuntime([0.8, 0.2, 0.3, 0.7, 0.9, 0.6, 0.4])
         engine = LLM2Jev(runtime=runtime)
@@ -51,12 +64,15 @@ class BoundEvaluatorTests(unittest.TestCase):
         self.assertEqual(runtime.calls[0], runtime.calls[1])
         self.assertEqual(repeated.nouls["refund"].noul, 0.6)
 
+    # Repeated records reuse one compilation even after the caller mutates the original question
+    # containers.
     def test_compiles_rules_once_and_keeps_a_snapshot_across_evaluations(self):
         question = Choice(criteria={"a": {"description": ["original"]}, "b": None})
         questions = {"route": question}
         runtime = RecordingRuntime([0.8, 0.2])
-        with patch('llm2jev.application.service.compile_questions', wraps=compile_questions) as compiler:
-            bound = LLM2Jev(runtime=runtime).bind(model="fixture", questions=questions)
+        engine = LLM2Jev(runtime=runtime)
+        with patch.object(engine._compiler, 'compile', wraps=engine._compiler.compile) as compiler:
+            bound = engine.bind(model="fixture", questions=questions)
             question.criteria["a"]["description"].append("changed")
             questions.clear()
             bound.evaluate(state="first")
@@ -66,17 +82,21 @@ class BoundEvaluatorTests(unittest.TestCase):
         self.assertNotIn("changed", runtime.calls[0][1][0][1]["content"])
         self.assertNotEqual(runtime.calls[0][1], runtime.calls[1][1])
 
+    # Candidate count must not multiply mutable copies of a large record or permit encoder-side
+    # mutation.
     def test_one_immutable_state_snapshot_is_shared_by_all_candidates(self):
         seen = []
-        renderer = DefaultPromptRenderer()
+        encoder = StructuredProbeEncoder()
 
-        class InspectingRenderer:
-            def render(self, question):
+        class InspectingEncoder:
+            # Record or synthesize only the prompt behavior needed by this test, leaving model
+            # execution outside the fixture.
+            def encode(self, question):
                 seen.append(question)
-                return renderer.render(question)
+                return encoder.encode(question)
 
         state = {"messages": ["original"]}
-        engine = LLM2Jev(runtime=RecordingRuntime(), renderer=InspectingRenderer())
+        engine = LLM2Jev(runtime=RecordingRuntime(), encoder=InspectingEncoder())
         engine.bind(model="fixture", questions=mixed_questions()).evaluate(state=state)
         self.assertEqual(len(seen), 7)
         self.assertTrue(all(task.context is seen[0].context for task in seen))
@@ -85,10 +105,14 @@ class BoundEvaluatorTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             seen[0].context["other"] = "value"
 
+    # Response interpretation must use captured definitions rather than consulting a mutable
+    # request after scoring.
     def test_source_mutation_during_scoring_does_not_change_assembly(self):
         request = JevRequest(state="message", model="fixture", questions=mixed_questions())
 
         class MutatingRuntime(RecordingRuntime):
+            # Provide controlled evidence or an explicit suspension/failure point so the enclosing
+            # contract test observes execution ordering.
             def score(self, *, model, prompts):
                 request.questions.clear()
                 return super().score(model=model, prompts=prompts)
@@ -96,6 +120,7 @@ class BoundEvaluatorTests(unittest.TestCase):
         result = LLM2Jev(runtime=MutatingRuntime()).evaluate(request)
         self.assertEqual(set(result.answers), {"department", "urgency", "delivery", "refund"})
 
+    # Executable-rule failures should cost no model work and leave the runtime untouched.
     def test_invalid_rules_fail_before_runtime_call(self):
         runtime = RecordingRuntime()
         engine = LLM2Jev(runtime=runtime)
@@ -104,6 +129,7 @@ class BoundEvaluatorTests(unittest.TestCase):
                 engine.bind(model="fixture", questions=questions)
         self.assertEqual(runtime.calls, [])
 
+    # Input admission and identity checks occur before invoking any scorer with malformed data.
     def test_invalid_state_and_model_fail_before_runtime_call(self):
         runtime = RecordingRuntime()
         engine = LLM2Jev(runtime=runtime)
@@ -115,11 +141,14 @@ class BoundEvaluatorTests(unittest.TestCase):
             engine.bind(model=" ", questions={"check": Noul()})
         self.assertEqual(runtime.calls, [])
 
+    # Streaming should consume no unseen records after the first failure and must not prebuffer
+    # the source.
     def test_stream_is_lazy_ordered_and_stops_on_error(self):
         consumed = []
         runtime = RecordingRuntime()
         bound = LLM2Jev(runtime=runtime).bind(model="fixture", questions={"check": Noul()})
 
+        # Yield records on demand and record consumption so premature buffering is observable.
         def states():
             for value in ("first", "second", None, "unreachable"):
                 consumed.append(value)
@@ -138,12 +167,15 @@ class BoundEvaluatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             next(bound.iter_evaluate("not a collection of states"))
 
-    def test_binding_preserves_normalizer_reference_when_engine_is_reconfigured(self):
-        engine = LLM2Jev(runtime=RecordingRuntime(), normalizer=lambda _: (0.7, 0.3))
+    # Service configuration changes affect future bindings, not the policy retained by an existing
+    # evaluator.
+    def test_bound_distribution_policy_is_stable_after_service_reconfiguration(self):
+        engine = LLM2Jev(runtime=RecordingRuntime(), distribution=lambda _: (0.7, 0.3))
         bound = engine.bind(model="fixture", questions={"route": Choice(criteria={"a": None, "b": None})})
-        engine.normalizer = lambda _: (0.1, 0.9)
+        engine.distribution = lambda _: (0.1, 0.9)
         self.assertEqual(bound.evaluate(state="message").choices["route"].choice, "a")
 
+    # Strict model names are an explicit policy and must fail before a bound evaluator can score.
     def test_model_identity_is_explicit_and_validated_at_binding(self):
         runtime = RecordingRuntime()
         identity = ModelIdentity(name="physical-model", aliases=["served-model"])
@@ -157,31 +189,38 @@ class BoundEvaluatorTests(unittest.TestCase):
         # Existing third-party runtimes may still use an arbitrary request label.
         LLM2Jev(runtime=runtime).bind(model="request-label", questions={"check": Noul()})
 
-    def test_default_renderer_adopts_runtime_labels_and_rejects_mismatch(self):
+    # Rendered answer labels must reference the same vocabulary coordinates that the runtime
+    # measures.
+    def test_default_encoder_adopts_runtime_labels_and_rejects_mismatch(self):
         runtime = RecordingRuntime()
         runtime.labels = BinaryLabels(yes="accept", no="reject")
         LLM2Jev(runtime=runtime).bind(model="fixture", questions={"check": Noul()}).evaluate(state="message")
         self.assertIn("accept, reject", runtime.calls[0][1][0][0]["content"])
         with self.assertRaisesRegex(ValueError, "same binary labels"):
-            LLM2Jev(runtime=runtime, renderer=DefaultPromptRenderer()).bind(
+            LLM2Jev(runtime=runtime, encoder=StructuredProbeEncoder()).bind(
                 model="fixture", questions={"check": Noul()},
             )
 
+    # Misconfigured plugins must fail before loading or calling expensive inference work.
     def test_invalid_extension_configuration_fails_before_scoring(self):
         runtime = RecordingRuntime()
-        for kwargs in ({"renderer": object()}, {"normalizer": None}, {"model_identity": "model"}):
+        for kwargs in ({"encoder": object()}, {"distribution": None}, {"model_identity": "model"}):
             with self.subTest(kwargs=kwargs), self.assertRaises(TypeError):
                 LLM2Jev(runtime=runtime, **kwargs)
         with self.assertRaises(TypeError):
-            DefaultPromptRenderer(labels="yes/no")
+            StructuredProbeEncoder(labels="yes/no")
         self.assertEqual(runtime.calls, [])
 
+    # Error categories distinguish a bad request from a failure after the runtime has accepted
+    # valid input.
     def test_runtime_failures_are_not_input_errors(self):
         runtime = RecordingRuntime([0.5, 0.5])
         with self.assertRaises(ValueError) as caught:
             LLM2Jev(runtime=runtime).bind(model="fixture", questions={"check": Noul()}).evaluate(state="x")
         self.assertNotIsInstance(caught.exception, InvalidRequestError)
 
+    # Editing a prior response's nested rubric must not contaminate later evaluations of the same
+    # binding.
     def test_legend_export_does_not_mutate_bound_rules(self):
         bound = LLM2Jev(runtime=RecordingRuntime()).bind(
             model="fixture", questions={"score": Score(criteria=[{"label": ["low"]}, "high"])},
@@ -193,6 +232,8 @@ class BoundEvaluatorTests(unittest.TestCase):
 
 
 class AsyncEvaluatorTests(unittest.IsolatedAsyncioTestCase):
+    # Execution scheduling may differ, but sync and async services must produce the same encoded
+    # task and answers.
     async def test_sync_and_async_share_prompt_and_answer_semantics(self):
         sync_runtime = RecordingRuntime()
         async_runtime = AsyncRecordingRuntime()
@@ -202,10 +243,14 @@ class AsyncEvaluatorTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(actual.to_dict(), expected.to_dict())
         self.assertEqual(async_runtime.calls, sync_runtime.calls)
 
+    # A suspended evaluation must remain isolated from concurrent changes to the caller's original
+    # request.
     async def test_mutation_while_awaiting_does_not_affect_prepared_request(self):
         started, finish = asyncio.Event(), asyncio.Event()
 
         class WaitingRuntime(AsyncRecordingRuntime):
+            # Provide controlled evidence or an explicit suspension/failure point so the enclosing
+            # contract test observes execution ordering.
             async def score(self, *, model, prompts):
                 started.set()
                 await finish.wait()
@@ -222,16 +267,21 @@ class AsyncEvaluatorTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(result.answers), 4)
         self.assertNotIn("changed", runtime.calls[0][1][0][1]["content"])
 
+    # Cancelling a borrowed evaluator must not destroy a runtime owned by its application.
     async def test_cancellation_does_not_close_shared_runtime(self):
         started = asyncio.Event()
 
         class WaitingRuntime:
             closed = False
 
+            # Provide controlled evidence or an explicit suspension/failure point so the enclosing
+            # contract test observes execution ordering.
             async def score(self, *, model, prompts):
                 started.set()
                 await asyncio.Event().wait()
 
+            # Expose the fixture cleanup event so the test can distinguish borrowed evaluation
+            # from owned resource shutdown.
             def close(self):
                 self.closed = True
 
@@ -244,10 +294,14 @@ class AsyncEvaluatorTests(unittest.IsolatedAsyncioTestCase):
             await task
         self.assertFalse(runtime.closed)
 
+    # Both iterable protocols are consumed sequentially, and raw strings are rejected as
+    # accidental record streams.
     async def test_async_stream_accepts_sync_and_async_inputs(self):
         runtime = AsyncRecordingRuntime()
         bound = AsyncLLM2Jev(runtime=runtime).bind(model="fixture", questions={"check": Noul()})
 
+        # Offer asynchronous records one at a time to verify sequential consumption without task
+        # fan-out.
         async def source():
             yield "first"
             yield "second"
@@ -256,10 +310,12 @@ class AsyncEvaluatorTests(unittest.IsolatedAsyncioTestCase):
             values = [result.nouls["check"].noul async for result in bound.iter_evaluate(states)]
             self.assertEqual(values, [0.8, 0.8])
         with self.assertRaises(ValueError):
-            await anext(bound.iter_evaluate("text"))
+            await bound.iter_evaluate("text").__anext__()
 
 
 class SerializationContractTests(unittest.TestCase):
+    # Machine output retains small masses that display rounding would erase or make fail unit-sum
+    # checks.
     def test_lossless_json_preserves_small_probabilities_and_distribution_sum(self):
         from llm2jev import ChoiceAnswer, JevResponse, NoulAnswer
         response = JevResponse(model="fixture", usage=Usage(), answers={
@@ -271,6 +327,8 @@ class SerializationContractTests(unittest.TestCase):
         self.assertEqual(sum(decoded["answers"]["route"]["probabilities"].values()), 1.0)
         self.assertEqual(json.loads(response.json)["answers"]["check"]["noul"], 0.0)
 
+    # Every public content boundary rejects non-finite nested values before JSON output becomes
+    # invalid.
     def test_finite_json_validation_and_valid_serialization_at_all_content_entries(self):
         factories = (
             lambda value: JevRequest(state=value, model="m", questions={"q": Noul()}),
@@ -284,12 +342,15 @@ class SerializationContractTests(unittest.TestCase):
                 with self.subTest(factory=factory, invalid=invalid), self.assertRaises(ValueError):
                     factory({"value": invalid})
 
+    # Ordinal meaning requires stable sequence positions, not mapping keys, set order, or one-shot
+    # iterators.
     def test_score_rejects_unordered_and_non_sequence_rubrics(self):
         for invalid in ({"low": "routine", "high": "urgent"}, {"low", "high"}, iter(["low", "high"]), b"low"):
             with self.subTest(criteria=invalid), self.assertRaises(ValueError):
                 Score(criteria=invalid)
         self.assertEqual(Score(criteria=("low", "high")).to_dict()["criteria"], ["low", "high"])
 
+    # Domain storage and exported JSON must both be detached from mutable caller containers.
     def test_constructor_and_exports_do_not_alias_original_json(self):
         source = {"messages": ["first"]}
         request = JevRequest(state=source, model="fixture", questions={"q": Noul(instructions=source)})
@@ -300,6 +361,8 @@ class SerializationContractTests(unittest.TestCase):
         self.assertEqual(request.state, {"messages": ["first"]})
         self.assertEqual(request.questions["q"].instructions, {"messages": ["first"]})
 
+    # Metadata errors are rejected at construction so later routing and token scoring cannot
+    # interpret malformed labels.
     def test_label_and_identity_validation(self):
         for kwargs in ({"yes": ""}, {"yes": "same", "no": "same"}, {"no": 3}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):

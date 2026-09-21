@@ -1,112 +1,77 @@
+"""Question-definition contracts before any runtime or compiler is involved.
+
+Fixtures model queue routing, ordered review priority, and an optional predicate
+pair. Boundary tables exercise accepted and rejected representations together;
+ownership tests verify that caller edits cannot rewrite stored rule content.
+"""
 import unittest
 
 from llm2jev import Choice, Noul, Score
 
 
-class ChoiceTests(unittest.TestCase):
-    def test_serializes_choice(self) -> None:
-        question = Choice(
-            instructions="Which team should handle this?",
-            criteria={"returns": "Refunds and exchanges", "billing": None},
+class QuestionDefinitionContracts(unittest.TestCase):
+    # Omission and explicit null have different wire meanings; exercise each question family.
+    def test_wire_fields_preserve_optional_state_and_candidate_order(self):
+        cases = (
+            (Choice(criteria={'review': None, 'archive': ['resolved']}),
+             {'type': 'choice', 'criteria': {'review': None, 'archive': ['resolved']}}),
+            (Score(criteria=('defer', 'review'), instructions=''),
+             {'type': 'score', 'criteria': ['defer', 'review'], 'instructions': ''}),
+            (Noul(), {'type': 'noul'}),
+            (Noul(criteria={}), {'type': 'noul', 'criteria': {}}),
+            (Noul(criteria={'false': None}), {'type': 'noul', 'criteria': {'false': None}}),
+            (Noul(criteria={'true': 'approved', 'false': 'rejected'}),
+             {'type': 'noul', 'criteria': {'true': 'approved', 'false': 'rejected'}}),
         )
+        for definition, expected in cases:
+            with self.subTest(definition=type(definition).__name__, expected=expected):
+                self.assertEqual(definition.to_dict(), expected)
 
-        self.assertEqual(
-            question.to_dict(),
-            {
-                "type": "choice",
-                "instructions": "Which team should handle this?",
-                "criteria": {"returns": "Refunds and exchanges", "billing": None},
-            },
+    # Copy ownership is checked in both directions, including nested criterion descriptions.
+    def test_instructions_and_criteria_are_isolated_from_source_and_export_edits(self):
+        constructors = (
+            lambda document: Choice(criteria={'review': document}, instructions=document),
+            lambda document: Score(criteria=[document, 'defer'], instructions=document),
+            lambda document: Noul(criteria={'true': document}, instructions=document),
         )
+        for constructor in constructors:
+            original = {'steps': ['inspect']}
+            definition = constructor(original)
+            expected = definition.to_dict()
+            original['steps'].append('overwrite')
+            exported = definition.to_dict()
+            exported['instructions']['steps'].clear()
+            self.assertEqual(definition.to_dict(), expected)
 
-    def test_accepts_structured_content_and_optional_instructions(self) -> None:
-        question = Choice(criteria={"match": {"codes": [1, 2]}, "other": None})
+    # Domain construction permits draft Choices; binding owns executable candidate-count checks.
+    def test_draft_choices_remain_serializable_without_inventing_candidates(self):
+        for criteria in ({}, {'review': None}):
+            self.assertEqual(Choice(criteria=criteria).to_dict()['criteria'], criteria)
 
-        self.assertEqual(
-            question.to_dict(),
-            {
-                "type": "choice",
-                "criteria": {"match": {"codes": [1, 2]}, "other": None},
-            },
-        )
+    # Rubric boundaries are inclusive and sequence order is the arithmetic order.
+    def test_rubric_size_and_order_contract_cover_both_endpoints(self):
+        for count in (2, 10):
+            levels = [{'priority': position} for position in reversed(range(count))]
+            self.assertEqual(Score(criteria=levels).to_dict()['criteria'], levels)
+        for rubric in ([], ['single'], list(range(11)), {'low': 'high'}, {'low', 'high'}, b'low', 'low'):
+            with self.subTest(rubric=repr(rubric)), self.assertRaises(ValueError):
+                Score(criteria=rubric)
 
-
-class ScoreTests(unittest.TestCase):
-    def test_serializes_score_and_preserves_order(self) -> None:
-        question = Score(
-            instructions="How severe is this?",
-            criteria=["Low", "Medium", "High"],
-        )
-
-        self.assertEqual(
-            question.to_dict(),
-            {
-                "type": "score",
-                "instructions": "How severe is this?",
-                "criteria": ["Low", "Medium", "High"],
-            },
-        )
-
-    def test_requires_between_two_and_ten_levels(self) -> None:
-        with self.assertRaises(ValueError):
-            Score(instructions="Rate this.", criteria=["Only"])
-        with self.assertRaises(ValueError):
-            Score(instructions="Rate this.", criteria=[str(index) for index in range(11)])
-
-    def test_accepts_structured_levels_and_instructions(self) -> None:
-        question = Score(
-            instructions={"task": "Rate urgency"},
-            criteria=[{"urgency": "low"}, ["high", {"sla_hours": 1}]],
-        )
-
-        self.assertEqual(
-            question.to_dict()["criteria"],
-            [{"urgency": "low"}, ["high", {"sla_hours": 1}]],
-        )
-
-
-class NoulTests(unittest.TestCase):
-    def test_omits_optional_criteria(self) -> None:
-        question = Noul(instructions="Is a refund requested?")
-
-        self.assertEqual(
-            question.to_dict(),
-            {"type": "noul", "instructions": "Is a refund requested?"},
-        )
-
-    def test_serializes_true_and_false_criteria(self) -> None:
-        question = Noul(
-            instructions="Is a refund requested?",
-            criteria={"true": "A refund is requested", "false": "No refund is requested"},
-        )
-
-        self.assertEqual(
-            question.to_dict()["criteria"],
-            {"true": "A refund is requested", "false": "No refund is requested"},
-        )
-
-    def test_accepts_partial_and_null_criteria(self) -> None:
-        question = Noul(criteria={"true": {"meaning": "Yes"}, "false": None})
-
-        self.assertEqual(
-            question.to_dict(),
-            {"type": "noul", "criteria": {"true": {"meaning": "Yes"}, "false": None}},
-        )
-
-    def test_rejects_unknown_criteria(self) -> None:
-        with self.assertRaises(ValueError):
-            Noul(criteria={"yes": "Yes"})
-
-
-class SharedValidationTests(unittest.TestCase):
-    def test_rejects_non_json_instructions(self) -> None:
-        with self.assertRaises(ValueError):
-            Choice(instructions=object(), criteria={"a": None})  # type: ignore[arg-type]
-
-    def test_rejects_non_json_nested_values(self) -> None:
-        with self.assertRaises(ValueError):
-            Choice(criteria={"a": {"invalid": object()}})  # type: ignore[dict-item]
-
-
-if __name__ == "__main__":
-    unittest.main()
+    # Invalid scalar roots, labels, cycles, and non-finite leaves fail before model execution.
+    def test_rule_validation_rejects_invalid_payload_families(self):
+        cycle = []
+        cycle.append(cycle)
+        for content in (object(), 4, True, {'mass': float('nan')}, {'loop': cycle}):
+            for factory in (
+                lambda: Choice(criteria={'review': content}),
+                lambda: Score(criteria=['defer', content]),
+                lambda: Noul(instructions=content),
+            ):
+                with self.subTest(content_type=type(content).__name__), self.assertRaises(ValueError):
+                    factory()
+        for labels in ({'': None}, {8: None}):
+            with self.assertRaises(ValueError):
+                Choice(criteria=labels)
+        for labels in ({'yes': None}, {'false': 'ok', 'unknown': None}):
+            with self.assertRaises(ValueError):
+                Noul(criteria=labels)
