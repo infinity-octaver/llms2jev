@@ -36,13 +36,13 @@ In a data pipeline, `Noul` can supply a **semantic filter**, `Choice` a **bounde
 
 ## Try a decision
 
-The core package has no mandatory third-party runtime dependencies. Install the Transformers extra for local inference; model weights are supplied separately. See the [runtime compatibility details](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/architecture.md#python-38-compatibility) when choosing an interpreter and model family:
+The core package has no mandatory third-party runtime dependencies. Install the Transformers extra for local inference; model weights are supplied separately. See the [runtime compatibility details](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/architecture.md#python-38-compatibility) when choosing an interpreter and model family:
 
 ```bash
-pip install 'llm2jev[transformers]==0.3.0'
+pip install 'llm2jev[transformers]==0.3.1'
 ```
 
-Supply downloaded model weights; the runtime loads local files only. On Apple Silicon, select `device="mps"` explicitly; the example below uses CPU for portability. The [measured refund example](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/benchmarks/README.md) includes the pinned model download, explicit encoder, and `Yes`/`No` label configuration used in the benchmark.
+Supply downloaded model weights; the runtime loads local files only. On Apple Silicon, select `device="mps"` explicitly; the example below uses CPU for portability. The [measured refund example](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/benchmarks/README.md) includes the pinned model download, explicit encoder, and `Yes`/`No` label configuration used in the benchmark.
 
 From a source checkout, start with the deterministic, model-free example:
 
@@ -89,13 +89,13 @@ This executes four binary candidates. Actual values depend on the model and prom
 | `Score` | Expected rubric level, using equally spaced indices from 0, plus a distribution |
 | `Noul` | Binary probability conditioned on the selected label pair; explicit true/false criteria use two candidates |
 
-`Choice` and `Score` report `confidence` as distribution concentration, **not calibrated correctness**. For example, raw candidate support `[0.009, 0.001]` and `[0.9, 0.1]` both become `[0.9, 0.1]` with confidence `0.8`. The API does not automatically abstain. Select an application policy on held-out data; an `other` option can help represent scope but does not guarantee rejection. [Probability semantics](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/concepts.md) · [Python workflow](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/guides/python.md).
+`Choice` and `Score` report `confidence` as distribution concentration, **not calibrated correctness**. For example, raw candidate support `[0.009, 0.001]` and `[0.9, 0.1]` both become `[0.9, 0.1]` with confidence `0.8`. The API does not automatically abstain. Select an application policy on held-out data; an `other` option can help represent scope but does not guarantee rejection. [Probability semantics](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/concepts.md) · [Python workflow](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/guides/python.md).
 
 ## Does it actually make local inference faster?
 
 **In the measured configuration, yes—by a modest amount against one-token generation. It is not a general acceleration switch, and the tested small model is not accurate enough for unattended refund decisions.**
 
-Historical measurement of wheel `llm2jev==0.1.0`; these timings are not a fresh benchmark of 0.2.0. Version 0.2.0 has separately passed installed-wheel inference with Qwen2.5 on Python 3.8. See the [component validation record](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/decisions/component-contracts.md). Benchmark hardware: Apple M4, 24 GB RAM; Qwen2.5-0.5B-Instruct; MPS, float32; 12 hand-authored English records × 3 repetitions. The configured predicate uses `Yes`/`No` and the explicit example renderer. The one-token baseline uses the same prompt. Timings include tokenization, model execution, synchronization, and output handling; model loading is excluded.
+Historical measurement of wheel `llm2jev==0.1.0`; these timings are not a fresh benchmark of 0.2.0. Version 0.2.0 has separately passed installed-wheel inference with Qwen2.5 on Python 3.8. See the [component validation record](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/decisions/component-contracts.md). Benchmark hardware: Apple M4, 24 GB RAM; Qwen2.5-0.5B-Instruct; MPS, float32; 12 hand-authored English records × 3 repetitions. The configured predicate uses `Yes`/`No` and the explicit example renderer. The one-token baseline uses the same prompt. Timings include tokenization, model execution, synchronization, and output handling; model loading is excluded.
 
 | Method | Median / p95 per record | Correct unique records | Generated tokens / record |
 | --- | ---: | ---: | ---: |
@@ -108,13 +108,13 @@ Tail projection reduced median scoring time by **18.1%** versus full logits (1.2
 
 ![Measured latency and correctness, including the shortest generated-label baseline](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.2.0/docs/assets/benchmark-local.png)
 
-These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/llm2jev-releases/tree/v0.3.0/benchmarks).
+These are smoke measurements, not a held-out quality study. The configured binary path missed two of six refund requests and incorrectly accepted two of six negative records. Default rendering with lowercase labels scored every record positive with both tested small Qwen models. No calibration, downstream savings, energy reduction, or universal speedup is claimed. [Raw observations, configuration failures, and reproduction commands](https://github.com/Qingbolan/llm2jev-releases/tree/v0.3.1/benchmarks).
 
 ## Watch the actual run
 
 [![Actual installed-wheel run, including an incorrect refund decision](https://raw.githubusercontent.com/Qingbolan/llm2jev-releases/v0.2.0/docs/assets/local-inference-poster.png)](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.2.0/docs/assets/local-inference.mp4)
 
-[Play/download the 13-second MP4](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.2.0/docs/assets/local-inference.mp4). This historical 0.1.x recording shows a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/assets/local-inference.json).
+[Play/download the 13-second MP4](https://github.com/Qingbolan/llm2jev-releases/raw/refs/tags/v0.2.0/docs/assets/local-inference.mp4). This historical 0.1.x recording shows a real subprocess at wall-clock speed, including model loading, real probabilities, measured per-call times, and expected versus predicted decisions. Its three demo timings are a separate run from the repeated benchmark. [Timestamped output](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/assets/local-inference.json).
 
 ## Where the latency and cost can go
 
@@ -133,7 +133,7 @@ rules ── bind once ──> candidate plan
 
 For one record, `C` is the sum of Choice options, Score levels, and Noul candidates. Each prompt contains the state. Transformers batches candidate prompts, but recomputes their input representations; binding is not a KV or prefix cache. Ollama sends candidates sequentially, including through its async adapter.
 
-A useful break-even comparison is **C candidate prefills and their serving overhead** versus **one prefill plus the baseline's output decoding**. Batching can reduce wall-clock time without eliminating input work. Compare against a minimal generated label or constrained structured output, not only a verbose reasoning response. Input length, candidate count, label availability, hardware, and downstream mistakes all matter. [Evaluation protocol](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/evaluation.md).
+A useful break-even comparison is **C candidate prefills and their serving overhead** versus **one prefill plus the baseline's output decoding**. Batching can reduce wall-clock time without eliminating input work. Compare against a minimal generated label or constrained structured output, not only a verbose reasoning response. Input length, candidate count, label availability, hardware, and downstream mistakes all matter. [Evaluation protocol](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/evaluation.md).
 
 ## Failure workloads and limits
 
@@ -148,24 +148,24 @@ A useful break-even comparison is **C candidate prefills and their serving overh
 | Ollama missing either exact label, or overlong context | Missing labels cause an explicit error; upstream context truncation is not currently detected by this adapter | Measure capability failures and enforce a deployment-specific input budget |
 | Adversarial text or domain shift | Typed output ensures shape, not correct interpretation or immunity to prompt injection | Include these records in the held-out workload; validate actions separately |
 
-The adapters accept text/JSON state; they do not provide OCR, audio understanding, browser control, or evidence retrieval. Deployment and correctness findings are recorded in the [architecture review](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/decisions/review-resolution.md).
+The adapters accept text/JSON state; they do not provide OCR, audio understanding, browser control, or evidence retrieval. Deployment and correctness findings are recorded in the [architecture review](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/decisions/review-resolution.md).
 
 ## Existing techniques and this project's contribution
 
 Binary next-token scoring is established: [Qwen3-Reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) uses yes/no logits for relevance scoring. Semantic data operators are also established in [LOTUS](https://github.com/lotus-data/lotus). TypeSafe publishes a [System One Adapter](https://github.com/typesafe-ai/system-one-adapter-python) for obtaining its decision interface from language models. LLM2Jev does not claim to invent these ideas.
 
-The current contribution is their integration into a small decision runtime: immutable rule compilation, per-execution state snapshots, typed probability assembly, shared Python/HTTP execution, and explicit runtime ownership and capability failures. Unlike the generated-answer adapter, this runtime reads binary token scores and assembles answers without parsing generated probabilities. Its practical value must be established by showing useful decisions at lower total cost or latency at a fixed error budget. No new model or training method is claimed. The measured execution advantage below is limited to its stated configuration and does not establish general application savings. See the [workload evaluation protocol](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/evaluation.md).
+The current contribution is their integration into a small decision runtime: immutable rule compilation, per-execution state snapshots, typed probability assembly, shared Python/HTTP execution, and explicit runtime ownership and capability failures. Unlike the generated-answer adapter, this runtime reads binary token scores and assembles answers without parsing generated probabilities. Its practical value must be established by showing useful decisions at lower total cost or latency at a fixed error budget. No new model or training method is claimed. The measured execution advantage below is limited to its stated configuration and does not establish general application savings. See the [workload evaluation protocol](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/evaluation.md).
 
 ## Execution and development
 
 | Adapter | Execution contract | Guide |
 | --- | --- | --- |
-| `TransformersRuntime` | Local next-token logits; prefill-only; candidate batches | [Python](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/guides/python.md) |
-| `OllamaRuntime` | One-token requests; both exact label logprobs required | [Ollama](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/guides/ollama.md) |
-| `AsyncOllamaRuntime` | Same sequential scoring policy with async I/O | [Ollama](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/guides/ollama.md) |
-| `llm2jev-serve` | Ollama-backed `POST /v1/systemone`, model listing, liveness, optional bearer authentication | [HTTP](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/guides/http.md) |
+| `TransformersRuntime` | Local next-token logits; prefill-only; candidate batches | [Python](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/guides/python.md) |
+| `OllamaRuntime` | One-token requests; both exact label logprobs required | [Ollama](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/guides/ollama.md) |
+| `AsyncOllamaRuntime` | Same sequential scoring policy with async I/O | [Ollama](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/guides/ollama.md) |
+| `llm2jev-serve` | Ollama-backed `POST /v1/systemone`, model listing, liveness, optional bearer authentication | [HTTP](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/guides/http.md) |
 
-The root `llm2jev` exports are the public Python API. `application/` orchestrates evaluation through scoring contracts; `runtime/` owns model execution and resources; `inference/` owns the scoring-independent algorithms. `transport/` parses and routes HTTP, while `serving/` composes these parts and owns process lifespan. Runtimes do not import application or inference implementations. [Architecture](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/architecture.md) · [API](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/api.md) · [Privacy](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/privacy.md) · [Documentation index](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/index.md).
+The root `llm2jev` exports are the public Python API. `application/` orchestrates evaluation through scoring contracts; `runtime/` owns model execution and resources; `inference/` owns the scoring-independent algorithms. `transport/` parses and routes HTTP, while `serving/` composes these parts and owns process lifespan. Runtimes do not import application or inference implementations. [Architecture](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/architecture.md) · [API](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/api.md) · [Privacy](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/privacy.md) · [Documentation index](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/index.md).
 
 ```text
 src/llm2jev/
@@ -193,15 +193,15 @@ uv run mypy src/llm2jev
 uv build
 ```
 
-Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; the small local-model experiment establishes bounded execution evidence; held-out accuracy, calibration, scaling, and downstream cost remain open evaluation work in the [implementation plan](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/implementation-plan.md).
+Tests cover deterministic scoring, state isolation, lifecycle, HTTP, and diagnostic privacy. CPU tensor tests need the optional PyTorch dependency and otherwise skip. These checks establish software contracts; the small local-model experiment establishes bounded execution evidence; held-out accuracy, calibration, scaling, and downstream cost remain open evaluation work in the [implementation plan](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/implementation-plan.md).
 
 ## CLI and MCP
 
-Version 0.3.0 provides `llm2jev health`, `llm2jev models`, `llm2jev evaluate`, and
-`llm2jev-mcp` (stdio). Install them with `pip install 'llm2jev[server,mcp]==0.3.0'`. They share
+Version 0.3.1 provides `llm2jev health`, `llm2jev models`, `llm2jev evaluate`, and
+`llm2jev-mcp` (stdio). Install them with `pip install 'llm2jev[server,mcp]==0.3.1'`. They share
 one HTTP client and call the existing Ollama-backed `llm2jev-serve`; MCP needs
 Python 3.10+ and the optional SDK 2.x dependency. See the
-[complete CLI/MCP tutorial](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/docs/guides/cli-mcp.md)
+[complete CLI/MCP tutorial](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/docs/guides/cli-mcp.md)
 for source installation, JSON examples, client configuration, and real-run evidence.
 
 ## Contributions — PRs welcome
@@ -210,6 +210,6 @@ PRs are welcome: bug fixes, clearer documentation, reproducible evaluations, and
 
 Describe the problem, the resulting behavior, and the checks you ran. Keep changes focused, preserve documented contracts, and include regression tests for behavior changes. Performance claims need reproducible measurements with hardware, dependency versions, baselines, and correctness results. Retain source attribution when adapting ideas or code.
 
-See the [contribution guide](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/CONTRIBUTING.md) for setup, architecture rules, and the PR checklist. Submit PRs to [llm2jev-releases](https://github.com/Qingbolan/llm2jev-releases/pulls).
+See the [contribution guide](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/CONTRIBUTING.md) for setup, architecture rules, and the PR checklist. Submit PRs to [llm2jev-releases](https://github.com/Qingbolan/llm2jev-releases/pulls).
 
-Licensed under [MIT](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.0/LICENSE).
+Licensed under [MIT](https://github.com/Qingbolan/llm2jev-releases/blob/v0.3.1/LICENSE).
