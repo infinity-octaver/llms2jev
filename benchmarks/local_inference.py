@@ -143,7 +143,7 @@ def main():
                   "labels": [runtime.labels.yes, runtime.labels.no],
                   "workload_sha256": hashlib.sha256(Path(__file__).with_name("refund_workload.py").read_bytes()).hexdigest(),
                   "platform": platform.platform(), "machine": platform.machine(),
-                  "versions": {name: importlib.metadata.version(name) for name in ("llm2jev", "torch", "transformers")},
+                  "versions": {name: importlib.metadata.version(name) for name in ("llms2jev", "torch", "transformers")},
                   "runtime_sha256": hashlib.sha256(Path(inspect.getfile(TransformersRuntime)).read_bytes()).hexdigest(),
                   "benchmark_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   "dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),

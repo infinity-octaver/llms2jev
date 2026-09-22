@@ -30,7 +30,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     try:
         import uvicorn
     except ImportError as error:
-        raise ImportError("The System One server requires llm2jev[server]") from error
+        raise ImportError("The System One server requires llms2jev[server]") from error
     app = create_app(
         model=args.model, ollama_host=args.ollama_host,
         served_model_name=args.served_model_name, api_key=args.api_key, timeout=args.timeout,

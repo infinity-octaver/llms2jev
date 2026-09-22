@@ -23,7 +23,7 @@ def create_mcp(client: DecisionClient, *, model: str) -> Any:
         from mcp.server.mcpserver.exceptions import ToolError
         from pydantic import ValidationError
     except ImportError:
-        raise ImportError("MCP requires Python 3.10+ and llm2jev[mcp] (MCP SDK 2.x)") from None
+        raise ImportError("MCP requires Python 3.10+ and llms2jev[mcp] (MCP SDK 2.x)") from None
     class PrivateMCPServer(MCPServer):
         """Keep SDK argument-validation errors from echoing supplied state or rules."""
 

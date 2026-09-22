@@ -30,7 +30,7 @@ def create_app(
         from fastapi import FastAPI
         from starlette.responses import JSONResponse
     except ImportError as error:
-        raise ImportError("The System One server requires llm2jev[server]") from error
+        raise ImportError("The System One server requires llms2jev[server]") from error
     ModelIdentity(name=model)
     BinaryLabels(yes=yes_label, no=no_label)
     client_options(ollama_host, timeout, "5m")

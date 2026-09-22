@@ -49,7 +49,7 @@ class ServiceEndpoint:
         try:
             import httpx
         except ImportError:
-            raise ImportError("HTTP commands require llm2jev[client]") from None
+            raise ImportError("HTTP commands require llms2jev[client]") from None
         headers = {"Authorization": "Bearer " + self.api_key} if self.api_key else {}
         async with httpx.AsyncClient(
             base_url=self.url + "/", headers=headers, timeout=self.timeout,

@@ -33,7 +33,7 @@ class OllamaRuntime:
         try:
             import httpx
         except ImportError as error:
-            raise ImportError("OllamaRuntime requires llm2jev[ollama]") from error
+            raise ImportError("OllamaRuntime requires llms2jev[ollama]") from error
         self._scoring = OllamaScoring(identity=self.identity, labels=self.labels, keep_alive=keep_alive)
         self._client = httpx.Client(**options)  # type: ignore[arg-type]
         self._lifecycle = RuntimeLifecycle()
@@ -80,7 +80,7 @@ class AsyncOllamaRuntime:
         try:
             import httpx
         except ImportError as error:
-            raise ImportError("AsyncOllamaRuntime requires llm2jev[ollama]") from error
+            raise ImportError("AsyncOllamaRuntime requires llms2jev[ollama]") from error
         self._scoring = OllamaScoring(identity=self.identity, labels=self.labels, keep_alive=keep_alive)
         self._client = httpx.AsyncClient(**options)  # type: ignore[arg-type]
         self._lifecycle = AsyncRuntimeLifecycle()

@@ -80,3 +80,10 @@ a shared HTTP boundary, with a English quickstart and executable stdio client
 example. MCP SDK 2.x is optional and isolated from core imports; CI checks its
 protocol on Python 3.10 and 3.12. Release packaging includes the HTTP client and optional MCP entry points.
 See [CLI/MCP validation](reports/cli-mcp-validation.md) for actual run evidence.
+
+## Distribution naming
+
+Version 0.3.3 publishes as `llms2jev`. Public Python imports and console commands
+remain unchanged. Installation errors, benchmark metadata lookups, self-referenced
+extras, and installation instructions use the new distribution name. Existing
+users must uninstall the old distribution before installing the renamed package.

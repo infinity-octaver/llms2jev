@@ -27,7 +27,7 @@ def register_systemone_route(app: Any, *, evaluator: Optional[AsyncLLM2Jev] = No
         from fastapi.exceptions import RequestValidationError
         from fastapi.routing import APIRoute
     except ImportError as error:
-        raise ImportError("The System One server requires llm2jev[server]") from error
+        raise ImportError("The System One server requires llms2jev[server]") from error
 
     if evaluator is not None:
         app.state.systemone_evaluator = evaluator

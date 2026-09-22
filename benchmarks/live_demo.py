@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--model", required=True)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    print(f"Installed llm2jev {importlib.metadata.version('llm2jev')}", flush=True)
+    print(f"Installed llms2jev {importlib.metadata.version('llms2jev')}", flush=True)
     print("Loading Qwen2.5-0.5B-Instruct / MPS / float32 / thinking off", flush=True)
     with TransformersRuntime(args.model, device="mps", dtype="float32", yes_label="Yes", no_label="No") as runtime:
         bound = LLM2Jev(runtime=runtime, encoder=RefundProbeEncoder()).bind(

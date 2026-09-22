@@ -84,7 +84,7 @@ class ServerTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 create_app(**kwargs)
         with patch.dict('sys.modules', {'fastapi': None}):
-            with self.assertRaisesRegex(ImportError, r'llm2jev\[server\]'):
+            with self.assertRaisesRegex(ImportError, r'llms2jev\[server\]'):
                 create_app(model="model")
 
     # Process arguments and environment credentials must reach app composition without changing

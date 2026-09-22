@@ -198,9 +198,9 @@ class OllamaRuntimeTests(unittest.TestCase):
     # constructed.
     def test_missing_optional_dependency_has_install_hint(self):
         with patch.dict('sys.modules', {"httpx": None}):
-            with self.assertRaisesRegex(ImportError, r'llm2jev\[ollama\]'):
+            with self.assertRaisesRegex(ImportError, r'llms2jev\[ollama\]'):
                 OllamaRuntime("fixture")
-            with self.assertRaisesRegex(ImportError, r'llm2jev\[ollama\]'):
+            with self.assertRaisesRegex(ImportError, r'llms2jev\[ollama\]'):
                 AsyncOllamaRuntime("fixture")
 
 
