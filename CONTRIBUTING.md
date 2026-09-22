@@ -2,7 +2,7 @@
 
 PRs are welcome. Help make bounded decisions reliable and measurable: fix a failing
 case, improve documentation, add a reproducible workload, or improve a runtime.
-Submit issues and PRs to https://github.com/Qingbolan/llm2jev-releases.
+Submit issues and PRs to https://github.com/Qingbolan/llms2jev-releases.
 
 ## Propose a focused change
 

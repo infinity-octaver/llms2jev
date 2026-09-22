@@ -17,7 +17,7 @@ Three repetitions rotate method order. Timings include preparation, tokenization
 ```bash
 uv build
 uv venv --python 3.12 /tmp/llm2jev-bench
-uv pip install --python /tmp/llm2jev-bench/bin/python 'dist/llm2jev-0.3.1-py3-none-any.whl[transformers]'
+uv pip install --python /tmp/llm2jev-bench/bin/python 'dist/llm2jev-0.3.2-py3-none-any.whl[transformers]'
 /tmp/llm2jev-bench/bin/python -c 'from huggingface_hub import snapshot_download; print(snapshot_download("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae557604adf67be50417f59c2c2f167def9a775", allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"]))'
 # Use the returned snapshot path:
 /tmp/llm2jev-bench/bin/python benchmarks/local_inference.py --model /path/to/snapshot --configured-refund --output benchmarks/results/local.json
