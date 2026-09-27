@@ -3,7 +3,7 @@
 [project]
 name = "llms2jev"
 authors = [{ name = "Silan.Hu", email = "silan.hu@u.nus.edu" }]
-version = "0.4.0"
+version = "0.4.1"
 description = "Inspired by Jev. Turn LLMs into decision engines—score choices, skip the chat."
 requires-python = ">=3.8"
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -19,8 +19,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/Qingbolan/llms2jev-releases"
 Repository = "https://github.com/Qingbolan/llms2jev-releases"
-Documentation = "https://github.com/Qingbolan/llms2jev-releases/tree/v0.4.0/docs"
-Benchmarks = "https://github.com/Qingbolan/llms2jev-releases/tree/v0.4.0/benchmarks"
+Documentation = "https://github.com/Qingbolan/llms2jev-releases/tree/v0.4.1/docs"
+Benchmarks = "https://github.com/Qingbolan/llms2jev-releases/tree/v0.4.1/benchmarks"
 
 [project.scripts]
 llms2jev = "llms2jev.serving.client_cli:main"
