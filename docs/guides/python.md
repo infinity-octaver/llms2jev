@@ -3,7 +3,7 @@
 A routing service usually applies the same rules to many messages. `bind()` validates and snapshots those rules once. Each evaluation supplies a new state; it reuses the candidate structure without loading another model.
 
 ```python
-from llm2jev import Choice, LLM2Jev, Noul, Score, TransformersRuntime
+from llms2jev import Choice, LLM2Jev, Noul, Score, TransformersRuntime
 
 model_path = "/path/to/model"
 with TransformersRuntime(model_path, device="cpu", batch_size=8) as runtime:
@@ -48,7 +48,7 @@ uv run --extra transformers python examples/transformers_inference.py --model-pa
 When questions vary per request, the existing API remains available:
 
 ```python
-from llm2jev import JevRequest, LLM2Jev, Noul, TransformersRuntime
+from llms2jev import JevRequest, LLM2Jev, Noul, TransformersRuntime
 
 model_path = "/path/to/model"
 request = JevRequest(
@@ -63,7 +63,7 @@ with TransformersRuntime(model_path) as runtime:
 Without `model_identity`, the Python service preserves the existing behavior: `request.model` is a label passed to the runtime and echoed into the response. It does not switch the loaded model. For checked model names, pass `runtime.identity` or an explicit alias configuration:
 
 ```python
-from llm2jev import LLM2Jev, ModelIdentity
+from llms2jev import LLM2Jev, ModelIdentity
 
 engine = LLM2Jev(
     runtime=runtime,

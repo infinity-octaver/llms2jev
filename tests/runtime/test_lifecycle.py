@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 from unittest.mock import AsyncMock, Mock
 
-from llm2jev.runtime.lifecycle import AsyncRuntimeLifecycle, RuntimeLifecycle, RuntimeState
+from llms2jev.runtime.lifecycle import AsyncRuntimeLifecycle, RuntimeLifecycle, RuntimeState
 
 
 class RuntimeLifecycleTests(unittest.TestCase):

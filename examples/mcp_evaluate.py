@@ -15,11 +15,11 @@ async def evaluate(args):
     with open(args.file, encoding="utf-8") as stream:
         request = json.load(stream)
     environment = {}
-    if "LLM2JEV_API_KEY" in os.environ:
-        environment["LLM2JEV_API_KEY"] = os.environ["LLM2JEV_API_KEY"]
+    if "LLMS2JEV_API_KEY" in os.environ:
+        environment["LLMS2JEV_API_KEY"] = os.environ["LLMS2JEV_API_KEY"]
     server = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "llm2jev.serving.mcp", "--url", args.url, "--model", request["model"]],
+        args=["-m", "llms2jev.serving.mcp", "--url", args.url, "--model", request["model"]],
         env=environment,
     )
     async with Client(server, read_timeout_seconds=240) as client:
@@ -38,7 +38,7 @@ async def evaluate(args):
 # Keep environment and input selection explicit; the HTTP service must already be running.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", default=os.environ.get("LLM2JEV_URL", "http://127.0.0.1:30000"))
+    parser.add_argument("--url", default=os.environ.get("LLMS2JEV_URL", "http://127.0.0.1:30000"))
     parser.add_argument("--file", required=True)
     args = parser.parse_args()
     asyncio.run(evaluate(args))

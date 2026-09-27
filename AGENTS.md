@@ -27,9 +27,9 @@ the shared state machines, with tests for close, failure, and cancellation paths
 Inject execution through `LLM2Jev(runtime=...)`, prompt encoding through
 `encoder=` and `ProbeEncoder.encode(CandidateProbe)`, and probability policy
 through `distribution=`. Keep `RuleCompiler` and `DecisionProjector` internal.
-The explicit exports in `src/llm2jev/__init__.py` define the public Python surface;
+The explicit exports in `src/llms2jev/__init__.py` define the public Python surface;
 internal helpers are not additional extension APIs. The console entry remains
-`llm2jev.serving.cli:main`.
+`llms2jev.serving.cli:main`.
 
 ## Invariants that changes must preserve
 
@@ -78,7 +78,7 @@ Before submitting, run the full suite and recursive syntax check:
 uv sync --group dev
 uv run python -m unittest discover -s tests -v
 uv run python -m compileall -q src tests examples benchmarks tools
-uv run mypy src/llm2jev
+uv run mypy src/llms2jev
 uv build
 ```
 

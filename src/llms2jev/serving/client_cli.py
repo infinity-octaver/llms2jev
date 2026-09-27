@@ -16,8 +16,8 @@ from ..transport.client import ServiceEndpoint, ServiceError
 
 # Give CLI and MCP processes the same connection flags and environment precedence.
 def add_connection_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--url", default=os.environ.get("LLM2JEV_URL", "http://127.0.0.1:30000"))
-    parser.add_argument("--api-key", default=os.environ.get("LLM2JEV_API_KEY"))
+    parser.add_argument("--url", default=os.environ.get("LLMS2JEV_URL", "http://127.0.0.1:30000"))
+    parser.add_argument("--api-key", default=os.environ.get("LLMS2JEV_API_KEY"))
     parser.add_argument("--timeout", type=float, default=180.0)
 
 

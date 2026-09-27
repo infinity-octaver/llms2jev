@@ -5,7 +5,7 @@ an unsafe repr.
 
 import unittest
 
-from llm2jev import (
+from llms2jev import (
     AsyncLLM2Jev, BinaryScores, Choice, JevRequest, LLM2Jev, Noul, Score,
     CandidateProbe,
 )

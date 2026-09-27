@@ -15,7 +15,7 @@ import statistics
 import time
 
 import torch
-from llm2jev import LLM2Jev, Noul, TransformersRuntime
+from llms2jev import LLM2Jev, Noul, TransformersRuntime
 
 from refund_workload import PREDICATE, RefundProbeEncoder, refund_prompt
 

@@ -7,7 +7,7 @@ are checked separately so normalization cannot hide invalid runtime evidence.
 import math
 import unittest
 
-from llm2jev import RelativeSupport
+from llms2jev import RelativeSupport
 
 
 class RelativeConditioningContracts(unittest.TestCase):

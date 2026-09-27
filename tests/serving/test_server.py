@@ -8,9 +8,9 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from fastapi.testclient import TestClient
 
-from llm2jev import BinaryScores, BinaryLabels, ModelIdentity, Usage
-from llm2jev.serving.app import create_app
-from llm2jev.serving.cli import main
+from llms2jev import BinaryScores, BinaryLabels, ModelIdentity, Usage
+from llms2jev.serving.app import create_app
+from llms2jev.serving.cli import main
 
 
 class ServerTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class ServerTests(unittest.TestCase):
         ))
         self.runtime.__aenter__ = AsyncMock(return_value=self.runtime)
         self.runtime.__aexit__ = AsyncMock(return_value=False)
-        self.factory = patch('llm2jev.serving.app.AsyncOllamaRuntime', return_value=self.runtime).start()
+        self.factory = patch('llms2jev.serving.app.AsyncOllamaRuntime', return_value=self.runtime).start()
         self.addCleanup(patch.stopall)
         self.payload = {
             "model": "public-model", "state": "Package delayed",
@@ -92,9 +92,9 @@ class ServerTests(unittest.TestCase):
     def test_cli_passes_explicit_settings_and_environment_key(self):
         app = object()
         runner = Mock()
-        with patch('llm2jev.serving.cli.create_app', return_value=app) as factory, \
+        with patch('llms2jev.serving.cli.create_app', return_value=app) as factory, \
                 patch.dict(sys.modules, {'uvicorn': runner}), \
-                patch.dict('os.environ', {'LLM2JEV_API_KEY': 'env-secret'}):
+                patch.dict('os.environ', {'LLMS2JEV_API_KEY': 'env-secret'}):
             main(['--model', 'fixture', '--ollama-host', 'http://remote:11434',
                   '--served-model-name', 'public', '--host', '127.0.0.2', '--port', '9000',
                   '--timeout', '30'])

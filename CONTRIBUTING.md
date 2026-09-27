@@ -25,7 +25,7 @@ and 3.12; provider tensor checks run on 3.8 and 3.12. From a source checkout:
 uv sync --python 3.8 --group dev
 uv run python -m unittest discover -s tests -v
 uv run python -m compileall -q src tests examples benchmarks tools
-uv run mypy src/llm2jev
+uv run mypy src/llms2jev
 uv run python examples/bound_evaluation.py
 uv build
 ```

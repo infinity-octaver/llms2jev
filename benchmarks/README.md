@@ -16,11 +16,11 @@ Three repetitions rotate method order. Timings include preparation, tokenization
 
 ```bash
 uv build
-uv venv --python 3.12 /tmp/llm2jev-bench
-uv pip install --python /tmp/llm2jev-bench/bin/python 'dist/llms2jev-0.3.4-py3-none-any.whl[transformers]'
-/tmp/llm2jev-bench/bin/python -c 'from huggingface_hub import snapshot_download; print(snapshot_download("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae557604adf67be50417f59c2c2f167def9a775", allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"]))'
+uv venv --python 3.12 /tmp/llms2jev-bench
+uv pip install --python /tmp/llms2jev-bench/bin/python 'dist/llms2jev-0.4.0-py3-none-any.whl[transformers]'
+/tmp/llms2jev-bench/bin/python -c 'from huggingface_hub import snapshot_download; print(snapshot_download("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae557604adf67be50417f59c2c2f167def9a775", allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"]))'
 # Use the returned snapshot path:
-/tmp/llm2jev-bench/bin/python benchmarks/local_inference.py --model /path/to/snapshot --configured-refund --output benchmarks/results/local.json
+/tmp/llms2jev-bench/bin/python benchmarks/local_inference.py --model /path/to/snapshot --configured-refund --output benchmarks/results/local.json
 ```
 
 CPU and CUDA can be selected with `--device`. Absolute times vary with hardware, installed dependency versions, thermal state, and other work. `results` records the exact versions used. Model loading is local-only in production; downloading is a separate explicit step.
@@ -30,8 +30,8 @@ CPU and CUDA can be selected with `--device`. Absolute times vary with hardware,
 `record_terminal.py` captures a running subprocess's output into video frames on the wall clock. It does not invent terminal events or inference delays. Its JSON sidecar preserves timestamps and raw output. The final three seconds hold the completed screen for readability. Pillow and system FFmpeg are media tooling only, not library dependencies.
 
 ```bash
-uv pip install --python /tmp/llm2jev-bench/bin/python pillow
-/tmp/llm2jev-bench/bin/python benchmarks/record_terminal.py --output docs/assets/local-inference.mp4 /tmp/llm2jev-bench/bin/python -u benchmarks/live_demo.py --model /path/to/snapshot
+uv pip install --python /tmp/llms2jev-bench/bin/python pillow
+/tmp/llms2jev-bench/bin/python benchmarks/record_terminal.py --output docs/assets/local-inference.mp4 /tmp/llms2jev-bench/bin/python -u benchmarks/live_demo.py --model /path/to/snapshot
 ```
 
 The small demo is separate from the repeated benchmark. Its displayed per-call times are its own measurements. No production customer data or private prompts are used.

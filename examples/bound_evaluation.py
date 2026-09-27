@@ -4,7 +4,7 @@ downloads. Its numbers are synthetic examples, not model quality or performance
 measurements.
 """
 
-from llm2jev import BinaryScores, Choice, LLM2Jev, Noul
+from llms2jev import BinaryScores, Choice, LLM2Jev, Noul
 
 
 class FixtureRuntime:

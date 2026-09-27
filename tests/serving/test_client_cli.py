@@ -7,8 +7,8 @@ import json
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from llm2jev.serving.client_cli import main
-from llm2jev.transport.client import ServiceError
+from llms2jev.serving.client_cli import main
+from llms2jev.transport.client import ServiceError
 
 
 class ClientCliTests(unittest.TestCase):
@@ -17,9 +17,9 @@ class ClientCliTests(unittest.TestCase):
         payload = {'model': 'local', 'state': 'private', 'questions': {}}
         runner = AsyncMock(return_value={'answers': {}})
         output = io.StringIO()
-        with patch('llm2jev.serving.client_cli.execute', runner), \
+        with patch('llms2jev.serving.client_cli.execute', runner), \
                 patch('sys.stdin', io.StringIO(json.dumps(payload))), patch('sys.stdout', output), \
-                patch.dict('os.environ', {'LLM2JEV_URL': 'http://env', 'LLM2JEV_API_KEY': 'secret'}):
+                patch.dict('os.environ', {'LLMS2JEV_URL': 'http://env', 'LLMS2JEV_API_KEY': 'secret'}):
             main(['evaluate', '--url', 'http://explicit'])
         args, body = runner.call_args.args
         self.assertEqual(args.url, 'http://explicit')
@@ -30,7 +30,7 @@ class ClientCliTests(unittest.TestCase):
     # Malformed input must emit no stdout and must not echo the original input on stderr.
     def test_bad_json_exits_without_network_work(self):
         runner = AsyncMock()
-        with patch('llm2jev.serving.client_cli.execute', runner), \
+        with patch('llms2jev.serving.client_cli.execute', runner), \
                 patch('sys.stdin', io.StringIO('private malformed input')), \
                 patch('sys.stdout', io.StringIO()) as output, patch('sys.stderr', io.StringIO()) as errors:
             with self.assertRaises(SystemExit) as raised:
@@ -42,7 +42,7 @@ class ClientCliTests(unittest.TestCase):
 
     # Remote service errors remain script-detectable failures rather than successful JSON results.
     def test_remote_error_exits_nonzero(self):
-        with patch('llm2jev.serving.client_cli.execute', AsyncMock(side_effect=ServiceError('HTTP 401'))), \
+        with patch('llms2jev.serving.client_cli.execute', AsyncMock(side_effect=ServiceError('HTTP 401'))), \
                 patch('sys.stderr', io.StringIO()) as errors:
             with self.assertRaises(SystemExit) as raised:
                 main(['health'])

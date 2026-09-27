@@ -6,7 +6,7 @@ ownership tests verify that caller edits cannot rewrite stored rule content.
 """
 import unittest
 
-from llm2jev import Choice, Noul, Score
+from llms2jev import Choice, Noul, Score
 
 
 class QuestionDefinitionContracts(unittest.TestCase):

@@ -7,8 +7,8 @@ configuration, and batching errors that must fail before loading any weights.
 import unittest
 from unittest.mock import Mock
 
-from llm2jev import TransformersRuntime
-from llm2jev.runtime.transformers.tokenization import render_generation_prefix, resolve_label_token
+from llms2jev import TransformersRuntime
+from llms2jev.runtime.transformers.tokenization import render_generation_prefix, resolve_label_token
 
 
 class TokenizerAdmissionContracts(unittest.TestCase):

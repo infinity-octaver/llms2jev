@@ -11,7 +11,7 @@ uv run --extra ollama python examples/ollama_inference.py --model llama3.2:1b
 ```
 
 ```python
-from llm2jev import LLM2Jev, Noul, OllamaRuntime
+from llms2jev import LLM2Jev, Noul, OllamaRuntime
 
 with OllamaRuntime("llama3.2:1b") as runtime:
     check = LLM2Jev(runtime=runtime, model_identity=runtime.identity).bind(
@@ -31,7 +31,7 @@ The API returns at most 20 alternatives. Both labels must appear as complete, ex
 For native asynchronous evaluation:
 
 ```python
-from llm2jev import AsyncLLM2Jev, AsyncOllamaRuntime, Noul
+from llms2jev import AsyncLLM2Jev, AsyncOllamaRuntime, Noul
 
 async def evaluate_message(text):
     async with AsyncOllamaRuntime("llama3.2:1b") as runtime:

@@ -7,7 +7,7 @@ import inspect
 import unittest
 from unittest.mock import patch
 
-from llm2jev import TransformersRuntime
+from llms2jev import TransformersRuntime
 
 
 @unittest.skipUnless(

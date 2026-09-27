@@ -7,7 +7,7 @@ The expectation check uses fixed arithmetic, independent of answer construction.
 import math
 import unittest
 
-from llm2jev.utils.probability import categorical_mass, ordinal_expectation, probability_mass, support_values
+from llms2jev.utils.probability import categorical_mass, ordinal_expectation, probability_mass, support_values
 
 
 class ProbabilityContractTests(unittest.TestCase):

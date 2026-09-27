@@ -7,7 +7,7 @@ import unittest
 
 import httpx
 
-from llm2jev.transport.client import ServiceEndpoint, ServiceError
+from llms2jev.transport.client import ServiceEndpoint, ServiceError
 
 
 class ClientTests(unittest.IsolatedAsyncioTestCase):

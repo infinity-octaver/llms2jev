@@ -7,7 +7,7 @@ lossy. Family views and usage counters are tested without requiring a model.
 import json
 import unittest
 
-from llm2jev import ChoiceAnswer, JevResponse, NoulAnswer, ScoreAnswer, Usage
+from llms2jev import ChoiceAnswer, JevResponse, NoulAnswer, ScoreAnswer, Usage
 
 
 class ResponseSerializationContracts(unittest.TestCase):

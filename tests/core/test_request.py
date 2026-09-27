@@ -7,7 +7,7 @@ that convenience serialization cannot silently normalize application inputs.
 import json
 import unittest
 
-from llm2jev import Choice, JevRequest, Noul, Score
+from llms2jev import Choice, JevRequest, Noul, Score
 
 
 class RequestEnvelopeContracts(unittest.TestCase):

@@ -11,8 +11,8 @@ from unittest.mock import AsyncMock
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from llm2jev import AsyncLLM2Jev, BinaryScores, ModelIdentity, Usage
-from llm2jev.transport.http import register_systemone_route
+from llms2jev import AsyncLLM2Jev, BinaryScores, ModelIdentity, Usage
+from llms2jev.transport.http import register_systemone_route
 
 
 class FakeRuntime:
@@ -119,10 +119,10 @@ class SystemOneRouteTests(unittest.TestCase):
         self.runtime.score.side_effect = RuntimeError(secret)
         # Handled errors must remain private even under ASGI debug mode.
         self.app.debug = True
-        with TestClient(self.app) as client, self.assertLogs('llm2jev', level='DEBUG') as captured:
-            logging.getLogger('llm2jev').debug('capture sentinel')
+        with TestClient(self.app) as client, self.assertLogs('llms2jev', level='DEBUG') as captured:
+            logging.getLogger('llms2jev').debug('capture sentinel')
             response = client.post('/v1/systemone', json=self.payload)
-        self.assertEqual(captured.output, ['DEBUG:llm2jev:capture sentinel'])
+        self.assertEqual(captured.output, ['DEBUG:llms2jev:capture sentinel'])
         self.assertEqual(response.status_code, 500)
         self.assertNotIn(secret, response.text)
 

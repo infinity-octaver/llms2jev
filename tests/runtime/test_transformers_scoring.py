@@ -10,7 +10,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from llm2jev import TransformersRuntime
+from llms2jev import TransformersRuntime
 
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "install the transformers extra for CPU tensor tests")

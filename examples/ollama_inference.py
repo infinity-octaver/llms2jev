@@ -6,7 +6,7 @@ and model.
 
 import argparse
 
-from llm2jev import Choice, JevRequest, LLM2Jev, Noul, OllamaRuntime, Score
+from llms2jev import Choice, JevRequest, LLM2Jev, Noul, OllamaRuntime, Score
 
 
 # Resolve the local server model, own its client lifetime, and evaluate a bound set of triage

@@ -8,7 +8,7 @@ structurally valid but mathematically inconsistent answers.
 import math
 import unittest
 
-from llm2jev import ChoiceAnswer, NoulAnswer, ScoreAnswer
+from llms2jev import ChoiceAnswer, NoulAnswer, ScoreAnswer
 
 
 class AnswerInvariantContracts(unittest.TestCase):

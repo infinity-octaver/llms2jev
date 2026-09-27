@@ -6,7 +6,7 @@ LLM2Jev’s public API design is inspired by [TypeSafe’s Jev](https://typesafe
 
 This package implements those interface ideas through binary next-token scoring over existing models. Its normalization, rubric expectation, and concentration-based confidence are documented local semantics, not evidence of Jev model equivalence, calibrated confidence, or complete external API conformance. See [protocol semantics](concepts.md).
 
-Import public types from `llm2jev`. Model packages are loaded only when a concrete runtime is constructed; importing the core API does not require torch, transformers, FastAPI, or httpx.
+Import public types from `llms2jev`. Model packages are loaded only when a concrete runtime is constructed; importing the core API does not require torch, transformers, FastAPI, or httpx.
 
 Use `LLM2Jev(runtime=...)` to inject model execution. Custom runtimes return `BinaryScores`; question/answer JSON contracts are defined in the API reference.
 

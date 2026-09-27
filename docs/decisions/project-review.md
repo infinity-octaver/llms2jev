@@ -8,7 +8,7 @@ Review date: 2026-09-21. Scope: the current working tree, including its applicat
 
 ### P2 — Left-padding can make a decision depend on other inputs in its batch
 
-**Open correctness defect.** In [TransformersRuntime](../../src/llm2jev/runtime/transformers/runtime.py), lines 106–126, tokenization preserves padding behavior and model forwarding includes input IDs and an attention mask but no padding-aware positions. Reading the final nonpadding logits handles output selection, not positional encoding. With learned absolute positions, adding left padding changes the positions of the actual input tokens.
+**Open correctness defect.** In [TransformersRuntime](../../src/llms2jev/runtime/transformers/runtime.py), lines 106–126, tokenization preserves padding behavior and model forwarding includes input IDs and an attention mask but no padding-aware positions. Reading the final nonpadding logits handles output selection, not positional encoding. With learned absolute positions, adding left padding changes the positions of the actual input tokens.
 
 A randomly initialized tiny GPT-2, constructed locally with seed 5, scored the same short input at `0.5036391616` alone and `0.4947383702` when left-padded beside a longer input. This crosses a 0.5 decision threshold. It demonstrates batch-dependent execution, not a model-quality result. The issue affects models/templates with this position behavior; it is not evidence that every supported architecture fails.
 
@@ -52,7 +52,7 @@ with patch("transformers.AutoTokenizer.from_pretrained", return_value=tokenizer)
 
 ### Capacity limit — Zero decoding still permits expensive input work
 
-[TransformersRuntime](../../src/llm2jev/runtime/transformers/runtime.py) obtains full model logits before selecting the last position and binary labels. The logits tensor alone scales as `batch × sequence_length × vocabulary × bytes_per_value`. A hypothetical batch of 8, sequence length 8,192, vocabulary 128,000, and two-byte values requires approximately 15.6 GiB for that tensor, before weights and other allocations. This is an analytical size calculation, not a measured memory benchmark; actual output dtype and shapes depend on the model.
+[TransformersRuntime](../../src/llms2jev/runtime/transformers/runtime.py) obtains full model logits before selecting the last position and binary labels. The logits tensor alone scales as `batch × sequence_length × vocabulary × bytes_per_value`. A hypothetical batch of 8, sequence length 8,192, vocabulary 128,000, and two-byte values requires approximately 15.6 GiB for that tensor, before weights and other allocations. This is an analytical size calculation, not a measured memory benchmark; actual output dtype and shapes depend on the model.
 
 Each candidate also repeats the input. Binding stores a compiled rule plan, and execution shares an immutable Python state snapshot, but these savings do not remove tokenizer or prefill work. Ollama submits candidates sequentially; async I/O and lifecycle serialization do not make them parallel. There is no token-budget admission or cross-record batching policy.
 

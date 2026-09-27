@@ -8,7 +8,7 @@ import importlib.metadata
 import time
 
 import torch
-from llm2jev import LLM2Jev, Noul, TransformersRuntime
+from llms2jev import LLM2Jev, Noul, TransformersRuntime
 from refund_workload import PREDICATE, RefundProbeEncoder
 
 

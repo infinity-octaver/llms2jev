@@ -3,7 +3,7 @@ intentionally accepts only its declared predicate and true candidate, so unrelat
 cannot silently inherit benchmark-specific wording. Shared prompt construction keeps the
 generation baselines comparable.
 """
-from llm2jev import CandidateProbe, ChatPrompt
+from llms2jev import CandidateProbe, ChatPrompt
 
 PREDICATE = "Does the customer explicitly request a refund or repayment in this message?"
 

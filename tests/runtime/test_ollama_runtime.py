@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import httpx
 
-from llm2jev import (
+from llms2jev import (
     AsyncLLM2Jev, AsyncOllamaRuntime, Choice, JevRequest, LLM2Jev,
     Noul, OllamaRuntime, OllamaScoringError, Usage,
 )

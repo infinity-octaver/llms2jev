@@ -6,7 +6,7 @@ inference.
 
 import argparse
 
-from llm2jev import Choice, LLM2Jev, Noul, Score, TransformersRuntime
+from llms2jev import Choice, LLM2Jev, Noul, Score, TransformersRuntime
 
 
 # Load caller-supplied local weights and evaluate all question families through the supported

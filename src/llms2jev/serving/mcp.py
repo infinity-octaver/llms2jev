@@ -80,7 +80,7 @@ async def serve(endpoint: ServiceEndpoint, *, model: str) -> None:
 def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="Expose an LLM2Jev HTTP service through stdio MCP.")
     add_connection_arguments(parser)
-    parser.add_argument("--model", default=os.environ.get("LLM2JEV_MODEL", "local-model"))
+    parser.add_argument("--model", default=os.environ.get("LLMS2JEV_MODEL", "local-model"))
     args = parser.parse_args(argv)
     if sys.version_info < (3, 10):
         parser.exit(1, "MCP requires Python 3.10+; core and HTTP CLI support Python 3.8\n")

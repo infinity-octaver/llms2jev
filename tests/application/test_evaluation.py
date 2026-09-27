@@ -7,7 +7,7 @@ boundary instead of maintaining a second custom execution implementation.
 import unittest
 from unittest.mock import Mock
 
-from llm2jev import BinaryScores, Choice, JevRequest, LLM2Jev, Noul, Score, Usage
+from llms2jev import BinaryScores, Choice, JevRequest, LLM2Jev, Noul, Score, Usage
 
 
 class EvaluationOrchestrationContracts(unittest.TestCase):

@@ -90,3 +90,7 @@ users must uninstall the old distribution before installing the renamed package.
 
 Version 0.3.4 republishes the original implementation after PyPI rejected the
 deleted 0.3.3 filenames. Only release metadata and installation references change.
+
+Version 0.4.0 migrates the Python namespace, console commands, and environment
+variable prefix to `llms2jev` / `LLMS2JEV_`. No old namespace or command aliases
+are shipped. Decision classes, wire contracts, and runtime behavior are unchanged.

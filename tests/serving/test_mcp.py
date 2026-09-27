@@ -8,8 +8,8 @@ import unittest
 
 import httpx
 
-from llm2jev.serving.mcp import create_mcp
-from llm2jev.transport.client import ServiceEndpoint
+from llms2jev.serving.mcp import create_mcp
+from llms2jev.transport.client import ServiceEndpoint
 
 try:
     if sys.version_info < (3, 10):

@@ -8,7 +8,7 @@ import math
 import unittest
 from types import MappingProxyType
 
-from llm2jev.utils.json import clone_content, freeze_content, is_content
+from llms2jev.utils.json import clone_content, freeze_content, is_content
 
 
 class JsonOwnershipContracts(unittest.TestCase):

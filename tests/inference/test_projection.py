@@ -4,9 +4,9 @@ behavior or model quality.
 """
 import unittest
 
-from llm2jev import BinaryScores, Choice, Noul, NoulAnswer, Score, Usage
-from llm2jev.inference.compilation.compiler import RuleCompiler
-from llm2jev.inference.projection import DecisionProjector
+from llms2jev import BinaryScores, Choice, Noul, NoulAnswer, Score, Usage
+from llms2jev.inference.compilation.compiler import RuleCompiler
+from llms2jev.inference.projection import DecisionProjector
 
 
 class DecisionProjectorTests(unittest.TestCase):

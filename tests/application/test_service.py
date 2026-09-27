@@ -7,7 +7,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from llm2jev import (
+from llms2jev import (
     AsyncLLM2Jev, BinaryScores, BinaryLabels, Choice, StructuredProbeEncoder,
     InvalidRequestError, JevRequest, LLM2Jev, ModelIdentity, ModelNotFoundError,
     Noul, Score, Usage,
@@ -317,7 +317,7 @@ class SerializationContractTests(unittest.TestCase):
     # Machine output retains small masses that display rounding would erase or make fail unit-sum
     # checks.
     def test_lossless_json_preserves_small_probabilities_and_distribution_sum(self):
-        from llm2jev import ChoiceAnswer, JevResponse, NoulAnswer
+        from llms2jev import ChoiceAnswer, JevResponse, NoulAnswer
         response = JevResponse(model="fixture", usage=Usage(), answers={
             "route": ChoiceAnswer(choice="a", confidence=0, probabilities={"a": 1/3, "b": 1/3, "c": 1/3}),
             "check": NoulAnswer(noul=0.004),

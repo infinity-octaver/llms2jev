@@ -7,8 +7,8 @@ that delimiters alone prevent prompt injection or establish model accuracy.
 import json
 import unittest
 
-from llm2jev import BinaryLabels, CandidateProbe, StructuredProbeEncoder
-from llm2jev.inference.encoding import _encode_content
+from llms2jev import BinaryLabels, CandidateProbe, StructuredProbeEncoder
+from llms2jev.inference.encoding import _encode_content
 
 
 class EvidenceEncodingContracts(unittest.TestCase):

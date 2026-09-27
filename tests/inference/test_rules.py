@@ -6,9 +6,9 @@ probe accepts untrusted input while compilation materializes trusted snapshots.
 """
 import unittest
 
-from llm2jev import CandidateProbe, Choice, InvalidRequestError, Noul, Score
-from llm2jev.inference.compilation.compiler import RuleCompiler
-from llm2jev.utils.json import clone_content
+from llms2jev import CandidateProbe, Choice, InvalidRequestError, Noul, Score
+from llms2jev.inference.compilation.compiler import RuleCompiler
+from llms2jev.utils.json import clone_content
 
 
 class CandidatePlanContracts(unittest.TestCase):

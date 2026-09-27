@@ -25,7 +25,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--yes-label", default="yes")
     parser.add_argument("--no-label", default="no")
-    parser.add_argument("--api-key", default=os.environ.get("LLM2JEV_API_KEY"))
+    parser.add_argument("--api-key", default=os.environ.get("LLMS2JEV_API_KEY"))
     args = parser.parse_args(argv)
     try:
         import uvicorn

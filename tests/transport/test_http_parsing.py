@@ -4,8 +4,8 @@ content validation.
 """
 import unittest
 
-from llm2jev import Choice, Noul, Score
-from llm2jev.transport.parsing import parse_request
+from llms2jev import Choice, Noul, Score
+from llms2jev.transport.parsing import parse_request
 
 
 class SystemOneRequestParsingTests(unittest.TestCase):

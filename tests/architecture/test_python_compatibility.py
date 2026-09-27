@@ -8,7 +8,7 @@ import inspect
 import unittest
 from typing import get_type_hints
 
-import llm2jev
+import llms2jev
 
 
 class PythonCompatibilityTests(unittest.TestCase):
@@ -17,9 +17,9 @@ class PythonCompatibilityTests(unittest.TestCase):
     def test_public_annotations_can_be_evaluated_at_runtime(self):
         # Importing postponed annotations alone does not prove compatibility.
         # Frameworks and dependency injection tools evaluate those annotations.
-        for name in llm2jev.__all__:
-            value = getattr(llm2jev, name)
-            if not inspect.isclass(value) or not value.__module__.startswith('llm2jev'):
+        for name in llms2jev.__all__:
+            value = getattr(llms2jev, name)
+            if not inspect.isclass(value) or not value.__module__.startswith('llms2jev'):
                 continue
             with self.subTest(export=name):
                 get_type_hints(value)
@@ -30,8 +30,8 @@ class PythonCompatibilityTests(unittest.TestCase):
     # Explicit Python 3.8 constructors must preserve the caller-facing keyword-only argument
     # contract.
     def test_value_constructors_remain_keyword_only(self):
-        for name in llm2jev.__all__:
-            value = getattr(llm2jev, name)
+        for name in llms2jev.__all__:
+            value = getattr(llms2jev, name)
             if inspect.isclass(value) and dataclasses.is_dataclass(value):
                 with self.subTest(export=name):
                     for parameter in inspect.signature(value).parameters.values():
@@ -39,7 +39,7 @@ class PythonCompatibilityTests(unittest.TestCase):
 
     # Replacing a frozen value must rerun validation without mutating the original object.
     def test_immutable_values_support_validated_dataclass_replacement(self):
-        original = llm2jev.Score(criteria=['routine', 'urgent'])
+        original = llms2jev.Score(criteria=['routine', 'urgent'])
         replacement = dataclasses.replace(original, instructions='Rate urgency')
         self.assertIsNone(original.instructions)
         self.assertEqual(replacement.criteria, original.criteria)
