@@ -39,11 +39,9 @@ In a data pipeline, `Noul` can supply a **semantic filter**, `Choice` a **bounde
 Version 0.4.0 uses `llms2jev` for both the distribution and Python imports.
 Commands are `llms2jev`, `llms2jev-serve`, and `llms2jev-mcp`; environment variables
 use the `LLMS2JEV_` prefix. Update imports, shell commands, and MCP configurations
-when upgrading. No `llm2jev` namespace or command aliases are provided.
-Uninstall the old distribution before upgrading:
+when upgrading.
 
 ```bash
-python -m pip uninstall llm2jev
 python -m pip install 'llms2jev[server,mcp]==0.4.0'
 ```
 
