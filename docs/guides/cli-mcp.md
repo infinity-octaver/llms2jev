@@ -1,6 +1,6 @@
 # CLI and MCP: installation, first decisions, and client integration
 
-This guide targets **LLM2Jev 0.3.3**, including the HTTP client commands and stdio MCP tools.
+This guide targets **LLM2Jev 0.3.4**, including the HTTP client commands and stdio MCP tools.
 
 ## 1. Install the package and examples
 
@@ -15,7 +15,7 @@ dependency; the core library can be installed without it.
 Install the released commands in your Python environment:
 
 ```bash
-python -m pip install 'llms2jev[server,mcp]==0.3.3'
+python -m pip install 'llms2jev[server,mcp]==0.3.4'
 llm2jev --help
 llm2jev-mcp --help
 ```
@@ -23,7 +23,7 @@ llm2jev-mcp --help
 For the complete walkthrough with request files and client examples, use the tagged source:
 
 ```bash
-git clone --branch v0.3.3 https://github.com/Qingbolan/llms2jev-releases.git
+git clone --branch v0.3.4 https://github.com/Qingbolan/llms2jev-releases.git
 cd llms2jev-releases
 uv sync --python 3.12 --extra server --extra mcp --group dev
 uv run --no-sync llm2jev --help
@@ -240,7 +240,7 @@ v1 FastMCP bridge is superseded by this command. Do not install `<2` for this im
 
 | Symptom | Check |
 | --- | --- |
-| New command missing | Upgrade to 0.3.3 with the required extras, then check the active environment |
+| New command missing | Upgrade to 0.3.4 with the required extras, then check the active environment |
 | 401 | CLI/MCP credentials must match the service key |
 | 404 | The request model must match served-model-name |
 | 422 or Invalid decision request | Check fields, question types, criteria, and JSON value types |

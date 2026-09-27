@@ -87,3 +87,6 @@ Version 0.3.3 publishes as `llms2jev`. Public Python imports and console command
 remain unchanged. Installation errors, benchmark metadata lookups, self-referenced
 extras, and installation instructions use the new distribution name. Existing
 users must uninstall the old distribution before installing the renamed package.
+
+Version 0.3.4 republishes the original implementation after PyPI rejected the
+deleted 0.3.3 filenames. Only release metadata and installation references change.
