@@ -79,6 +79,7 @@ class ServerTests(unittest.TestCase):
         for kwargs in ({"model": ""}, {"model": "model", "served_model_name": ""},
                        {"model": "model", "api_key": ""},
                        {"model": "model", "timeout": 0},
+                       {"model": "model", "keep_alive": " "},
                        {"model": "model", "ollama_host": "file:///tmp/model"},
                        {"model": "model", "yes_label": "no"}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
@@ -100,7 +101,18 @@ class ServerTests(unittest.TestCase):
                   '--timeout', '30'])
         factory.assert_called_once_with(
             model='fixture', ollama_host='http://remote:11434', served_model_name='public',
-            api_key='env-secret', timeout=30.0,
+            api_key='env-secret', timeout=30.0, keep_alive='5m',
             yes_label='yes', no_label='no',
         )
         runner.run.assert_called_once_with(app, host='127.0.0.2', port=9000)
+
+    # A negative keep-alive keeps the model loaded and must reach both app composition and the
+    # owned runtime.
+    def test_keep_alive_reaches_runtime(self):
+        app = object()
+        with patch('llms2jev.serving.cli.create_app', return_value=app) as factory, \
+                patch.dict(sys.modules, {'uvicorn': Mock()}):
+            main(['--model', 'fixture', '--keep-alive=-1m'])
+        self.assertEqual(factory.call_args.kwargs['keep_alive'], '-1m')
+        with TestClient(create_app(model="installed-model", keep_alive="-1m")):
+            self.assertEqual(self.factory.call_args.kwargs['keep_alive'], '-1m')

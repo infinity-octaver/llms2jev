@@ -22,7 +22,7 @@ from ..transport.http import register_systemone_route
 def create_app(
     *, model: str, ollama_host: str = "http://localhost:11434",
     served_model_name: Optional[str] = None, api_key: Optional[str] = None,
-    timeout: float = 120.0,
+    timeout: float = 120.0, keep_alive: str = "5m",
     yes_label: str = "yes", no_label: str = "no",
 ) -> Any:
     """Compose an HTTP service; its lifespan owns only the Ollama client."""
@@ -33,7 +33,7 @@ def create_app(
         raise ImportError("The System One server requires llms2jev[server]") from error
     ModelIdentity(name=model)
     BinaryLabels(yes=yes_label, no=no_label)
-    client_options(ollama_host, timeout, "5m")
+    client_options(ollama_host, timeout, keep_alive)
     identity = ModelIdentity(name=model if served_model_name is None else served_model_name)
     if api_key is not None and (not isinstance(api_key, str) or not api_key):
         raise ValueError("api_key must be a non-empty string when supplied")
@@ -43,7 +43,8 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: Any) -> AsyncIterator[None]:
         async with AsyncOllamaRuntime(
-            model, host=ollama_host, timeout=timeout, yes_label=yes_label, no_label=no_label,
+            model, host=ollama_host, timeout=timeout, keep_alive=keep_alive,
+            yes_label=yes_label, no_label=no_label,
         ) as runtime:
             app.state.systemone_evaluator = AsyncLLM2Jev(runtime=runtime, model_identity=identity)
             try:

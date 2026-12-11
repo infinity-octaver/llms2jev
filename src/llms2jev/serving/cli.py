@@ -23,6 +23,9 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=30000)
     parser.add_argument("--timeout", type=float, default=120.0)
+    # Ollama duration for how long the model stays loaded after each request. A negative value
+    # such as "-1m" keeps it loaded; pass it as --keep-alive=-1m so it is not read as an option.
+    parser.add_argument("--keep-alive", default="5m")
     parser.add_argument("--yes-label", default="yes")
     parser.add_argument("--no-label", default="no")
     parser.add_argument("--api-key", default=os.environ.get("LLMS2JEV_API_KEY"))
@@ -34,7 +37,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     app = create_app(
         model=args.model, ollama_host=args.ollama_host,
         served_model_name=args.served_model_name, api_key=args.api_key, timeout=args.timeout,
-        yes_label=args.yes_label, no_label=args.no_label,
+        keep_alive=args.keep_alive, yes_label=args.yes_label, no_label=args.no_label,
     )
     uvicorn.run(app, host=args.host, port=args.port)
 
